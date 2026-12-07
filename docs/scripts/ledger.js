@@ -60,6 +60,12 @@
     });
     const label = document.getElementById("theme-label");
     if (label) label.textContent = (LABELS[root.dataset.lang === "zh" ? "zh" : "en"] || LABELS.en)[mode] || "Auto";
+    // The mark is struck twice, once on cotton and once on obsidian: pick the one that belongs
+    // to the stock the reader is actually on, so a manual override does not leave the wrong ink.
+    document.querySelectorAll("img.brand-mark").forEach((img) => {
+      const next = `./assets/logo-${resolved}.svg`;
+      if (img.getAttribute("src") !== next) img.setAttribute("src", next);
+    });
   };
 
   const applyLang = (lang, persist) => {
