@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" alt="moondata" width="88" height="93" />
+<img src="docs/assets/logo.svg" alt="moondata" width="88" height="88" />
 
 # moondata
 

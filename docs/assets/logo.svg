@@ -1,25 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 106" role="img" aria-label="moondata">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="moondata">
   <title>moondata</title>
-  <desc>One plate of stock with a head slot and two columns cut out of it, closed by a single red rule.</desc>
+  <desc>The table glyph, one colour: the sheet's brass.</desc>
   <!--
-    Nothing is filled in. One plate of stock, and the register cut out of it: a head slot, then
-    the two columns a ledger keeps — the subject wide on the left, the figure narrow on the right
-    — with the paper coming through the windows, so the mark sits on cotton and on obsidian alike.
-    Outer wall 9, inner web 8: at 7/6 the plate went ghostly in the header and closed up at 16px;
-    at 9/8 it still holds its shape. The one red rule is the heading rule that closes the head
-    slot — a ruled line, not a field of colour.
+    The icon as it was handed over: head band, three columns, two rows, corners cut at 128, and
+    nothing redrawn. One flat colour, the brass the sheet already keeps for anything struck but
+    not posted (the brass token, #c79a45), which holds on cotton and on obsidian alike. The
+    windows are the paper coming through, so there is no second ink to balance.
   -->
-  <mask id="moondata-plate" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="106">
-    <rect x="0" y="0" width="100" height="106" fill="#fff"/>
-    <g fill="#000">
-      <rect x="19" y="17" width="62" height="18"/>
-      <rect x="19" y="51" width="34" height="38"/>
-      <rect x="61" y="51" width="20" height="38"/>
-    </g>
-  </mask>
-  <g mask="url(#moondata-plate)">
-    <rect x="10" y="8" width="80" height="90" fill="#7c93a7"/>
-    <rect x="19" y="35" width="62" height="8" fill="#c2454d"/>
-  </g>
+  <path d="M959.825 384.002V191.94c0-70.692-57.308-128-128-128H191.94c-70.692 0-128 57.308-128 128v639.885c0 70.692 57.308 128 128 128h639.885c70.692 0 128-57.308 128-128V384.002z m-813.16-237.337a63.738 63.738 0 0 1 45.336-18.785H832a63.962 63.962 0 0 1 63.886 64.121v128.061H127.88v-128.06a63.738 63.738 0 0 1 18.785-45.337z m269.127 461.308v-223.97h192.181v223.97H415.792z m192.181 63.94v223.972H415.792V671.914h192.181z m-256.121-63.94H127.88v-223.97h223.972v223.97zM146.665 877.21a63.467 63.467 0 0 1-18.785-45.21V671.914h223.972v223.97h-159.85a63.626 63.626 0 0 1-45.337-18.675z m749.22-45.21a63.763 63.763 0 0 1-63.886 63.886H671.914V671.914h223.97v160.085z m0-224.026H671.914v-223.97h223.97v223.97z" fill="#c79a45"/>
 </svg>
