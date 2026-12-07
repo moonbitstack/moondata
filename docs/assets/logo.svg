@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="moondata">
+  <rect x="8" y="8" width="104" height="104" rx="10" fill="#fafaf7" stroke="#1e293b" stroke-width="2"/>
+  <rect x="20" y="22" width="80" height="16" fill="#1e293b"/>
+  <line x1="20" y1="52" x2="100" y2="52" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="20" y1="68" x2="100" y2="68" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="20" y1="84" x2="100" y2="84" stroke="#1e293b" stroke-width="2"/>
+  <line x1="20" y1="90" x2="100" y2="90" stroke="#1e293b" stroke-width="2"/>
+  <line x1="56" y1="22" x2="56" y2="90" stroke="#cbd5e1" stroke-width="1.5"/>
+</svg>
