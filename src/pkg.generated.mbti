@@ -1,13 +1,85 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbitstack/CHANGE-ME"
+package "moonbitstack/moondata"
+
+import {
+  "moonbitstack/moondata/col",
+  "moonbitstack/moondata/exec",
+  "moonbitstack/moondata/expr",
+  "moonbitstack/moondata/io",
+}
 
 // Values
-pub fn greet(StringView) -> String
+pub fn col(String) -> @expr.Expr
+
+pub fn collect(@expr.LazyFrame, optimize? : Bool) -> @col.DataFrame raise @col.Refused
+
+pub fn collect_chunked(@expr.LazyFrame, chunk_size~ : Int32, executor? : &@exec.BlockExecutor) -> @col.DataFrame raise @col.Refused
+
+pub fn collect_plan(@expr.LogicalPlan, optimize? : Bool) -> @col.DataFrame raise @col.Refused
+
+pub fn lit_bool(Bool) -> @expr.Expr
+
+pub fn lit_f64(Double) -> @expr.Expr
+
+pub fn lit_i64(Int64) -> @expr.Expr
+
+pub fn lit_null() -> @expr.Expr
+
+pub fn lit_str(String) -> @expr.Expr
+
+pub fn read_csv(StringView, options? : @io.CsvOptions) -> @col.DataFrame raise @col.Refused
+
+pub fn read_ipc(BytesView, limit? : Int32) -> @col.DataFrame raise @col.Refused
+
+pub fn read_json(StringView) -> @col.DataFrame raise @col.Refused
+
+pub fn read_ndjson(StringView) -> @col.DataFrame raise @col.Refused
+
+pub fn when(@expr.Expr, then_expr~ : @expr.Expr, otherwise_expr~ : @expr.Expr) -> @expr.Expr
+
+pub fn write_csv(@col.DataFrame, options? : @io.CsvOptions) -> String
+
+pub fn write_ipc(@col.DataFrame, compress? : Bool) -> Bytes
+
+pub fn write_json(@col.DataFrame) -> String
+
+pub fn write_ndjson(@col.DataFrame) -> String
 
 // Errors
 
 // Types and methods
 
 // Type aliases
+pub using @expr {type AggOp}
+
+pub using @io {type CsvOptions}
+
+pub using @col {type DType}
+
+pub using @col {type DataFrame}
+
+pub using @expr {type Expr}
+
+pub using @col {type Field}
+
+pub using @expr {type JoinHow}
+
+pub using @expr {type LazyFrame}
+
+pub using @expr {type LogicalPlan}
+
+pub using @col {type Refused}
+
+pub using @col {type Scalar}
+
+pub using @col {type Schema}
+
+pub using @exec {type SequentialExecutor}
+
+pub using @col {type Series}
+
+pub using @expr {type SortKey}
+
+pub using @exec {trait BlockExecutor}
 
 // Traits

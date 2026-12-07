@@ -1,0 +1,147 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondata/col"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonvec",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  MissingColumn(String)
+  DuplicateColumn(String)
+  ShapeMismatch(String)
+  TypeMismatch(String)
+  Malformed(String)
+  Exceeded(limit~ : Int32, got~ : Int32)
+  Broken(String)
+}
+pub fn Refused::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum DType {
+  Int64
+  Float64
+  Bool
+  Str
+  Date
+  Timestamp
+  Binary
+}
+pub fn DType::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct DataFrame {
+  cols : Array[Series]
+  rows : Int32
+}
+pub fn DataFrame::column(Self, String) -> Series raise Refused
+pub fn DataFrame::column_names(Self) -> Array[String]
+pub fn DataFrame::columns(Self) -> Array[Series]
+pub fn DataFrame::describe(Self) -> Self raise Refused
+pub fn DataFrame::drop(Self, Array[String]) -> Self raise Refused
+pub fn DataFrame::empty() -> Self
+pub fn DataFrame::filter_mask(Self, Array[Bool]) -> Self raise Refused
+pub fn DataFrame::head(Self, Int32) -> Self
+pub fn DataFrame::height(Self) -> Int32
+pub fn DataFrame::hstack(Self, Self) -> Self raise Refused
+pub fn DataFrame::new(Array[Series]) -> Self raise Refused
+pub fn DataFrame::schema(Self) -> Schema
+pub fn DataFrame::select_cols(Self, Array[String]) -> Self raise Refused
+pub fn DataFrame::slice(Self, Int32, Int32) -> Self
+pub fn DataFrame::tail(Self, Int32) -> Self
+pub fn DataFrame::take(Self, Array[Int32]) -> Self
+pub fn DataFrame::to_pretty_string(Self) -> String
+pub fn DataFrame::vstack(Self, Self) -> Self raise Refused
+pub fn DataFrame::width(Self) -> Int32
+pub fn DataFrame::with_column(Self, Series) -> Self raise Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Field {
+  name : String
+  dtype : DType
+  nullable : Bool
+}
+pub fn Field::new(String, DType, nullable? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Scalar {
+  Null
+  I64(Int64)
+  F64(Double)
+  Bool(Bool)
+  Str(String)
+  Date(Int32)
+  Timestamp(Int64)
+  Binary(Bytes)
+}
+pub fn Scalar::as_bool(Self) -> Bool?
+pub fn Scalar::as_f64(Self) -> Double?
+pub fn Scalar::as_i64(Self) -> Int64?
+pub fn Scalar::compare(Self, Self) -> Int32
+pub fn Scalar::to_display(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Schema {
+  fields : Array[Field]
+}
+pub fn Schema::field(Self, String) -> Field?
+pub fn Schema::len(Self) -> Int32
+pub fn Schema::names(Self) -> Array[String]
+pub fn Schema::new(Array[Field]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct Series {
+  name : String
+  dtype : DType
+  valid : Array[Bool]
+  // private fields
+}
+pub fn Series::cast(Self, DType) -> Self raise Refused
+pub fn Series::count(Self) -> Int32
+pub fn Series::drop_nulls(Self) -> Self
+pub fn Series::dtype(Self) -> DType
+pub fn Series::fill_null(Self, Scalar) -> Self raise Refused
+pub fn Series::filter_mask(Self, Array[Bool]) -> Self raise Refused
+pub fn Series::from_binary(String, Array[Bytes]) -> Self
+pub fn Series::from_bool(String, Array[Bool]) -> Self
+pub fn Series::from_bool_opt(String, Array[Bool?]) -> Self
+pub fn Series::from_dates(String, Array[Int32]) -> Self
+pub fn Series::from_f64(String, Array[Double]) -> Self
+pub fn Series::from_f64_opt(String, Array[Double?]) -> Self
+pub fn Series::from_i64(String, Array[Int64]) -> Self
+pub fn Series::from_i64_opt(String, Array[Int64?]) -> Self
+pub fn Series::from_ndarray(String, @moonvec.NDArray) -> Self raise Refused
+pub fn Series::from_scalars(String, DType, Array[Scalar]) -> Self raise Refused
+pub fn Series::from_str(String, Array[String]) -> Self
+pub fn Series::from_str_opt(String, Array[String?]) -> Self
+pub fn Series::from_timestamps(String, Array[Int64]) -> Self
+pub fn Series::get(Self, Int32) -> Scalar
+pub fn Series::is_empty(Self) -> Bool
+pub fn Series::is_null(Self, Int32) -> Bool
+pub fn Series::len(Self) -> Int32
+pub fn Series::max(Self) -> Scalar
+pub fn Series::mean(Self) -> Scalar
+pub fn Series::min(Self) -> Scalar
+pub fn Series::n_unique(Self) -> Int32
+pub fn Series::name(Self) -> String
+pub fn Series::null_count(Self) -> Int32
+pub fn Series::rank(Self) -> Self
+pub fn Series::rename(Self, String) -> Self
+pub fn Series::rolling_mean(Self, Int32) -> Self
+pub fn Series::rolling_sum(Self, Int32) -> Self
+pub fn Series::shift(Self, Int32) -> Self
+pub fn Series::slice(Self, Int32, Int32) -> Self
+pub fn Series::std(Self) -> Scalar
+pub fn Series::sum(Self) -> Scalar
+pub fn Series::take(Self, Array[Int32]) -> Self
+pub fn Series::to_ndarray(Self) -> @moonvec.NDArray raise Refused
+pub fn Series::unique(Self) -> Self
+
+// Type aliases
+
+// Traits

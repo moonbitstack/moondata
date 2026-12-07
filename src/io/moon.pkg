@@ -1,0 +1,9 @@
+import {
+  "moonbitstack/moondata/col",
+  "moonbitstack/moonjson",
+  "moonbitstack/moonvar/leb128",
+  "moonbitstack/moonzip",
+  "moonbitstack/moonzip/zstd",
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/encoding/utf8",
+}

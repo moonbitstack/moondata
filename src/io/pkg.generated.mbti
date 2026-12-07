@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondata/io"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondata/col",
+}
+
+// Values
+pub fn read_csv(StringView, options? : CsvOptions) -> @col.DataFrame raise @col.Refused
+
+pub fn read_ipc(BytesView, limit? : Int32) -> @col.DataFrame raise @col.Refused
+
+pub fn read_json(StringView) -> @col.DataFrame raise @col.Refused
+
+pub fn read_ndjson(StringView) -> @col.DataFrame raise @col.Refused
+
+pub fn write_csv(@col.DataFrame, options? : CsvOptions) -> String
+
+pub fn write_ipc(@col.DataFrame, compress? : Bool) -> Bytes
+
+pub fn write_json(@col.DataFrame) -> String
+
+pub fn write_ndjson(@col.DataFrame) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CsvOptions {
+  delimiter : Char
+  has_header : Bool
+  null_values : Array[String]
+}
+pub fn CsvOptions::default() -> Self
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondata/exec"
+
+import {
+  "moonbitstack/moondata/col",
+  "moonbitstack/moondata/expr",
+}
+
+// Values
+pub fn collect(@expr.LazyFrame, optimize? : Bool) -> @col.DataFrame raise @col.Refused
+
+pub fn collect_chunked(@expr.LazyFrame, chunk_size~ : Int32, executor? : &BlockExecutor) -> @col.DataFrame raise @col.Refused
+
+pub fn collect_plan(@expr.LogicalPlan, optimize? : Bool) -> @col.DataFrame raise @col.Refused
+
+pub fn eval_agg(@col.DataFrame, @expr.Expr) -> @col.Scalar raise @col.Refused
+
+pub fn eval_expr(@col.DataFrame, @expr.Expr) -> @col.Series raise @col.Refused
+
+// Errors
+
+// Types and methods
+pub struct SequentialExecutor {
+}
+pub fn SequentialExecutor::new() -> Self
+pub impl BlockExecutor for SequentialExecutor
+
+// Type aliases
+
+// Traits
+pub(open) trait BlockExecutor {
+  fn run_blocks(Self, Array[@col.DataFrame], (@col.DataFrame) -> @col.DataFrame raise @col.Refused) -> Array[@col.DataFrame] raise @col.Refused
+}

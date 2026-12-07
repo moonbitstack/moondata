@@ -1,0 +1,186 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondata/expr"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondata/col",
+}
+
+// Values
+pub fn col(String) -> Expr
+
+pub fn explain_plan(LogicalPlan) -> String
+
+pub fn fold_expr(Expr) -> Expr
+
+pub fn lit_bool(Bool) -> Expr
+
+pub fn lit_f64(Double) -> Expr
+
+pub fn lit_i64(Int64) -> Expr
+
+pub fn lit_null() -> Expr
+
+pub fn lit_str(String) -> Expr
+
+pub fn optimize(LogicalPlan) -> LogicalPlan
+
+pub fn output_name(Expr) -> String
+
+pub fn referenced_columns(Expr) -> Array[String]
+
+pub fn when(Expr, then_expr~ : Expr, otherwise_expr~ : Expr) -> Expr
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AggOp {
+  Sum
+  Mean
+  Min
+  Max
+  Count
+  NUnique
+  Std
+  First
+  Last
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BinOp {
+  Add
+  Sub
+  Mul
+  Div
+  Eq
+  Ne
+  Lt
+  Le
+  Gt
+  Ge
+  And
+  Or
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Expr {
+  Col(String)
+  Lit(@col.Scalar)
+  Unary(UnaryOp, Expr)
+  Binary(BinOp, Expr, Expr)
+  Cast(Expr, @col.DType)
+  Alias(Expr, String)
+  FillNull(Expr, Expr)
+  When(cond~ : Expr, then_expr~ : Expr, otherwise_expr~ : Expr)
+  Agg(AggOp, Expr)
+  RollingMean(Expr, Int32)
+  RollingSum(Expr, Int32)
+  Shift(Expr, Int32)
+  Rank(Expr)
+  Over(Expr, Array[String])
+}
+pub fn Expr::abs(Self) -> Self
+pub fn Expr::add(Self, Self) -> Self
+pub fn Expr::alias_(Self, String) -> Self
+pub fn Expr::and_(Self, Self) -> Self
+pub fn Expr::cast(Self, @col.DType) -> Self
+pub fn Expr::count(Self) -> Self
+pub fn Expr::div(Self, Self) -> Self
+pub fn Expr::eq(Self, Self) -> Self
+pub fn Expr::fill_null(Self, Self) -> Self
+pub fn Expr::first(Self) -> Self
+pub fn Expr::ge(Self, Self) -> Self
+pub fn Expr::gt(Self, Self) -> Self
+pub fn Expr::is_not_null(Self) -> Self
+pub fn Expr::is_null(Self) -> Self
+pub fn Expr::last(Self) -> Self
+pub fn Expr::le(Self, Self) -> Self
+pub fn Expr::lt(Self, Self) -> Self
+pub fn Expr::max(Self) -> Self
+pub fn Expr::mean(Self) -> Self
+pub fn Expr::min(Self) -> Self
+pub fn Expr::mul(Self, Self) -> Self
+pub fn Expr::n_unique(Self) -> Self
+pub fn Expr::ne(Self, Self) -> Self
+pub fn Expr::neg(Self) -> Self
+pub fn Expr::not_(Self) -> Self
+pub fn Expr::or_(Self, Self) -> Self
+pub fn Expr::over(Self, Array[String]) -> Self
+pub fn Expr::rank(Self) -> Self
+pub fn Expr::rolling_mean(Self, Int32) -> Self
+pub fn Expr::rolling_sum(Self, Int32) -> Self
+pub fn Expr::shift(Self, Int32) -> Self
+pub fn Expr::std(Self) -> Self
+pub fn Expr::sub(Self, Self) -> Self
+pub fn Expr::sum(Self) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum JoinHow {
+  Inner
+  Left
+  Right
+  Full
+  Semi
+  Anti
+}
+
+#derive(Eq, @debug.Debug)
+pub struct LazyFrame {
+  plan : LogicalPlan
+}
+pub fn LazyFrame::arrange(Self, Array[SortKey]) -> Self
+pub fn LazyFrame::distinct(Self, subset? : Array[String]?) -> Self
+pub fn LazyFrame::drop_nulls(Self, subset? : Array[String]?) -> Self
+pub fn LazyFrame::explain(Self, optimized? : Bool) -> String
+pub fn LazyFrame::filter(Self, Expr) -> Self
+pub fn LazyFrame::from_df(@col.DataFrame) -> Self
+pub fn LazyFrame::group_by_agg(Self, Array[String], Array[Expr]) -> Self
+pub fn LazyFrame::join(Self, Self, left_on~ : Array[String], right_on~ : Array[String], how? : JoinHow, suffix? : String) -> Self
+pub fn LazyFrame::limit(Self, Int32) -> Self
+pub fn LazyFrame::melt(Self, id_cols~ : Array[String], value_cols~ : Array[String], var_name? : String, val_name? : String) -> Self
+pub fn LazyFrame::mutate(Self, Array[Expr]) -> Self
+pub fn LazyFrame::pivot_longer(Self, id_cols~ : Array[String], value_cols~ : Array[String], var_name? : String, val_name? : String) -> Self
+pub fn LazyFrame::pivot_wider(Self, index~ : Array[String], columns~ : String, values~ : String, agg? : AggOp) -> Self
+pub fn LazyFrame::plan(Self) -> LogicalPlan
+pub fn LazyFrame::select(Self, Array[Expr]) -> Self
+pub fn LazyFrame::sort(Self, Array[SortKey]) -> Self
+pub fn LazyFrame::summarise(Self, Array[String], Array[Expr]) -> Self
+pub fn LazyFrame::with_columns(Self, Array[Expr]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum LogicalPlan {
+  Scan(df~ : @col.DataFrame, projection~ : Array[String]?)
+  Filter(input~ : LogicalPlan, predicate~ : Expr)
+  Project(input~ : LogicalPlan, exprs~ : Array[Expr])
+  WithColumns(input~ : LogicalPlan, exprs~ : Array[Expr])
+  Sort(input~ : LogicalPlan, keys~ : Array[SortKey])
+  Limit(input~ : LogicalPlan, count~ : Int32)
+  Distinct(input~ : LogicalPlan, subset~ : Array[String]?)
+  DropNulls(input~ : LogicalPlan, subset~ : Array[String]?)
+  GroupBy(input~ : LogicalPlan, keys~ : Array[String], aggs~ : Array[Expr])
+  Join(left~ : LogicalPlan, right~ : LogicalPlan, left_on~ : Array[String], right_on~ : Array[String], how~ : JoinHow, suffix~ : String)
+  PivotWider(input~ : LogicalPlan, index~ : Array[String], columns~ : String, values~ : String, agg~ : AggOp)
+  PivotLonger(input~ : LogicalPlan, id_cols~ : Array[String], value_cols~ : Array[String], var_name~ : String, val_name~ : String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SortKey {
+  column : String
+  descending : Bool
+}
+pub fn SortKey::asc(String) -> Self
+pub fn SortKey::desc(String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum UnaryOp {
+  Neg
+  Not
+  IsNull
+  IsNotNull
+  Abs
+}
+
+// Type aliases
+
+// Traits
