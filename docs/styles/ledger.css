@@ -707,7 +707,6 @@ table.ledger-table {
 }
 .table-note code { font-size: 1em; color: var(--ink-2); text-transform: none; }
 
-.plate p code, .cert-body code { white-space: nowrap; hyphens: none; }
 table.ledger-table th {
   font-weight: 500;
   font-size: 8.5px;
@@ -1112,8 +1111,8 @@ html[data-resolved-theme="dark"] pre.plan .k { color: #7fd9c6; }
   font: 500 0.86em/1 var(--mono);
   background: color-mix(in srgb, var(--ink) 7%, transparent);
   padding: 0.14em 0.34em;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  hyphens: none;
 }
 
 .exhibit {

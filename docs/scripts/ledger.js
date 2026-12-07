@@ -67,7 +67,10 @@
     root.dataset.lang = lang;
     root.lang = lang === "zh" ? "zh-CN" : "en";
     document.querySelectorAll("[data-en][data-zh]").forEach((el) => {
-      el.innerHTML = lang === "zh" ? el.dataset.zh : el.dataset.en;
+      // The authored markup is the English edition; keep it once, so switching back restores
+      // the inline code rather than flattening the paragraph to plain text.
+      if (!el.hasAttribute("data-en-html")) el.setAttribute("data-en-html", el.innerHTML);
+      el.innerHTML = lang === "zh" ? el.dataset.zh : el.getAttribute("data-en-html");
     });
     document.querySelectorAll("[data-placeholder-en][data-placeholder-zh]").forEach((el) => {
       el.setAttribute("placeholder", lang === "zh" ? el.dataset.placeholderZh : el.dataset.placeholderEn);

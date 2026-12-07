@@ -96,7 +96,7 @@
         <article class="clause" id="c1">
           <div class="clause-no"><span data-en="Clause 01 · install" data-zh="第 01 条 · 安装">Clause 01 · install</span></div>
           <h2 data-en="Install, then read a string" data-zh="先安装，再读一段字符串">Install, then read a string</h2>
-          <p data-en="There is nothing to configure and no file to open. read_csv takes a StringView, so a literal, a buffer or a slice of a downloaded body all go in without a copy at the call boundary." data-zh="无需配置，也不打开文件。read_csv 接收 StringView，因此字面量、缓冲区、下载来的 body 切片都能直接传入，调用边界不产生拷贝。"><code>read_csv</code> takes a <code>StringView</code>, so a literal, a buffer or a slice of a downloaded body all go in without a copy at the call boundary.</p>
+          <p data-en="There is nothing to configure and no file to open. read_csv takes a StringView, so a literal, a buffer or a slice of a downloaded body all go in without a copy at the call boundary." data-zh="无需配置，也不打开文件。&lt;code&gt;read_csv&lt;/code&gt; 接收 &lt;code&gt;StringView&lt;/code&gt;，因此字面量、缓冲区、下载来的 body 切片都能直接传入，调用边界不产生拷贝。"><code>read_csv</code> takes a <code>StringView</code>, so a literal, a buffer or a slice of a downloaded body all go in without a copy at the call boundary.</p>
 
           <div class="exhibit">
             <div class="exhibit-head"><span data-en="Exhibit A · moonbit" data-zh="示例 A · moonbit">Exhibit A · moonbit</span><b>CH. 01</b></div>
@@ -115,7 +115,7 @@
         <article class="clause" id="c2">
           <div class="clause-no"><span data-en="Clause 02 · col" data-zh="第 02 条 · 列">Clause 02 · col</span></div>
           <h2 data-en="Typed Series, nulls and rolling figures" data-zh="强类型列、空值与滚动指标">Typed Series, nulls and rolling figures</h2>
-          <p data-en="Series are built from typed arrays; the optional constructors take an Option per element and keep a validity bitmap rather than a sentinel. Aggregates skip nulls, and the count of skipped cells is always available." data-zh="列由强类型数组构造；可选构造器逐元素接收 Option，用有效位图而不是哨兵值。聚合跳过空值，且随时可查被跳过的格数。">Series are built from typed arrays; the optional constructors take an <code>Option</code> per element and keep a validity bitmap rather than a sentinel. Aggregates skip nulls, and the count of skipped cells is always available.</p>
+          <p data-en="Series are built from typed arrays; the optional constructors take an Option per element and keep a validity bitmap rather than a sentinel. Aggregates skip nulls, and the count of skipped cells is always available." data-zh="列由强类型数组构造；可选构造器逐元素接收 &lt;code&gt;Option&lt;/code&gt;，用有效位图而不是哨兵值。聚合跳过空值，且随时可查被跳过的格数。">Series are built from typed arrays; the optional constructors take an <code>Option</code> per element and keep a validity bitmap rather than a sentinel. Aggregates skip nulls, and the count of skipped cells is always available.</p>
 
           <div class="exhibit">
             <div class="exhibit-head"><span data-en="Exhibit B · moonbit" data-zh="示例 B · moonbit">Exhibit B · moonbit</span><b>CH. 02</b></div>
@@ -135,7 +135,7 @@
         <article class="clause" id="c3">
           <div class="clause-no"><span data-en="Clause 03 · expr" data-zh="第 03 条 · 表达式">Clause 03 · expr</span></div>
           <h2 data-en="A lazy plan you can read before it runs" data-zh="先读计划，再落账">A lazy plan you can read before it runs</h2>
-          <p data-en="filter, summarise and arrange record nodes; nothing is scanned yet. explain prints the plan, and the optimizer folds constants and prunes columns before collect materialises a single value." data-zh="filter、summarise、arrange 只记录节点，此时尚未扫描任何行。explain 打印计划；优化器先做常量折叠与列裁剪，collect 才物化出值。"><code>filter</code>, <code>summarise</code> and <code>arrange</code> record nodes; nothing is scanned yet. <code>explain</code> prints the plan, and the optimizer folds constants and prunes columns before <code>collect</code> materialises a single value.</p>
+          <p data-en="filter, summarise and arrange record nodes; nothing is scanned yet. explain prints the plan, and the optimizer folds constants and prunes columns before collect materialises a single value." data-zh="&lt;code&gt;filter&lt;/code&gt;、&lt;code&gt;summarise&lt;/code&gt;、&lt;code&gt;arrange&lt;/code&gt; 只记录节点，此时尚未扫描任何行。&lt;code&gt;explain&lt;/code&gt; 打印计划；优化器先做常量折叠与列裁剪，&lt;code&gt;collect&lt;/code&gt; 才物化出值。"><code>filter</code>, <code>summarise</code> and <code>arrange</code> record nodes; nothing is scanned yet. <code>explain</code> prints the plan, and the optimizer folds constants and prunes columns before <code>collect</code> materialises a single value.</p>
 
           <div class="exhibit">
             <div class="exhibit-head"><span data-en="Exhibit C · moonbit" data-zh="示例 C · moonbit">Exhibit C · moonbit</span><b>CH. 03</b></div>
@@ -157,7 +157,7 @@
         <article class="clause" id="c4">
           <div class="clause-no"><span data-en="Clause 04 · exec" data-zh="第 04 条 · 执行">Clause 04 · exec</span></div>
           <h2 data-en="Six join modes, one call" data-zh="六种连接，一次调用">Six join modes, one call</h2>
-          <p data-en="JoinHow selects inner, left, right, full, semi or anti. Keys are named per side, so the two frames need not share a column name; suffixes keep colliding columns apart." data-zh="JoinHow 可选内、左、右、全、半、反六种。两侧分别指定键名，两帧不必同名列；后缀让同名非键列不撞车。"><code>JoinHow</code> selects inner, left, right, full, semi or anti. Keys are named per side, so the two frames need not share a column name; suffixes keep colliding columns apart.</p>
+          <p data-en="JoinHow selects inner, left, right, full, semi or anti. Keys are named per side, so the two frames need not share a column name; suffixes keep colliding columns apart." data-zh="&lt;code&gt;JoinHow&lt;/code&gt; 可选内、左、右、全、半、反六种。两侧分别指定键名，两帧不必同名列；后缀让同名非键列不撞车。"><code>JoinHow</code> selects inner, left, right, full, semi or anti. Keys are named per side, so the two frames need not share a column name; suffixes keep colliding columns apart.</p>
 
           <div class="exhibit">
             <div class="exhibit-head"><span data-en="Exhibit D · moonbit" data-zh="示例 D · moonbit">Exhibit D · moonbit</span><b>CH. 04</b></div>
@@ -183,7 +183,7 @@
         <article class="clause" id="c5">
           <div class="clause-no"><span data-en="Clause 05 · windows" data-zh="第 05 条 · 窗口">Clause 05 · windows</span></div>
           <h2 data-en="Windows, then the long and wide of it" data-zh="窗口，以及长宽两种形状">Windows, then the long and wide of it</h2>
-          <p data-en="over(partition_by) attaches a window to an expression, evaluated per partition. pivot_longer and pivot_wider convert between the two shapes a report is asked for; both are plans, not loops over rows." data-zh="over(partition_by) 把窗口挂在表达式上，按分区求值。pivot_longer 与 pivot_wider 在报表需要的长宽两种形状间互换；两者都是计划，不是逐行循环。"><code>over(partition_by)</code> attaches a window to an expression, evaluated per partition. <code>pivot_longer</code> and <code>pivot_wider</code> convert between the two shapes a report is asked for; both are plans, not loops over rows.</p>
+          <p data-en="over(partition_by) attaches a window to an expression, evaluated per partition. pivot_longer and pivot_wider convert between the two shapes a report is asked for; both are plans, not loops over rows." data-zh="&lt;code&gt;over(partition_by)&lt;/code&gt; 把窗口挂在表达式上，按分区求值。&lt;code&gt;pivot_longer&lt;/code&gt; 与 &lt;code&gt;pivot_wider&lt;/code&gt; 在报表需要的长宽两种形状间互换；两者都是计划，不是逐行循环。"><code>over(partition_by)</code> attaches a window to an expression, evaluated per partition. <code>pivot_longer</code> and <code>pivot_wider</code> convert between the two shapes a report is asked for; both are plans, not loops over rows.</p>
 
           <div class="exhibit">
             <div class="exhibit-head"><span data-en="Exhibit E · moonbit" data-zh="示例 E · moonbit">Exhibit E · moonbit</span><b>CH. 05</b></div>
@@ -215,7 +215,7 @@
         <article class="clause" id="c6">
           <div class="clause-no"><span data-en="Clause 06 · io" data-zh="第 06 条 · 读写">Clause 06 · io</span></div>
           <h2 data-en="Frames on the wire, sealed with Zstd" data-zh="帧的往返，以 Zstd 封存">Frames on the wire, sealed with Zstd</h2>
-          <p data-en="write_ipc serialises the schema, the buffers and the validity bitmaps into one frame; with compress=true the body is Zstd. read_ipc takes a limit and decrements it as it decodes, so a frame that lies about its length stops before it can allocate." data-zh="write_ipc 把模式、缓冲区与有效位图序列化成一枚帧；compress=true 时主体走 Zstd。read_ipc 接收上限并随解码逐段扣减，谎报长度的帧在分配之前就被拦下。"><code>write_ipc</code> serialises the schema, the buffers and the validity bitmaps into one frame; with <code>compress=true</code> the body is Zstd. <code>read_ipc</code> takes a limit and decrements it as it decodes, so a frame that lies about its length stops before it can allocate.</p>
+          <p data-en="write_ipc serialises the schema, the buffers and the validity bitmaps into one frame; with compress=true the body is Zstd. read_ipc takes a limit and decrements it as it decodes, so a frame that lies about its length stops before it can allocate." data-zh="&lt;code&gt;write_ipc&lt;/code&gt; 把模式、缓冲区与有效位图序列化成一枚帧；&lt;code&gt;compress=true&lt;/code&gt; 时主体走 Zstd。&lt;code&gt;read_ipc&lt;/code&gt; 接收上限并随解码逐段扣减，谎报长度的帧在分配之前就被拦下。"><code>write_ipc</code> serialises the schema, the buffers and the validity bitmaps into one frame; with <code>compress=true</code> the body is Zstd. <code>read_ipc</code> takes a limit and decrements it as it decodes, so a frame that lies about its length stops before it can allocate.</p>
 
           <div class="exhibit">
             <div class="exhibit-head"><span data-en="Exhibit F · moonbit" data-zh="示例 F · moonbit">Exhibit F · moonbit</span><b>CH. 06</b></div>
@@ -231,7 +231,7 @@
             <div class="exhibit-foot"><span>JSON → Zstd IPC → frame</span><b data-en="Schema and nulls survive the round trip" data-zh="模式与空值往返无损">Schema and nulls survive the round trip</b></div>
           </div>
 
-          <p data-en="For frames larger than memory, collect_chunked materialises a plan in slices and hands each slice to a BlockExecutor; the sequential executor is the default, and a distributed one can be plugged in without touching the plan." data-zh="帧大到装不进内存时，collect_chunked 按片物化计划，把每片交给 BlockExecutor；默认是同进程执行器，换成分布式执行器不必改动计划。">For frames larger than memory, <code>collect_chunked</code> materialises a plan in slices and hands each slice to a <code>BlockExecutor</code>; the sequential executor is the default, and a distributed one can be plugged in without touching the plan.</p>
+          <p data-en="For frames larger than memory, collect_chunked materialises a plan in slices and hands each slice to a BlockExecutor; the sequential executor is the default, and a distributed one can be plugged in without touching the plan." data-zh="帧大到装不进内存时，&lt;code&gt;collect_chunked&lt;/code&gt; 按片物化计划，把每片交给 &lt;code&gt;BlockExecutor&lt;/code&gt;；默认是同进程执行器，换成分布式执行器不必改动计划。">For frames larger than memory, <code>collect_chunked</code> materialises a plan in slices and hands each slice to a <code>BlockExecutor</code>; the sequential executor is the default, and a distributed one can be plugged in without touching the plan.</p>
         </article>
       </div>
     </div>
