@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 106" role="img" aria-label="moondata">
   <title>moondata</title>
-  <defs>
-    <linearGradient id="md-tick" x1="0" y1="1" x2="0.85" y2="0">
-      <stop offset="0%" stop-color="#8a1f28"/><stop offset="52%" stop-color="#b23a44"/><stop offset="100%" stop-color="#d2696c"/>
-    </linearGradient>
-  </defs>
+  <desc>A red impression struck on the register, its check left open to the paper.</desc>
   <!--
-    The auditor's tick.
-    One nib-cut stroke — thick at the turn, hairline at the tip — lands on the ledger's
-    double rule: the check a query gets before a single row is read, and the sub-total
-    rule that carries the figure forward.
+    The impression. Neither moon nor chart: the red stamp pressed on the register — the one mark
+    a ledger makes on a figure it has already audited. The check is not laid on top of the red,
+    it is knocked out of it, so at 16px the seal reads as a single red square with light lifted
+    out of it, and at 128px the relief rule inside the edge shows it was struck, not printed.
+    One colour, so it holds on both stocks: ledger red on cotton, ledger red on obsidian.
   -->
-  <path d="M 10.2,53.3 Q 20.2,72.3 32.1,89.8 Q 33.8,92.8 35.8,89.9 L 90.7,10.6 L 89.3,9.4 L 35.8,69.4 Q 34.2,71.2 32.5,69.5 L 13.8,50.7 Z" fill="url(#md-tick)"/>
-  <path d="M4 91.5H54" fill="none" stroke="#a8323a" stroke-width="2"/>
-  <path d="M4 97H96" fill="none" stroke="#55789a" stroke-width="3"/>
+  <mask id="moondata-press" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="106">
+    <rect x="0" y="0" width="100" height="106" fill="#fff"/>
+    <g transform="translate(10.4,10.2) scale(0.80)" stroke="#000" stroke-width="2.2">
+      <path d="M 10.2,53.3 Q 20.2,72.3 32.1,89.8 Q 33.8,92.8 35.8,89.9 L 90.7,10.6 L 89.3,9.4 L 35.8,69.4 Q 34.2,71.2 32.5,69.5 L 13.8,50.7 Z" fill="#000"/>
+    </g>
+    <rect x="15" y="15" width="70" height="76" fill="none" stroke="#000" stroke-width="1.6"/>
+  </mask>
+  <rect x="8" y="8" width="84" height="90" fill="#bb3b45" mask="url(#moondata-press)"/>
 </svg>
