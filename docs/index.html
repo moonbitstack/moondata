@@ -1,200 +1,396 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme-mode="system" data-resolved-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>moondata — Columnar DataFrames &amp; Lazy Query Optimizer for MoonBit</title>
-  <meta name="description" content="Zero-I/O columnar Series, DataFrames, Polars/dplyr lazy expressions, predicate pushdown, joins, pivots, and CSV/JSON/Zstd-IPC codecs for MoonBit." />
+  <title>moondata — a ledger for columnar data</title>
+  <meta name="description" content="Typed columnar Series, lazy expressions audited by a query optimizer, six joins, windows, pivots, and RFC 4180 CSV, JSON and Zstd columnar IPC, for all four MoonBit targets." />
+  <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/ledger.css" />
-  <script src="./scripts/ledger.js"></script>
+  <script src="./scripts/ledger.js" defer></script>
 </head>
 <body>
-  <header class="gazette-bar">
-    <div class="gazette-bar-inner">
-      <a class="ledger-brand" href="./" aria-label="moondata home">
-        <img src="./assets/logo.svg" alt="" width="28" height="28" />
-        <span class="ledger-brand-word">moondata</span>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="./" aria-current="page"><span class="tab-no">01</span>Ledger</a>
+    <a class="tab" href="./guide.html"><span class="tab-no">02</span>Manual</a>
+    <a class="tab" href="./api.html"><span class="tab-no">03</span>Register</a>
+    <a class="tab" href="https://github.com/moonbitstack/moondata"><span class="tab-no">04</span>GitHub</a>
+  </nav>
+
+  <header class="head">
+    <div class="head-inner">
+      <a class="brand" href="./" aria-label="moondata, home">
+        <img class="brand-mark" src="./assets/logo.svg" alt="" width="30" height="31" />
+        <span class="brand-text">
+          <span class="brand-word">moondata</span>
+          <span class="brand-sub" data-en="Columnar ledger" data-zh="列式账簿">Columnar ledger</span>
+        </span>
       </a>
-      <nav class="ledger-nav" aria-label="Primary">
-        <a href="./" aria-current="page" data-en="Ledger" data-zh="审计台账">Ledger</a>
+
+      <div class="nav" aria-label="Primary">
+        <a href="./" aria-current="page" data-en="Ledger" data-zh="总账">Ledger</a>
         <a href="./guide.html" data-en="Manual" data-zh="算子手册">Manual</a>
-        <a href="./api.html" data-en="Schedule API" data-zh="接口附表">Schedule API</a>
-      </nav>
-      <div class="ledger-ctls">
-        <button class="ledger-btn" id="l-theme-trigger" type="button" aria-label="Paper edition">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4" stroke="currentColor" stroke-width="1.6"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="2.2"/></svg>
-          <span id="l-theme-label">Auto</span>
+        <a href="./api.html" data-en="Register" data-zh="接口附表">Register</a>
+      </div>
+
+      <div class="head-tools">
+        <button class="voucher" id="theme-trigger" type="button" aria-expanded="false" aria-controls="drawer">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="5.6"/><path d="M8 1.2v13.6M1.2 8h13.6" opacity=".45"/></svg>
+          <span id="theme-label">Auto</span>
         </button>
-        <div class="ledger-pop" id="ledger-pop" role="dialog" aria-label="Theme and timezone">
-          <div class="l-pop-lbl" data-en="Ledger Stock" data-zh="纸张四态">Ledger Stock</div>
-          <div class="l-pop-grid">
-            <button class="l-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="l-opt" type="button" data-theme-opt="light" data-en="Broadsheet" data-zh="鲑粉账页">Broadsheet</button>
-            <button class="l-opt" type="button" data-theme-opt="dark" data-en="Terminal" data-zh="暗色终端">Terminal</button>
-            <button class="l-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时切换">Timed</button>
-          </div>
-          <div class="l-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
-          <select class="l-tz" id="l-tz" aria-label="Timezone"></select>
-        </div>
-        <button class="ledger-btn" id="lang-toggle" type="button">中文</button>
-        <a class="ledger-btn" href="https://github.com/moonbitstack/moondata" aria-label="GitHub repository" title="GitHub">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <button class="voucher" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+        <a class="voucher" href="https://github.com/moonbitstack/moondata" aria-label="moondata on GitHub" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub</span>
         </a>
+      </div>
+    </div>
+    <div class="head-rule"></div>
+
+    <div class="drawer" id="drawer" role="dialog" aria-label="Stock and timezone">
+      <div class="drawer-head"><span data-en="Stock" data-zh="纸张">Stock</span><span>04</span></div>
+      <div class="drawer-grid">
+        <button type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+        <button type="button" data-theme-opt="light" data-en="Cotton" data-zh="棉纸账册">Cotton</button>
+        <button type="button" data-theme-opt="dark" data-en="Obsidian" data-zh="曜黑账屏">Obsidian</button>
+        <button type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时切换">Timed</button>
+      </div>
+      <div class="drawer-foot">
+        <label for="tz" data-en="Reading timezone" data-zh="所属时区">Reading timezone</label>
+        <select id="tz"></select>
       </div>
     </div>
   </header>
 
-  <main class="folio-wrap">
-    <!-- Archival Financial Statement Masthead -->
-    <section class="filing-header">
-      <div class="filing-meta-row">
-        <span data-en="FORM MD-10K · COLUMNAR DATAFRAME &amp; LAZY OPTIMIZER" data-zh="报表编号 MD-10K · 列式数据框与惰性查询优化引擎">FORM MD-10K · COLUMNAR DATAFRAME &amp; LAZY OPTIMIZER</span>
-        <span data-en="ALL TARGETS RECONCILED (WASM · WASM-GC · JS · NATIVE)" data-zh="四目标逐位核对一致 (WASM · WASM-GC · JS · NATIVE)">ALL TARGETS RECONCILED (WASM · WASM-GC · JS · NATIVE)</span>
+  <main class="plate">
+    <div class="filed">
+      <span data-en="Form MD-10K · Schedule of columnar operations" data-zh="报表 MD-10K · 列式数据运营明细">Form MD-10K · Schedule of columnar operations</span>
+      <span data-en="Filed in four targets · no host coupling" data-zh="四目标归档 · 零宿主耦合">Filed in four targets · no host coupling</span>
+    </div>
+
+    <section class="masthead">
+      <div>
+        <div class="docket" data-en="Statement of what the library does" data-zh="本库职责说明书">Statement of what the library does</div>
+        <h1 class="statement">
+          <span class="hang" data-en="Every column typed." data-zh="列有定界。">Every column typed.</span><br />
+          <span class="hang" data-en="Every query" data-zh="每一次查询">Every query</span> <em data-en="audited" data-zh="先审后行">audited</em><span data-en=" before it runs." data-zh="。"> before it runs.</span>
+        </h1>
+        <p class="standfirst" data-en="moondata keeps typed Series on ruled stock: seven physical dtypes, null bitmasks, rolling windows, shifts and ranks, with a straight bridge to &lt;code&gt;moonvec&lt;/code&gt; tensors. Lazy expressions are filed as a plan, folded and pushed down before a single row is read, then reconciled through six join modes, window partitions and pivots. Ingestion and archival stay inside the module — RFC 4180 CSV and TSV, strict JSON and NDJSON, and a Zstd columnar IPC frame." data-zh="moondata 把强类型列存摊在账页上：七种物理列类型、空值位图、滑动窗口、移位与秩次，并能与 &lt;code&gt;moonvec&lt;/code&gt; 张量直接互转。惰性表达式先立卷成执行计划，在读取任何一行之前完成常量折叠与谓词下推，再经六类连接、窗口分区与透视重组核销。读入与归档都不离开本库：RFC 4180 的 CSV/TSV、严格 JSON 与 NDJSON，以及 Zstd 压缩的列式 IPC 帧。">moondata keeps typed Series on ruled stock: seven physical dtypes, null bitmasks, rolling windows, shifts and ranks, with a straight bridge to <code>moonvec</code> tensors. Lazy expressions are filed as a plan, folded and pushed down before a single row is read, then reconciled through six join modes, window partitions and pivots. Ingestion and archival stay inside the module — RFC 4180 CSV and TSV, strict JSON and NDJSON, and a Zstd columnar IPC frame.</p>
       </div>
 
-      <div class="filing-grid">
-        <div>
-          <h1 class="filing-h1" data-en="Every Column Typed. Every Query Audited Before Execution." data-zh="列存定界，先审执行计划而后落账。">Every Column Typed. Every Query Audited Before Execution.</h1>
-          <p class="filing-lede" data-en="moondata unites typed columnar Series with null bitmasks, Polars &amp; dplyr lazy relational expressions, constant folding, predicate pushdown, six join modes, window partitions, pivots, and Zstd-compressed binary IPC." data-zh="moondata 将带空值掩码的强类型列存、Polars/dplyr 惰性关系代数、常量折叠、谓词与投影下推、六类连接、窗口分区、透视重塑与 Zstd 列式二进制 IPC 融为一体。">moondata unites typed columnar <code>Series</code> with null bitmasks, Polars &amp; dplyr lazy relational expressions, constant folding, predicate pushdown, six join modes, window partitions, pivots, and Zstd-compressed binary IPC.</p>
-          <div class="voucher-cmd">
-            <code id="install-cmd">moon add moonbitstack/moondata</code>
-            <button class="ledger-btn" type="button" data-copy="#install-cmd" data-en="Copy" data-zh="复制">Copy</button>
-          </div>
+      <div class="card-wrap">
+      <aside class="card" aria-label="Filing particulars">
+        <div class="card-punch" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="card-head"><span data-en="Particulars" data-zh="报表要项">Particulars</span><b>MD-10K</b></div>
+        <div class="card-rows">
+          <div class="row-item"><span data-en="Filing version" data-zh="归档版本">Filing version</span><strong id="m-ver">v0.0.1</strong></div>
+          <div class="row-item"><span data-en="Sub-schedules" data-zh="核算子包">Sub-schedules</span><strong id="m-pkgs">5</strong></div>
+          <div class="row-item"><span data-en="Physical dtypes" data-zh="物理列类型">Physical dtypes</span><strong>7</strong></div>
+          <div class="row-item"><span data-en="Targets reconciled" data-zh="核对目标">Targets reconciled</span><strong>4</strong></div>
+          <div class="row-item total"><span data-en="Host I/O coupling" data-zh="宿主 I/O 耦合">Host I/O coupling</span><strong>0.00</strong></div>
         </div>
-
-        <aside class="summary-voucher" aria-label="Module audit voucher">
-          <div class="voucher-row"><span data-en="Filing Version" data-zh="报表版本">Filing Version</span><strong id="m-ver">v0.0.1</strong></div>
-          <div class="voucher-row"><span data-en="Sub-Schedules (Packages)" data-zh="核算子包">Sub-Schedules (Packages)</span><strong id="m-pkgs">5</strong></div>
-          <div class="voucher-row"><span data-en="Physical DTypes" data-zh="物理列类型">Physical DTypes</span><strong>7</strong></div>
-          <div class="voucher-row is-total"><span data-en="Host I/O Coupling" data-zh="宿主 I/O 耦合">Host I/O Coupling</span><strong>0.00</strong></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Live Compiled MoonBit Balance Schedule & Query Plan Audit -->
-    <section class="schedule-sheet" id="schedule">
-      <div class="schedule-toolbar">
-        <div>
-          <span class="schedule-no" data-en="SCHEDULE I · LIVE IN-BROWSER LAZYFRAME EXECUTION" data-zh="附表壹 · 浏览器实编 LAZYFRAME 查询与优化">SCHEDULE I · LIVE IN-BROWSER LAZYFRAME EXECUTION</span>
-          <strong style="font-family:var(--font-serif);font-size:1.25rem" data-en="Trading Desk Consolidation &amp; Predicate Pushdown" data-zh="交易台汇总核算与谓词下推对照">Trading Desk Consolidation &amp; Predicate Pushdown</strong>
+        <div class="install">
+          <code id="install-cmd">moon add moonbitstack/moondata</code>
+          <button class="voucher" type="button" data-copy="#install-cmd" data-en="Copy" data-zh="复制">Copy</button>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
-          <button class="ledger-btn is-active" type="button" data-group="desk" data-en="GroupBy Desk" data-zh="按部门汇总">GroupBy Desk</button>
-          <button class="ledger-btn" type="button" data-group="quarter" data-en="GroupBy Quarter" data-zh="按季度汇总">GroupBy Quarter</button>
-          <button class="ledger-btn" type="button" data-group="raw" data-en="Unaggregated Rows" data-zh="原始明细账">Unaggregated Rows</button>
-          <button class="ledger-btn" type="button" id="filter-toggle" data-en="Filter: Gross ≥ 220" data-zh="筛选: Gross ≥ 220">Filter: Gross ≥ 220</button>
-        </div>
-      </div>
-
-      <div class="schedule-split">
-        <div class="acct-table-wrap">
-          <table class="acct-table" id="acct-table" aria-live="polite"></table>
-          <div style="margin-top:0.7rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-faint)" id="ipc-footnote">Zstd Columnar IPC: — bytes</div>
-        </div>
-
-        <div class="plan-compare">
-          <div>
-            <span class="schedule-no" data-en="OPTIMIZED LOGICAL PLAN (LazyFrame::explain)" data-zh="优化后逻辑执行计划 (LazyFrame::explain)">OPTIMIZED LOGICAL PLAN (LazyFrame::explain)</span>
-            <pre class="plan-box" id="opt-plan"></pre>
-          </div>
-          <div>
-            <span class="schedule-no" data-en="UNOPTIMIZED AST PLAN" data-zh="优化前原始计划">UNOPTIMIZED AST PLAN</span>
-            <pre class="plan-box" id="raw-plan"></pre>
-          </div>
-        </div>
+      </aside>
+        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring" cx="60" cy="60" r="47" stroke-width="2.6" />
+          <circle class="ring" cx="60" cy="60" r="41" stroke-width="1" stroke-dasharray="2 3" />
+          <path id="seal-path" d="M 22,60 A 38,38 0 0 1 98,60" fill="none" />
+          <text><textPath href="#seal-path" startOffset="50%" text-anchor="middle">RECONCILED · FOUR TARGETS</textPath></text>
+          <text x="60" y="62" text-anchor="middle" style="font-size:19px;letter-spacing:.02em">MD</text>
+          <text x="60" y="78" text-anchor="middle" style="font-size:7px;letter-spacing:.26em">10-K</text>
+        </svg>
       </div>
     </section>
-
-    <!-- Four Audited Notes -->
-    <section class="audit-notes">
-      <article class="note-col">
-        <span class="schedule-no">NOTE 01 · COL</span>
-        <h3 data-en="Typed Columnar Blocks" data-zh="强类型列块与空值掩码">Typed Columnar Blocks</h3>
-        <p data-en="Int64, Float64, Bool, Str, Date, Timestamp, and Binary columns with validity bitmasks, rolling windows, rank, and moonvec NDArray bridge." data-zh="支持七种列物理类型、空值位图、滑动窗口、秩次计算以及与 moonvec 张量互转。"><code>Int64</code>, <code>Float64</code>, <code>Bool</code>, <code>Str</code>, <code>Date</code>, <code>Timestamp</code>, and <code>Binary</code> columns with validity bitmasks and rolling windows.</p>
-      </article>
-      <article class="note-col">
-        <span class="schedule-no">NOTE 02 · EXPR</span>
-        <h3 data-en="Lazy Optimizer Rules" data-zh="惰性代数与下推优化">Lazy Optimizer Rules</h3>
-        <p data-en="Folds constant arithmetic, pushes filter predicates down toward scans, and prunes unreferenced columns before materialization." data-zh="在物化执行前自动完成常量折叠、过滤谓词下推与未引用列裁剪。">Folds constant arithmetic, pushes filter predicates down toward scans, and prunes unreferenced columns before materialization.</p>
-      </article>
-      <article class="note-col">
-        <span class="schedule-no">NOTE 03 · EXEC</span>
-        <h3 data-en="Joins, Windows &amp; Pivots" data-zh="六类连接、窗口与透视">Joins, Windows &amp; Pivots</h3>
-        <p data-en="Inner, Left, Right, Full, Semi, and Anti hash joins alongside Over(partition_by) window expressions and pivot_wider / pivot_longer." data-zh="内置六种连接策略、Over 分区窗口函数与宽长表双向透视。">Inner, Left, Right, Full, Semi, and Anti hash joins alongside <code>Over</code> window expressions and <code>pivot_wider</code> / <code>pivot_longer</code>.</p>
-      </article>
-      <article class="note-col">
-        <span class="schedule-no">NOTE 04 · IO</span>
-        <h3 data-en="CSV, JSON &amp; Zstd IPC" data-zh="CSV、JSON 与压缩列存 IPC">CSV, JSON &amp; Zstd IPC</h3>
-        <p data-en="RFC 4180 CSV/TSV, strict JSON/NDJSON, and compact Zstd-compressed binary IPC frames for zero-copy archival transport." data-zh="支持标准 CSV/TSV、JSON/NDJSON 以及紧凑的 Zstd 压缩二进制列存帧。">RFC 4180 CSV/TSV, strict JSON/NDJSON, and compact Zstd-compressed binary IPC frames for archival transport.</p>
-      </article>
-    </section>
-
-    <footer class="gazette-footer">
-      <span>moondata · Apache-2.0</span>
-      <div class="gazette-footer-links">
-        <a href="./guide.html" data-en="Manual" data-zh="算子手册">Manual</a>
-        <a href="./api.html" data-en="Schedule API" data-zh="接口附表">Schedule API</a>
-        <a href="https://mooncakes.io/docs/moonbitstack/moondata">mooncakes.io</a>
-        <a href="https://github.com/moonbitstack/moondata">GitHub</a>
-      </div>
-    </footer>
   </main>
 
-  <script type="module">
-    let curMode = "desk";
-    let filtered = false;
+  <figure class="band" aria-hidden="true">
+    <svg viewBox="0 0 1180 54" preserveAspectRatio="none">
+      <defs>
+        <pattern id="arrayband" width="72" height="54" patternUnits="userSpaceOnUse">
+          <g stroke="var(--ink)" stroke-width="1" opacity="0.34">
+            <path d="M1 54V24M10 54V18M19 54V12M28 54V30M37 54V20M46 54V14M55 54V8M64 54V34" />
+          </g>
+          <g stroke="var(--ledger-red)" stroke-width="1" opacity="0.62">
+            <path d="M73 54V26M82 54V16M91 54V22" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="1180" height="53" fill="url(#arrayband)" />
+      <path d="M0 53.5H1180" stroke="var(--ink)" stroke-width="1" opacity="0.5" />
+    </svg>
+    <figcaption>
+      <span data-en="Array rhythm · 64 columns to the inch" data-zh="阵列韵律 · 每英寸六十四列">Array rhythm · 64 columns to the inch</span>
+      <span>FIG. 1</span>
+    </figcaption>
+  </figure>
 
-    const tbl = document.getElementById("acct-table");
+  <main class="plate schedule" id="schedule">
+    <div class="schedule-head">
+      <div>
+        <div class="schedule-no" data-en="Schedule I · general ledger" data-zh="附表壹 · 总分类账">Schedule I · general ledger</div>
+        <h2 class="schedule-title" data-en="Trading desk consolidation, audited before execution" data-zh="交易台汇总核算，先审计划后落账">Trading desk consolidation, audited before execution</h2>
+      </div>
+      <div class="folio"><span data-en="Account" data-zh="账户">Account</span><b>4100 · CONSOLIDATED</b></div>
+    </div>
+
+    <p class="schedule-note" data-en="This page is the ledger, not a picture of one. The rows below are printed by the MoonBit engine compiled to JavaScript and shipped with this site: CSV in, &lt;code&gt;LazyFrame&lt;/code&gt;, optimizer, &lt;code&gt;collect&lt;/code&gt;. Change a voucher and the book re-posts." data-zh="这一页就是账册，而不是账册的插图。下面的每一行都由编译成 JavaScript 随站点发布的 MoonBit 引擎算出：CSV 读入、&lt;code&gt;LazyFrame&lt;/code&gt;、优化器、&lt;code&gt;collect&lt;/code&gt;。换一张凭单，账目就重新过账。">This page is the ledger, not a picture of one. The rows below are printed by the MoonBit engine compiled to JavaScript and shipped with this site: CSV in, <code>LazyFrame</code>, optimizer, <code>collect</code>. Change a voucher and the book re-posts.</p>
+
+    <div class="shelf">
+      <span class="shelf-label" data-en="Vouchers" data-zh="凭单">Vouchers</span>
+      <button class="voucher" type="button" data-group="desk" aria-pressed="true" data-en="By desk" data-zh="按交易台">By desk</button>
+      <button class="voucher" type="button" data-group="quarter" aria-pressed="false" data-en="By quarter" data-zh="按季度">By quarter</button>
+      <button class="voucher" type="button" data-group="raw" aria-pressed="false" data-en="Detail lines" data-zh="明细行">Detail lines</button>
+      <button class="voucher" type="button" id="filter-toggle" aria-pressed="false" data-en="Gross ≥ 220" data-zh="毛额 ≥ 220">Gross ≥ 220</button>
+    </div>
+
+    <div class="ledger-split">
+      <section class="account" aria-label="Live ledger">
+        <div class="account-head">
+          <span data-en="General ledger · postings in account 4100" data-zh="总分类账 · 4100 账户分录">General ledger · postings in account 4100</span>
+          <b>MOONDATA</b>
+        </div>
+        <div class="table-scroll">
+          <p class="table-note" data-en="Posted from &lt;code&gt;LazyFrame::collect&lt;/code&gt; — amounts right-aligned, tabular figures" data-zh="由 &lt;code&gt;LazyFrame::collect&lt;/code&gt; 过账 —— 金额右对齐、等宽数字">Posted from <code>LazyFrame::collect</code> — amounts right-aligned, tabular figures</p>
+          <table class="ledger-table" id="ledger-table" aria-live="polite"></table>
+        </div>
+        <div class="ledger-foot">
+          <span id="ipc-note">—</span>
+          <span><b data-en="Carried forward" data-zh="结转下页">Carried forward</b> · C/F</span>
+        </div>
+      </section>
+
+      <aside class="paper" aria-label="Audit working paper">
+        <div class="paper-head"><span data-en="Working paper" data-zh="审计底稿">Working paper</span><b>W/P 4.2</b></div>
+        <h3 class="paper-title" data-en="Plan reconciliation" data-zh="执行计划对账">Plan reconciliation</h3>
+
+        <div class="slip">
+          <div class="slip-head">
+            <span class="slip-title" data-en="As filed · explain(optimized=false)" data-zh="原报计划 · explain(optimized=false)">As filed · explain(optimized=false)</span>
+            <span class="stampmark cut" data-en="Unposted" data-zh="未过账">Unposted</span>
+          </div>
+          <pre class="plan" id="raw-plan">—</pre>
+        </div>
+
+        <div class="slip">
+          <div class="slip-head">
+            <span class="slip-title" data-en="After audit · explain(optimized=true)" data-zh="审核计划 · explain(optimized=true)">After audit · explain(optimized=true)</span>
+            <span class="stampmark kept" data-en="Posted" data-zh="已过账">Posted</span>
+          </div>
+          <pre class="plan" id="opt-plan">—</pre>
+        </div>
+
+        <div class="recon" id="recon">
+          <div class="recon-head" data-en="Reconciliation of the two plans" data-zh="两版计划对照">Reconciliation of the two plans</div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <div class="notes-head">
+        <h2 class="notes-title" id="notes-title" data-en="Notes to the schedule" data-zh="明细表附注">Notes to the schedule</h2>
+        <span class="schedule-no" data-en="Notes 01–04" data-zh="附注 01–04">Notes 01–04</span>
+      </div>
+      <div class="notes-grid">
+        <article class="note">
+          <span class="note-no">01</span>
+          <div>
+            <h3 data-en="Typed columns on ruled stock" data-zh="账格上的强类型列">Typed columns on ruled stock</h3>
+            <p data-en="Int64, Float64, Bool, Str, Date, Timestamp and Binary Series, each carrying a validity bitmap. Null-aware aggregation, rolling windows, shift, rank and a zero-copy hand-off to &lt;code&gt;moonvec&lt;/code&gt; NDArrays." data-zh="Int64、Float64、Bool、Str、Date、Timestamp 与 Binary 七种列，各自携带有效位图。空值感知聚合、滑动窗口、移位、秩次，以及与 moonvec NDArray 的零拷贝交接。">Int64, Float64, Bool, Str, Date, Timestamp and Binary Series, each carrying a validity bitmap. Null-aware aggregation, rolling windows, shift, rank and a zero-copy hand-off to <code>moonvec</code> NDArrays.</p>
+            <svg class="glyph" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 3h40" stroke="currentColor" stroke-width="1.4"/><path d="M0 7.5h26" stroke="currentColor" stroke-width="1"/></svg>
+          </div>
+        </article>
+        <article class="note">
+          <span class="note-no">02</span>
+          <div>
+            <h3 data-en="A plan filed before the fact" data-zh="先立卷，后读行">A plan filed before the fact</h3>
+            <p data-en="Expressions build an AST, not a loop. Constant folding, predicate pushdown and projection pruning rewrite the plan, and &lt;code&gt;explain(optimized=true)&lt;/code&gt; prints exactly what will be scanned." data-zh="表达式先构造语法树，而不是立刻循环。常量折叠、谓词下推与投影裁剪重写计划，&lt;code&gt;explain(optimized=true)&lt;/code&gt; 打出的就是要扫描的内容。">Expressions build an AST, not a loop. Constant folding, predicate pushdown and projection pruning rewrite the plan, and <code>explain(optimized=true)</code> prints exactly what will be scanned.</p>
+            <svg class="glyph" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 3h40" stroke="currentColor" stroke-width="1.4"/><path d="M0 7.5h26" stroke="currentColor" stroke-width="1"/></svg>
+          </div>
+        </article>
+        <article class="note">
+          <span class="note-no">03</span>
+          <div>
+            <h3 data-en="Six joins, windows, pivots" data-zh="六类连接、窗口与透视">Six joins, windows, pivots</h3>
+            <p data-en="Inner, left, right, full, semi and anti hash joins; &lt;code&gt;Over(partition_by)&lt;/code&gt; windows for cumulative and ranked figures; &lt;code&gt;pivot_wider&lt;/code&gt; and &lt;code&gt;pivot_longer&lt;/code&gt; for the two shapes a report is asked for." data-zh="内、左、右、全、半、反六种哈希连接；&lt;code&gt;Over(partition_by)&lt;/code&gt; 窗口累计与排名；&lt;code&gt;pivot_wider&lt;/code&gt; 与 &lt;code&gt;pivot_longer&lt;/code&gt; 覆盖报表需要的两种形状。">Inner, left, right, full, semi and anti hash joins; <code>Over(partition_by)</code> windows for cumulative and ranked figures; <code>pivot_wider</code> and <code>pivot_longer</code> for the two shapes a report is asked for.</p>
+            <svg class="glyph" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 3h40" stroke="currentColor" stroke-width="1.4"/><path d="M0 7.5h26" stroke="currentColor" stroke-width="1"/></svg>
+          </div>
+        </article>
+        <article class="note">
+          <span class="note-no">04</span>
+          <div>
+            <h3 data-en="RFC 4180, JSON, Zstd IPC" data-zh="RFC 4180、JSON 与 Zstd IPC">RFC 4180, JSON, Zstd IPC</h3>
+            <p data-en="Quoted CSV with embedded newlines, TSV, strict JSON and NDJSON, and a compact columnar frame compressed with Zstd, decoded under a hard ceiling so a hostile archive cannot exhaust memory." data-zh="支持带引号内嵌换行的 CSV、TSV、严格 JSON 与 NDJSON，以及 Zstd 压缩的紧凑列式帧；解码在硬性上限内逐段扣减，恶意档案无法撑爆内存。">Quoted CSV with embedded newlines, TSV, strict JSON and NDJSON, and a compact columnar frame compressed with Zstd, decoded under a hard ceiling so a hostile archive cannot exhaust memory.</p>
+            <svg class="glyph" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 3h40" stroke="currentColor" stroke-width="1.4"/><path d="M0 7.5h26" stroke="currentColor" stroke-width="1"/></svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cert" aria-label="Certificate of reconciliation">
+      <div class="cert-inner">
+        <div class="cert-eyebrow" data-en="Certificate of reconciliation" data-zh="核对证明书">Certificate of reconciliation</div>
+        <h2 class="cert-title" data-en="Checked against the toolchain on all four targets" data-zh="对四目标工具链逐项核对">Checked against the toolchain on all four targets</h2>
+        <p class="cert-body" data-en="Series, plans, joins and frames in this module compile from one source to wasm, wasm-gc, js and native. The library reads no clock, opens no socket and touches no disk unless you hand it bytes." data-zh="本模块的列、计划、连接与帧由同一份源码编译到 wasm、wasm-gc、js 与 native。除非你递进字节，本库不读时钟、不开套接字、不碰磁盘。">Series, plans, joins and frames in this module are built and tested on <code>wasm</code>, <code>wasm-gc</code>, <code>js</code> and <code>native</code> from one source. The library reads no clock, opens no socket and touches no disk unless you hand it bytes.</p>
+        <div class="signs">
+          <div class="sign"><b>moonbitstack</b><span data-en="Prepared by" data-zh="编制">Prepared by</span></div>
+          <div class="sign"><b id="cert-version">0.0.1</b><span data-en="Edition on file" data-zh="归档版次">Edition on file</span></div>
+          <div class="sign"><b>Apache-2.0</b><span data-en="Licence" data-zh="许可证">Licence</span></div>
+        </div>
+        <svg class="cert-seal" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="0.8" />
+          <text x="50" y="47" text-anchor="middle" style="font-family:var(--mono);font-size:9px;letter-spacing:.18em;fill:currentColor">AUDITED</text>
+          <text x="50" y="60" text-anchor="middle" style="font-family:var(--mono);font-size:7px;letter-spacing:.24em;fill:currentColor">4 / 4</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div>
+      <span>moondata · <span id="m-ver-foot">v0.0.1</span> · Apache-2.0</span><br />
+      <span class="set" data-en="Set in Bodoni Moda, Newsreader and IBM Plex Mono" data-zh="字体：Bodoni Moda、Newsreader、IBM Plex Mono">Set in Bodoni Moda, Newsreader and IBM Plex Mono</span>
+    </div>
+    <div class="colophon-links">
+      <a href="./guide.html" data-en="Manual" data-zh="算子手册">Manual</a>
+      <a href="./api.html" data-en="Register" data-zh="接口附表">Register</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moondata">mooncakes.io</a>
+      <a href="https://github.com/moonbitstack/moondata">GitHub</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    const table = document.getElementById("ledger-table");
     const optEl = document.getElementById("opt-plan");
     const rawEl = document.getElementById("raw-plan");
-    const ipcNote = document.getElementById("ipc-footnote");
+    const reconEl = document.getElementById("recon");
+    const ipcNote = document.getElementById("ipc-note");
     const filterBtn = document.getElementById("filter-toggle");
+
+    let mode = "desk";
+    let filtered = false;
+
+    const NODE = /(Sort|GroupBy|Filter|Scan|Join|PivotWider|PivotLonger|Projection|Aggregate|Slice|Distinct|Window|Limit)\b/;
+
+    function paintPlan(text) {
+      return text
+        .split("\n")
+        .map((line) => {
+          const esc = line.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+          const m = esc.match(NODE);
+          return m ? `<span class="k">${m[1]}</span>${esc.slice(m.index + m[1].length)}` : esc;
+        })
+        .join("\n");
+    }
+
+    function scanCols(text) {
+      const m = text.match(/Scan\[[^\]]*cols=\(([^)]*)\)/);
+      return m ? m[1].split(",").map((x) => x.trim()).filter(Boolean) : [];
+    }
+
+    const countNodes = (text, name) => (text.match(new RegExp("\\b" + name + "\\b", "g")) || []).length;
+
+    function ledger(rows, headers) {
+      const isText = headers.map((_, i) => rows.every((r) => r[i] !== undefined && Number.isNaN(Number(r[i]))));
+      const textCols = headers.map((_, i) => i).filter((i) => isText[i]);
+      const moneyCols = headers.map((_, i) => i).filter((i) => !isText[i]);
+      const totals = headers.map((_, i) => (isText[i] ? null : rows.reduce((a, r) => a + Number(r[i] || 0), 0)));
+
+      const head =
+        '<thead><tr><th class="tick" scope="col"><span class="sr-only">Tick</span>\u2713</th>' +
+        '<th class="vno" scope="col">V.</th>' +
+        `<th scope="col">${headers[textCols[0]].toUpperCase()}</th>` +
+        moneyCols.map((i) => `<th class="amt" scope="col">${headers[i].toUpperCase()}</th>`).join("") +
+        "</tr></thead>";
+
+      const body = rows
+        .map((r, ri) => {
+          const sub = textCols.slice(1).map((i) => r[i]).filter(Boolean);
+          const particular = `${r[textCols[0]]}${sub.length ? ` <small>${sub.join(" · ")}</small>` : ""}`;
+          const money = moneyCols.map((i) => `<td class="amt">${Number(r[i]).toFixed(2)}</td>`).join("");
+          return `<tr><td class="tick">${ri < 7 ? "\u2713" : ""}</td><td class="vno">${String(ri + 1).padStart(2, "0")}</td><td>${particular}</td>${money}</tr>`;
+        })
+        .join("");
+
+      const totalLabel = document.documentElement.dataset.lang === "zh" ? "\u7ed3\u8f6c\u5408\u8ba1" : "TOTAL CARRIED FORWARD";
+      const total =
+        `<tr class="total-row"><td class="tick"></td><td class="vno">C/F</td><td class="lbl">${totalLabel}</td>` +
+        moneyCols.map((i) => `<td class="amt">${totals[i].toFixed(2)}</td>`).join("") +
+        "</tr>";
+
+      table.innerHTML = head + `<tbody>${body}${total}</tbody>`;
+    }
+
+    const WORDS = {
+      en: { head: "Reconciliation of the two plans", cols: "Columns at the scan", nodes: "Plan nodes", rows: "Rows collected", frame: "Zstd IPC frame", pruned: "pruned", folded: "folded", posted: "posted", sealed: "sealed", none: "—", dropped: "Dropped from the scan", kept: "No column was dropped from the scan" },
+      zh: { head: "两版计划对照", cols: "扫描列数", nodes: "计划节点", rows: "汇集行数", frame: "Zstd IPC 帧", pruned: "已裁剪", folded: "已折叠", posted: "已过账", sealed: "已封存", none: "—", dropped: "扫描时被裁掉的列", kept: "扫描列未被裁剪" },
+    };
+
+    function reconcile(raw, opt, bytes, rows) {
+      const t = WORDS[document.documentElement.dataset.lang === "zh" ? "zh" : "en"];
+      const rawCols = scanCols(raw);
+      const optCols = scanCols(opt);
+      const dropped = rawCols.filter((c) => !optCols.includes(c));
+      const count = (text) => ["Sort", "GroupBy", "Filter", "Scan"].reduce((n, k) => n + countNodes(text, k), 0);
+      const rawNodes = count(raw);
+      const optNodes = count(opt);
+      reconEl.innerHTML = `
+        <div class="recon-head">${t.head}</div>
+        <span>${t.cols}</span><b>${rawCols.length} \u2192 ${optCols.length}</b><span class="lit">${dropped.length ? t.pruned : t.none}</span>
+        <span>${t.nodes}</span><b>${rawNodes} \u2192 ${optNodes}</b><span class="lit">${optNodes < rawNodes ? t.folded : t.none}</span>
+        <span>${t.rows}</span><b>${rows}</b><span class="lit">${t.posted}</span>
+        <span>${t.frame}</span><b>${bytes} B</b><span class="lit">${t.sealed}</span>
+        <div class="recon-drop">${dropped.length ? `${t.dropped}: ${dropped.join(", ")}` : t.kept}</div>`;
+    }
 
     try {
       const mod = await import("./engine/moondata.js");
+
       function render() {
-        const minG = filtered ? 220.0 : 0.0;
-        const res = JSON.parse(mod.audit_schedule(curMode, minG));
-        if (!res.ok) return;
-
-        const lines = res.csv.trim().split("\n").map((r) => r.split(","));
-        const headers = lines[0] || [];
-        const body = lines.slice(1);
-        const isNumCol = headers.map((_, ci) => body.every((r) => r[ci] !== undefined && !Number.isNaN(Number(r[ci]))));
-        const totals = headers.map((_, ci) =>
-          isNumCol[ci] ? body.reduce((acc, r) => acc + Number(r[ci] || 0), 0) : (ci === 0 ? "TOTAL" : "—")
-        );
-
-        const thead = `<thead><tr>${headers.map((h, i) => `<th class="${isNumCol[i] ? "num" : ""}">${h}</th>`).join("")}</tr></thead>`;
-        const tbody = `<tbody>` +
-          body.map((r) => `<tr>${r.map((c, i) => `<td class="${isNumCol[i] ? "num" : ""}">${isNumCol[i] ? Number(c).toFixed(2) : c}</td>`).join("")}</tr>`).join("") +
-          `<tr class="grand-total">${totals.map((t, i) => `<td class="${isNumCol[i] ? "num" : ""}">${typeof t === "number" ? t.toFixed(2) : t}</td>`).join("")}</tr>` +
-          `</tbody>`;
-        if (tbl) tbl.innerHTML = thead + tbody;
-        if (optEl) optEl.textContent = res.optPlan;
-        if (rawEl) rawEl.textContent = res.rawPlan;
-        if (ipcNote) ipcNote.textContent = `Reconciled ${res.rows} rows · Zstd Columnar IPC frame: ${res.ipcBytes} bytes`;
+        const res = JSON.parse(mod.audit_schedule(mode, filtered ? 220 : 0));
+        if (!res.ok) {
+          table.innerHTML = `<tbody><tr><td>${res.error}</td></tr></tbody>`;
+          return;
+        }
+        const lines = res.csv.trim().split("\n").map((l) => l.split(","));
+        const headers = lines[0];
+        const rows = lines.slice(1);
+        ledger(rows, headers);
+        rawEl.innerHTML = paintPlan(res.rawPlan);
+        optEl.innerHTML = paintPlan(res.optPlan);
+        ipcNote.innerHTML =
+          document.documentElement.dataset.lang === "zh"
+            ? `\u5df2\u6838\u9500 <b>${res.rows}</b> \u884c · Zstd \u5217\u5f0f IPC ${res.ipcBytes} B`
+            : `<b>${res.rows}</b> rows reconciled · Zstd columnar IPC ${res.ipcBytes} B`;
+        reconcile(res.rawPlan, res.optPlan, res.ipcBytes, res.rows);
       }
 
       document.querySelectorAll("[data-group]").forEach((b) => {
         b.addEventListener("click", () => {
-          document.querySelectorAll("[data-group]").forEach((x) => x.classList.remove("is-active"));
-          b.classList.add("is-active");
-          curMode = b.dataset.group;
+          document.querySelectorAll("[data-group]").forEach((x) => x.setAttribute("aria-pressed", "false"));
+          b.setAttribute("aria-pressed", "true");
+          mode = b.dataset.group;
           render();
         });
       });
-      if (filterBtn) {
-        filterBtn.addEventListener("click", () => {
-          filtered = !filtered;
-          filterBtn.classList.toggle("is-active", filtered);
-          render();
-        });
-      }
+      filterBtn.addEventListener("click", () => {
+        filtered = !filtered;
+        filterBtn.setAttribute("aria-pressed", String(filtered));
+        render();
+      });
       render();
-    } catch (_) {
-      if (optEl) optEl.textContent = "Build docs/engine/moondata.js to run live queries.";
+      document.addEventListener("moondata:lang", render);
+    } catch (err) {
+      optEl.textContent = "Build docs/engine/moondata.js to run live queries.";
     }
   </script>
 </body>

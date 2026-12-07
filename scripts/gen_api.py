@@ -18,6 +18,17 @@ DECL_SRC = re.compile(
 SKIP_IMPL = re.compile(r"::(equal|not_equal|output|to_string|to_repr|hash|hash_combine|compare)\(")
 
 
+def short_name(pkg_name):
+    return pkg_name.split("moonbitstack/", 1)[-1]
+
+
+def kind_of(line):
+    m = re.match(r"^pub(?:\([a-z]+\))?\s+(fn|let|struct|enum|suberror|trait|type|impl|using)\b", line)
+    if not m:
+        return "decl"
+    return {"suberror": "error", "using": "use", "type": "alias"}.get(m.group(1), m.group(1))
+
+
 def read_meta():
     mod = (ROOT / "moon.mod").read_text(encoding="utf-8")
     name = re.search(r'^name\s*=\s*"([^"]+)"', mod, re.M).group(1)
@@ -90,26 +101,30 @@ def main():
         packages.append((pkg_name, slug, entries, docs))
 
     total_items = sum(len(e) for _, _, e, _ in packages)
-    nav_html = "\n        ".join(
-        f'<a href="#{slug}">{html.escape(pkg_name.split("moonbitstack/")[-1])} <small>({len(entries)})</small></a>'
-        for pkg_name, slug, entries, _ in packages
+    nav_html = "\n          ".join(
+        f'<a href="#{slug}"><i>{i + 1:02d}</i><span>{html.escape(short_name(pkg_name))}</span><b>{len(entries)}</b></a>'
+        for i, (pkg_name, slug, entries, _) in enumerate(packages)
     )
 
     sec_parts = []
-    for pkg_name, slug, entries, docs in packages:
+    for i, (pkg_name, slug, entries, docs) in enumerate(packages):
         rows = []
         for item in entries:
             sig = html.escape("\n".join(item["lines"]), quote=False)
             doc = docs.get(item["key"], "")
             doc_html = f'\n            <p class="decl-doc">{html.escape(doc, quote=False)}</p>' if doc else ""
             rows.append(
-                f'          <div class="decl-line">\n'
-                f'            <pre class="decl-sig" data-nocheck>{sig}</pre>{doc_html}\n'
+                f'          <div class="decl">\n'
+                f'            <span class="decl-kind">{kind_of(item["lines"][0])}</span>\n'
+                f"            <div>\n"
+                f'              <pre class="decl-sig" data-nocheck>{sig}</pre>{doc_html}\n'
+                f"            </div>\n"
                 f"          </div>"
             )
         sec_parts.append(
-            f'        <section class="folio-sec" data-pkg="{html.escape(pkg_name)}" id="{slug}">\n'
-            f'          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--rule-heavy);padding-bottom:0.5rem;margin-bottom:0.8rem"><h2 style="margin:0;font-size:1.1rem">{html.escape(pkg_name)}</h2><span class="schedule-no" style="margin:0">{len(entries)} items</span></div>\n'
+            f'        <section class="subschedule" data-pkg="{html.escape(pkg_name)}" id="{slug}">\n'
+            f'          <div class="subschedule-head"><h2>{html.escape(short_name(pkg_name))}</h2>'
+            f'<span class="count">Sub-schedule {i + 1:02d} · {len(entries)} declarations</span></div>\n'
             + "\n".join(rows)
             + "\n        </section>"
         )
@@ -128,6 +143,8 @@ def main():
         idx = INDEX.read_text(encoding="utf-8")
         idx = re.sub(r'(<strong id="m-ver">)[^<]+(</strong>)', rf"\g<1>v{version}\2", idx)
         idx = re.sub(r'(<strong id="m-pkgs">)[^<]+(</strong>)', rf"\g<1>{len(packages)}\2", idx)
+        idx = re.sub(r'(<b id="cert-version">)[^<]+(</b>)', rf"\g<1>{version}\2", idx)
+        idx = re.sub(r'(<span id="m-ver-foot">)v[^<]+(</span>)', rf"\g<1>v{version}\2", idx)
         INDEX.write_text(idx, encoding="utf-8", newline="\n")
 
     print(f"wrote {OUT.relative_to(ROOT)} ({len(packages)} packages, {total_items} declarations)")

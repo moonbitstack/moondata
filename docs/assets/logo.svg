@@ -1,26 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="moondata">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 104" role="img" aria-label="moondata">
   <title>moondata</title>
   <defs>
-    <linearGradient id="md-steel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6b85a6"/>
-      <stop offset="55%" stop-color="#435b78"/>
-      <stop offset="100%" stop-color="#293b52"/>
+    <linearGradient id="md-ink" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#5b7d9f"/>
+      <stop offset="48%" stop-color="#2b4259"/>
+      <stop offset="100%" stop-color="#141f2b"/>
     </linearGradient>
-    <linearGradient id="md-claret" x1="0" y1="0" x2="0.9" y2="1">
-      <stop offset="0%" stop-color="#e35252"/>
-      <stop offset="55%" stop-color="#b82e30"/>
-      <stop offset="100%" stop-color="#851c20"/>
-    </linearGradient>
-    <linearGradient id="md-brass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e3b15a"/>
-      <stop offset="100%" stop-color="#a87424"/>
+    <linearGradient id="md-vermilion" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#d75c5c"/>
+      <stop offset="48%" stop-color="#ab343c"/>
+      <stop offset="100%" stop-color="#7f1f27"/>
     </linearGradient>
   </defs>
-  <!-- Three silky calligraphic columnar sails sweeping smoothly out of a double-rule balance arc -->
-  <path d="M18 88 C22 50 44 20 82 12 C62 28 50 52 48 84 L30 85 C31 66 37 49 47 35 C33 48 23 67 18 88 Z" fill="url(#md-steel)"/>
-  <path d="M56 84 C57 53 71 29 98 18 C85 35 78 56 77 83 Z" fill="url(#md-claret)"/>
-  <path d="M85 83 C86 61 94 43 111 32 C103 47 100 63 100 84 Z" fill="url(#md-brass)"/>
-  <!-- Silky calligraphic accounting double-underline -->
-  <path d="M15 95 C46 89 82 89 113 95" fill="none" stroke="#5b7391" stroke-width="4.2" stroke-linecap="round"/>
-  <path d="M23 105 C50 100 78 100 105 105" fill="none" stroke="#c83c3c" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M14,86 L14,50 C14,26 55,26 55,50 L55,86 L43,86 L43,52 C43,38 26,38 26,52 L26,86 Z" fill="url(#md-ink)"/>
+  <path d="M43,86 L43,50 C43,26 84,26 84,50 L84,86 L72,86 L72,52 C72,38 55,38 55,52 L55,86 Z" fill="url(#md-vermilion)"/>
+  <rect x="43" y="48" width="12" height="38" fill="url(#md-ink)"/>
+  <path d="M8,92.5 L92,92.5" fill="none" stroke="#1b2a3a" stroke-width="2.2"/>
+  <path d="M30,99 L92,99" fill="none" stroke="#ab343c" stroke-width="1.2"/>
 </svg>

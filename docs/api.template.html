@@ -1,80 +1,118 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme-mode="system" data-resolved-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Schedule API — moondata</title>
-  <meta name="description" content="Complete API schedule for moondata generated from pkg.generated.mbti and source doc comments." />
+  <title>Register — moondata</title>
+  <meta name="description" content="Complete register of moondata declarations, generated from pkg.generated.mbti and source doc comments." />
+  <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/ledger.css" />
-  <script src="./scripts/ledger.js"></script>
+  <script src="./scripts/ledger.js" defer></script>
 </head>
 <body>
-  <header class="gazette-bar">
-    <div class="gazette-bar-inner">
-      <a class="ledger-brand" href="./" aria-label="moondata home">
-        <img src="./assets/logo.svg" alt="" width="28" height="28" />
-        <span class="ledger-brand-word">moondata</span>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="./"><span class="tab-no">01</span>Ledger</a>
+    <a class="tab" href="./guide.html"><span class="tab-no">02</span>Manual</a>
+    <a class="tab" href="./api.html" aria-current="page"><span class="tab-no">03</span>Register</a>
+    <a class="tab" href="https://github.com/moonbitstack/moondata"><span class="tab-no">04</span>GitHub</a>
+  </nav>
+
+  <header class="head">
+    <div class="head-inner">
+      <a class="brand" href="./" aria-label="moondata, home">
+        <img class="brand-mark" src="./assets/logo.svg" alt="" width="30" height="31" />
+        <span class="brand-text">
+          <span class="brand-word">moondata</span>
+          <span class="brand-sub" data-en="Columnar ledger" data-zh="列式账簿">Columnar ledger</span>
+        </span>
       </a>
-      <nav class="ledger-nav" aria-label="Primary">
-        <a href="./" data-en="Ledger" data-zh="审计台账">Ledger</a>
+      <div class="nav" aria-label="Primary">
+        <a href="./" data-en="Ledger" data-zh="总账">Ledger</a>
         <a href="./guide.html" data-en="Manual" data-zh="算子手册">Manual</a>
-        <a href="./api.html" aria-current="page" data-en="Schedule API" data-zh="接口附表">Schedule API</a>
-      </nav>
-      <div class="ledger-ctls">
-        <button class="ledger-btn" id="l-theme-trigger" type="button" aria-label="Paper edition">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4" stroke="currentColor" stroke-width="1.6"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="2.2"/></svg>
-          <span id="l-theme-label">Auto</span>
+        <a href="./api.html" aria-current="page" data-en="Register" data-zh="接口附表">Register</a>
+      </div>
+      <div class="head-tools">
+        <button class="voucher" id="theme-trigger" type="button" aria-expanded="false" aria-controls="drawer">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="5.6"/><path d="M8 1.2v13.6M1.2 8h13.6" opacity=".45"/></svg>
+          <span id="theme-label">Auto</span>
         </button>
-        <div class="ledger-pop" id="ledger-pop" role="dialog" aria-label="Theme and timezone">
-          <div class="l-pop-lbl" data-en="Ledger Stock" data-zh="纸张四态">Ledger Stock</div>
-          <div class="l-pop-grid">
-            <button class="l-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="l-opt" type="button" data-theme-opt="light" data-en="Broadsheet" data-zh="鲑粉账页">Broadsheet</button>
-            <button class="l-opt" type="button" data-theme-opt="dark" data-en="Terminal" data-zh="暗色终端">Terminal</button>
-            <button class="l-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时切换">Timed</button>
-          </div>
-          <div class="l-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
-          <select class="l-tz" id="l-tz" aria-label="Timezone"></select>
-        </div>
-        <button class="ledger-btn" id="lang-toggle" type="button">中文</button>
-        <a class="ledger-btn" href="https://github.com/moonbitstack/moondata" aria-label="GitHub repository" title="GitHub">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <button class="voucher" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+        <a class="voucher" href="https://github.com/moonbitstack/moondata" aria-label="moondata on GitHub" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub</span>
         </a>
+      </div>
+    </div>
+    <div class="head-rule"></div>
+    <div class="drawer" id="drawer" role="dialog" aria-label="Stock and timezone">
+      <div class="drawer-head"><span data-en="Stock" data-zh="纸张">Stock</span><span>04</span></div>
+      <div class="drawer-grid">
+        <button type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+        <button type="button" data-theme-opt="light" data-en="Cotton" data-zh="棉纸账册">Cotton</button>
+        <button type="button" data-theme-opt="dark" data-en="Obsidian" data-zh="曜黑账屏">Obsidian</button>
+        <button type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时切换">Timed</button>
+      </div>
+      <div class="drawer-foot">
+        <label for="tz" data-en="Reading timezone" data-zh="所属时区">Reading timezone</label>
+        <select id="tz"></select>
       </div>
     </div>
   </header>
 
-  <main class="folio-wrap">
-    <section class="filing-header">
-      <div class="filing-meta-row">
-        <span>v<!-- VERSION --> · <!-- PKG_COUNT --> PACKAGES</span>
-        <span><!-- ITEM_COUNT --> RECONCILED DECLARATIONS</span>
-      </div>
-      <h1 class="filing-h1" style="margin-bottom:0.4rem" data-en="Complete Public API Schedule" data-zh="公开接口完整核销附表">Complete Public API Schedule</h1>
-      <p style="margin:0;color:var(--ink-soft)" data-en="Generated deterministically from pkg.generated.mbti and source doc comments." data-zh="由各子包 pkg.generated.mbti 与源码文档注释自动生成。">Generated deterministically from <code>pkg.generated.mbti</code> and source doc comments.</p>
-    </section>
-
-    <div class="folio-cols">
-      <aside class="folio-toc">
-        <h4 data-en="Packages" data-zh="子包附表">Packages</h4>
-        <!-- PKG_NAV -->
-      </aside>
-      <div>
-        <input class="folio-search" id="folio-search" type="search" placeholder="Filter Series, DataFrame, LazyFrame, Expr, Joins, and IPC..." data-placeholder-en="Filter Series, DataFrame, LazyFrame, Expr, Joins, and IPC..." data-placeholder-zh="筛选 Series、DataFrame、LazyFrame 与连接算子…" aria-label="Filter declarations" />
-        <!-- GENERATED_API -->
-      </div>
+  <main class="plate">
+    <div class="filed">
+      <span>v<!-- VERSION --> · <!-- PKG_COUNT --> packages · <!-- ITEM_COUNT --> declarations</span>
+      <span data-en="Extracted from pkg.generated.mbti" data-zh="由 pkg.generated.mbti 抽取">Extracted from pkg.generated.mbti</span>
     </div>
 
-    <footer class="gazette-footer">
-      <span>moondata · v<!-- VERSION --> · Apache-2.0</span>
-      <div class="gazette-footer-links">
-        <a href="./" data-en="Ledger" data-zh="审计台账">Ledger</a>
-        <a href="./guide.html" data-en="Manual" data-zh="算子手册">Manual</a>
-        <a href="https://mooncakes.io/docs/moonbitstack/moondata">mooncakes.io</a>
-        <a href="https://github.com/moonbitstack/moondata">GitHub</a>
+    <section class="masthead" style="grid-template-columns:minmax(0,1fr);border-bottom-width:2px">
+      <div>
+        <div class="docket" data-en="Public declarations, in order of filing" data-zh="公开声明，按归档次序">Public declarations, in order of filing</div>
+        <h1 class="statement" style="font-size:clamp(2.2rem,4.4vw,3.4rem)">
+          <span data-en="Register of" data-zh="公开接口">Register of</span> <em data-en="declarations." data-zh="一览。">declarations.</em>
+        </h1>
+        <p class="schedule-note" style="padding-bottom:6px" data-en="Every public type, function, method, value and trait, grouped by package. The page is generated from the compiled interfaces and the doc comments beside the source, so nothing here is hand-copied." data-zh="逐包列出全部公开类型、函数、方法、值与 trait。本页由编译后的接口与源码旁的文档注释生成，没有任何一行是手抄的。">Every public type, function, method, value and trait, grouped by package. The page is generated from the compiled interfaces and the doc comments beside the source, so nothing here is hand-copied.</p>
       </div>
-    </footer>
+    </section>
+
+    <div class="register">
+      <div class="reg-tools">
+        <label class="reg-search" for="reg-search">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
+          <input id="reg-search" type="search" placeholder="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-en="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-zh="筛选 Series、LazyFrame、连接、透视、IPC…" aria-label="Filter declarations" />
+        </label>
+        <span class="reg-count"><b id="reg-shown"><!-- ITEM_COUNT --></b> / <!-- ITEM_COUNT --></span>
+      </div>
+
+      <div class="reg-body">
+        <aside class="index">
+          <h4 data-en="Packages" data-zh="子包">Packages</h4>
+          <!-- PKG_NAV -->
+        </aside>
+        <div>
+          <!-- GENERATED_API -->
+        </div>
+      </div>
+    </div>
   </main>
+
+  <footer class="colophon">
+    <div>
+      <span>moondata · v<!-- VERSION --> · Apache-2.0</span><br />
+      <span class="set" data-en="Set in Bodoni Moda, Newsreader and IBM Plex Mono" data-zh="字体：Bodoni Moda、Newsreader、IBM Plex Mono">Set in Bodoni Moda, Newsreader and IBM Plex Mono</span>
+    </div>
+    <div class="colophon-links">
+      <a href="./" data-en="Ledger" data-zh="总账">Ledger</a>
+      <a href="./guide.html" data-en="Manual" data-zh="算子手册">Manual</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moondata">mooncakes.io</a>
+      <a href="https://github.com/moonbitstack/moondata">GitHub</a>
+    </div>
+  </footer>
 </body>
 </html>

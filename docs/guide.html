@@ -1,125 +1,253 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme-mode="system" data-resolved-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Manual — moondata</title>
-  <meta name="description" content="Progressive manual for moondata: CSV/JSON ingestion, LazyFrame expressions, joins, pivots, and Zstd IPC." />
+  <meta name="description" content="A progressive manual for moondata: typed Series, lazy plans, joins, windows, pivots, and the CSV, JSON and Zstd IPC codecs." />
+  <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/ledger.css" />
-  <script src="./scripts/ledger.js"></script>
+  <script src="./scripts/ledger.js" defer></script>
 </head>
 <body>
-  <header class="gazette-bar">
-    <div class="gazette-bar-inner">
-      <a class="ledger-brand" href="./" aria-label="moondata home">
-        <img src="./assets/logo.svg" alt="" width="28" height="28" />
-        <span class="ledger-brand-word">moondata</span>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="./"><span class="tab-no">01</span>Ledger</a>
+    <a class="tab" href="./guide.html" aria-current="page"><span class="tab-no">02</span>Manual</a>
+    <a class="tab" href="./api.html"><span class="tab-no">03</span>Register</a>
+    <a class="tab" href="https://github.com/moonbitstack/moondata"><span class="tab-no">04</span>GitHub</a>
+  </nav>
+
+  <header class="head">
+    <div class="head-inner">
+      <a class="brand" href="./" aria-label="moondata, home">
+        <img class="brand-mark" src="./assets/logo.svg" alt="" width="30" height="31" />
+        <span class="brand-text">
+          <span class="brand-word">moondata</span>
+          <span class="brand-sub" data-en="Columnar ledger" data-zh="列式账簿">Columnar ledger</span>
+        </span>
       </a>
-      <nav class="ledger-nav" aria-label="Primary">
-        <a href="./" data-en="Ledger" data-zh="审计台账">Ledger</a>
+      <div class="nav" aria-label="Primary">
+        <a href="./" data-en="Ledger" data-zh="总账">Ledger</a>
         <a href="./guide.html" aria-current="page" data-en="Manual" data-zh="算子手册">Manual</a>
-        <a href="./api.html" data-en="Schedule API" data-zh="接口附表">Schedule API</a>
-      </nav>
-      <div class="ledger-ctls">
-        <button class="ledger-btn" id="l-theme-trigger" type="button" aria-label="Paper edition">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4" stroke="currentColor" stroke-width="1.6"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="2.2"/></svg>
-          <span id="l-theme-label">Auto</span>
+        <a href="./api.html" data-en="Register" data-zh="接口附表">Register</a>
+      </div>
+      <div class="head-tools">
+        <button class="voucher" id="theme-trigger" type="button" aria-expanded="false" aria-controls="drawer">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="5.6"/><path d="M8 1.2v13.6M1.2 8h13.6" opacity=".45"/></svg>
+          <span id="theme-label">Auto</span>
         </button>
-        <div class="ledger-pop" id="ledger-pop" role="dialog" aria-label="Theme and timezone">
-          <div class="l-pop-lbl" data-en="Ledger Stock" data-zh="纸张四态">Ledger Stock</div>
-          <div class="l-pop-grid">
-            <button class="l-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="l-opt" type="button" data-theme-opt="light" data-en="Broadsheet" data-zh="鲑粉账页">Broadsheet</button>
-            <button class="l-opt" type="button" data-theme-opt="dark" data-en="Terminal" data-zh="暗色终端">Terminal</button>
-            <button class="l-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时切换">Timed</button>
-          </div>
-          <div class="l-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
-          <select class="l-tz" id="l-tz" aria-label="Timezone"></select>
-        </div>
-        <button class="ledger-btn" id="lang-toggle" type="button">中文</button>
-        <a class="ledger-btn" href="https://github.com/moonbitstack/moondata" aria-label="GitHub repository" title="GitHub">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <button class="voucher" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+        <a class="voucher" href="https://github.com/moonbitstack/moondata" aria-label="moondata on GitHub" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub</span>
         </a>
+      </div>
+    </div>
+    <div class="head-rule"></div>
+    <div class="drawer" id="drawer" role="dialog" aria-label="Stock and timezone">
+      <div class="drawer-head"><span data-en="Stock" data-zh="纸张">Stock</span><span>04</span></div>
+      <div class="drawer-grid">
+        <button type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+        <button type="button" data-theme-opt="light" data-en="Cotton" data-zh="棉纸账册">Cotton</button>
+        <button type="button" data-theme-opt="dark" data-en="Obsidian" data-zh="曜黑账屏">Obsidian</button>
+        <button type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时切换">Timed</button>
+      </div>
+      <div class="drawer-foot">
+        <label for="tz" data-en="Reading timezone" data-zh="所属时区">Reading timezone</label>
+        <select id="tz"></select>
       </div>
     </div>
   </header>
 
-  <main class="folio-wrap">
-    <section class="filing-header">
-      <div class="filing-meta-row">
-        <span data-en="OPERATING MANUAL · RELATIONAL &amp; COLUMNAR VERBS" data-zh="算子手册 · 关系代数与列存操作">OPERATING MANUAL · RELATIONAL &amp; COLUMNAR VERBS</span>
-        <span>MOONDATA</span>
+  <main class="plate">
+    <div class="filed">
+      <span data-en="Operating manual · clauses 01–06" data-zh="算子手册 · 第 01–06 条">Operating manual · clauses 01–06</span>
+      <span data-en="Every exhibit compiles against this commit" data-zh="全部示例随本提交编译">Every exhibit compiles against this commit</span>
+    </div>
+
+    <section class="masthead" style="grid-template-columns:minmax(0,1fr);border-bottom-width:2px">
+      <div>
+        <div class="docket" data-en="From a CSV string to a sealed frame" data-zh="从一段 CSV 到一枚封存帧">From a CSV string to a sealed frame</div>
+        <h1 class="statement" style="font-size:clamp(2.2rem,4.4vw,3.4rem)">
+          <span data-en="Ingest, plan," data-zh="读入、立卷、">Ingest, plan,</span> <em data-en="reconcile." data-zh="核销。">reconcile.</em>
+        </h1>
+        <p class="schedule-note" style="padding-bottom:6px" data-en="Six clauses, in the order you will need them. Each exhibit is MoonBit you can paste as it stands; the note under it is what the code returns." data-zh="六条，按你实际会需要的顺序。每段示例都可以原样粘贴运行；下方的说明就是它返回的结果。">Six clauses, in the order you will need them. Each exhibit is MoonBit you can paste as it stands; the note under it is what the code returns.</p>
       </div>
-      <h1 class="filing-h1" style="margin-bottom:0.4rem" data-en="Ingest, Optimize, Reconcile, Archive" data-zh="读入、优化、核销、归档">Ingest, Optimize, Reconcile, Archive</h1>
-      <p style="margin:0;color:var(--ink-soft)" data-en="Every code schedule below is compiled and checked against moondata in CI." data-zh="以下全部代码示例均在 CI 中编译核验。">Every code schedule below is compiled and checked against <code>moondata</code> in CI.</p>
     </section>
 
-    <div class="folio-cols">
-      <aside class="folio-toc">
-        <h4 data-en="Schedules" data-zh="章节">Schedules</h4>
-        <a href="#m-lazy">1. LazyFrame &amp; Summarise</a>
-        <a href="#m-join">2. Joins &amp; Window Over</a>
-        <a href="#m-ipc">3. Zstd Columnar IPC</a>
+    <div class="manual">
+      <aside class="index">
+        <h4 data-en="Contents" data-zh="目录">Contents</h4>
+        <a href="#c1"><i>01</i><span data-en="Install and read" data-zh="安装与读入">Install and read</span></a>
+        <a href="#c2"><i>02</i><span data-en="Typed Series and nulls" data-zh="强类型列与空值">Typed Series and nulls</span></a>
+        <a href="#c3"><i>03</i><span data-en="A lazy plan" data-zh="惰性计划">A lazy plan</span></a>
+        <a href="#c4"><i>04</i><span data-en="Joins" data-zh="连接">Joins</span></a>
+        <a href="#c5"><i>05</i><span data-en="Windows and pivots" data-zh="窗口与透视">Windows and pivots</span></a>
+        <a href="#c6"><i>06</i><span data-en="Frames on the wire" data-zh="帧的往返">Frames on the wire</span></a>
       </aside>
 
       <div>
-        <article class="folio-sec" id="m-lazy">
-          <span class="schedule-no">SCHEDULE 01</span>
-          <h2 data-en="Lazy Filtering, Aggregation &amp; Ordering" data-zh="惰性筛选、分组汇总与排序">Lazy Filtering, Aggregation &amp; Ordering</h2>
-          <p data-en="Build a LazyFrame pipeline from CSV or in-memory Series and materialize with @moondata.collect." data-zh="从 CSV 或内存列构造 LazyFrame 管道，经优化器裁剪后通过 @moondata.collect 物化结果。">Build a <code>LazyFrame</code> pipeline from CSV or in-memory <code>Series</code> and materialize with <code>@moondata.collect</code>.</p>
-          <pre class="plan-box" data-nocheck>moon add moonbitstack/moondata</pre>
-          <pre class="plan-box" data-lang="mbt">test {
+        <article class="clause" id="c1">
+          <div class="clause-no"><span data-en="Clause 01 · install" data-zh="第 01 条 · 安装">Clause 01 · install</span></div>
+          <h2 data-en="Install, then read a string" data-zh="先安装，再读一段字符串">Install, then read a string</h2>
+          <p data-en="There is nothing to configure and no file to open. read_csv takes a StringView, so a literal, a buffer or a slice of a downloaded body all go in without a copy at the call boundary." data-zh="无需配置，也不打开文件。read_csv 接收 StringView，因此字面量、缓冲区、下载来的 body 切片都能直接传入，调用边界不产生拷贝。"><code>read_csv</code> takes a <code>StringView</code>, so a literal, a buffer or a slice of a downloaded body all go in without a copy at the call boundary.</p>
+
+          <div class="exhibit">
+            <div class="exhibit-head"><span data-en="Exhibit A · moonbit" data-zh="示例 A · moonbit">Exhibit A · moonbit</span><b>CH. 01</b></div>
+            <pre data-lang="mbt">test {
   let df = @moondata.read_csv("region,sales\neast,10.0\nwest,25.0\neast,15.0\n")
-  let out = @moondata.collect(
-    @moondata.LazyFrame::from_df(df)
-      .filter(@moondata.col("sales").ge(@moondata.lit_f64(10.0)))
-      .summarise(["region"], [@moondata.col("sales").sum().alias_("total")])
-      .arrange([@moondata.SortKey::desc("total")]),
+  assert_eq(df.height(), 3)
+  assert_eq(df.width(), 2)
+  assert_eq(df.column_names()[0], "region")
+}</pre>
+            <div class="exhibit-foot"><span>3 rows · 2 columns</span><b data-en="Compiles on all four targets" data-zh="四目标均可编译">Compiles on all four targets</b></div>
+          </div>
+
+          <div class="tip" data-en="&lt;b&gt;Cost note.&lt;/b&gt; Parsing allocates the columns, not the rows: a 3-column frame of a million lines holds three column buffers and one validity bitmap each." data-zh="&lt;b&gt;成本提示。&lt;/b&gt;解析只分配列，不分配行：三列百万行的帧只有三条列缓冲，各自一张有效位图。"><b>Cost note.</b> Parsing allocates the columns, not the rows: a 3-column frame of a million lines holds three column buffers and one validity bitmap each.</div>
+        </article>
+
+        <article class="clause" id="c2">
+          <div class="clause-no"><span data-en="Clause 02 · col" data-zh="第 02 条 · 列">Clause 02 · col</span></div>
+          <h2 data-en="Typed Series, nulls and rolling figures" data-zh="强类型列、空值与滚动指标">Typed Series, nulls and rolling figures</h2>
+          <p data-en="Series are built from typed arrays; the optional constructors take an Option per element and keep a validity bitmap rather than a sentinel. Aggregates skip nulls, and the count of skipped cells is always available." data-zh="列由强类型数组构造；可选构造器逐元素接收 Option，用有效位图而不是哨兵值。聚合跳过空值，且随时可查被跳过的格数。">Series are built from typed arrays; the optional constructors take an <code>Option</code> per element and keep a validity bitmap rather than a sentinel. Aggregates skip nulls, and the count of skipped cells is always available.</p>
+
+          <div class="exhibit">
+            <div class="exhibit-head"><span data-en="Exhibit B · moonbit" data-zh="示例 B · moonbit">Exhibit B · moonbit</span><b>CH. 02</b></div>
+            <pre data-lang="mbt">test {
+  let qty : @moondata.Series = @moondata.Series::from_i64_opt(
+    "qty", [Some(1L), None, Some(3L), Some(6L)],
   )
+  assert_eq(qty.null_count(), 1)
+  assert_eq(qty.len(), 4)
+  assert_eq(qty.sum().as_i64().unwrap(), 10L)
+  assert_eq(qty.rolling_sum(2).len(), 4)
+}</pre>
+            <div class="exhibit-foot"><span>1 null · sum 10 · window 2</span><b data-en="Rolling sum keeps the row count" data-zh="滚动求和保持行数">Rolling sum keeps the row count</b></div>
+          </div>
+        </article>
+
+        <article class="clause" id="c3">
+          <div class="clause-no"><span data-en="Clause 03 · expr" data-zh="第 03 条 · 表达式">Clause 03 · expr</span></div>
+          <h2 data-en="A lazy plan you can read before it runs" data-zh="先读计划，再落账">A lazy plan you can read before it runs</h2>
+          <p data-en="filter, summarise and arrange record nodes; nothing is scanned yet. explain prints the plan, and the optimizer folds constants and prunes columns before collect materialises a single value." data-zh="filter、summarise、arrange 只记录节点，此时尚未扫描任何行。explain 打印计划；优化器先做常量折叠与列裁剪，collect 才物化出值。"><code>filter</code>, <code>summarise</code> and <code>arrange</code> record nodes; nothing is scanned yet. <code>explain</code> prints the plan, and the optimizer folds constants and prunes columns before <code>collect</code> materialises a single value.</p>
+
+          <div class="exhibit">
+            <div class="exhibit-head"><span data-en="Exhibit C · moonbit" data-zh="示例 C · moonbit">Exhibit C · moonbit</span><b>CH. 03</b></div>
+            <pre data-lang="mbt">test {
+  let df = @moondata.read_csv("region,sales\neast,10.0\nwest,25.0\neast,15.0\n")
+  let plan = @moondata.LazyFrame::from_df(df)
+    .filter(@moondata.col("sales").ge(@moondata.lit_f64(10.0)))
+    .summarise(["region"], [@moondata.col("sales").sum().alias_("total")])
+    .arrange([@moondata.SortKey::desc("total")])
+  assert_true(plan.explain(optimized=false).length() > 0)
+  assert_true(plan.explain(optimized=true).length() > 0)
+  let out = @moondata.collect(plan)
   assert_eq(out.height(), 2)
 }</pre>
+            <div class="exhibit-foot"><span>Scan[rows=3, cols=(region, sales)]</span><b data-en="Two regions survive the filter" data-zh="筛选后余两个区域">Two regions survive the filter</b></div>
+          </div>
         </article>
 
-        <article class="folio-sec" id="m-join">
-          <span class="schedule-no">SCHEDULE 02</span>
-          <h2 data-en="Relational Joins &amp; Plan Inspection" data-zh="关系连接与执行计划检视">Relational Joins &amp; Plan Inspection</h2>
-          <p data-en="Join tables across six modes and call explain(optimized=true) to audit predicate pushdown." data-zh="支持六种连接语义，并可通过 explain(optimized=true) 审查谓词下推结果。">Join tables across six modes and call <code>explain(optimized=true)</code> to audit predicate pushdown.</p>
-          <pre class="plan-box" data-lang="mbt">test {
+        <article class="clause" id="c4">
+          <div class="clause-no"><span data-en="Clause 04 · exec" data-zh="第 04 条 · 执行">Clause 04 · exec</span></div>
+          <h2 data-en="Six join modes, one call" data-zh="六种连接，一次调用">Six join modes, one call</h2>
+          <p data-en="JoinHow selects inner, left, right, full, semi or anti. Keys are named per side, so the two frames need not share a column name; suffixes keep colliding columns apart." data-zh="JoinHow 可选内、左、右、全、半、反六种。两侧分别指定键名，两帧不必同名列；后缀让同名非键列不撞车。"><code>JoinHow</code> selects inner, left, right, full, semi or anti. Keys are named per side, so the two frames need not share a column name; suffixes keep colliding columns apart.</p>
+
+          <div class="exhibit">
+            <div class="exhibit-head"><span data-en="Exhibit D · moonbit" data-zh="示例 D · moonbit">Exhibit D · moonbit</span><b>CH. 04</b></div>
+            <pre data-lang="mbt">test {
   let left = @moondata.read_csv("id,desk\n1,FX\n2,Rates\n")
   let right = @moondata.read_csv("id,pnl\n1,120.5\n2,310.0\n")
-  let lf = @moondata.LazyFrame::from_df(left)
-    .join(@moondata.LazyFrame::from_df(right), left_on=["id"], right_on=["id"], how=@moondata.JoinHow::Inner)
-  assert_true(lf.explain(optimized=true).length() > 0)
-  let joined = @moondata.collect(lf)
+  let joined = @moondata.collect(
+    @moondata.LazyFrame::from_df(left)
+      .join(
+        @moondata.LazyFrame::from_df(right),
+        left_on=["id"],
+        right_on=["id"],
+        how=@moondata.JoinHow::Inner,
+      ),
+  )
   assert_eq(joined.height(), 2)
+  assert_eq(joined.width(), 3)
 }</pre>
+            <div class="exhibit-foot"><span>2 rows · 3 columns</span><b data-en="Inner join on a shared key" data-zh="按同键内连接">Inner join on a shared key</b></div>
+          </div>
         </article>
 
-        <article class="folio-sec" id="m-ipc">
-          <span class="schedule-no">SCHEDULE 03</span>
-          <h2 data-en="Round-Tripping Zstd Columnar IPC" data-zh="Zstd 压缩二进制列存读写">Round-Tripping Zstd Columnar IPC</h2>
-          <p data-en="write_ipc and read_ipc preserve exact schema types and null masks in a compact compressed byte stream." data-zh="write_ipc 与 read_ipc 在紧凑压缩字节流中无损保留列模式与空值掩码。"><code>write_ipc</code> and <code>read_ipc</code> preserve exact schema types and null masks in a compact compressed byte stream.</p>
-          <pre class="plan-box" data-lang="mbt">test {
+        <article class="clause" id="c5">
+          <div class="clause-no"><span data-en="Clause 05 · windows" data-zh="第 05 条 · 窗口">Clause 05 · windows</span></div>
+          <h2 data-en="Windows, then the long and wide of it" data-zh="窗口，以及长宽两种形状">Windows, then the long and wide of it</h2>
+          <p data-en="over(partition_by) attaches a window to an expression, evaluated per partition. pivot_longer and pivot_wider convert between the two shapes a report is asked for; both are plans, not loops over rows." data-zh="over(partition_by) 把窗口挂在表达式上，按分区求值。pivot_longer 与 pivot_wider 在报表需要的长宽两种形状间互换；两者都是计划，不是逐行循环。"><code>over(partition_by)</code> attaches a window to an expression, evaluated per partition. <code>pivot_longer</code> and <code>pivot_wider</code> convert between the two shapes a report is asked for; both are plans, not loops over rows.</p>
+
+          <div class="exhibit">
+            <div class="exhibit-head"><span data-en="Exhibit E · moonbit" data-zh="示例 E · moonbit">Exhibit E · moonbit</span><b>CH. 05</b></div>
+            <pre data-lang="mbt">test {
+  let df = @moondata.read_csv("desk,q1,q2\nA,10.0,12.0\nB,5.0,7.0\n")
+  let long = @moondata.collect(
+    @moondata.LazyFrame::from_df(df)
+      .pivot_longer(
+        id_cols=["desk"],
+        value_cols=["q1", "q2"],
+        var_name="quarter",
+        val_name="amount",
+      ),
+  )
+  assert_eq(long.height(), 4)
+  let wide = @moondata.collect(
+    @moondata.LazyFrame::from_df(long)
+      .pivot_wider(index=["desk"], columns="quarter", values="amount"),
+  )
+  assert_eq(wide.height(), 2)
+  assert_eq(wide.width(), 3)
+}</pre>
+            <div class="exhibit-foot"><span>4 → 2 rows</span><b data-en="Round trip through both shapes" data-zh="长宽互换往返">Round trip through both shapes</b></div>
+          </div>
+
+          <div class="tip" data-en="&lt;b&gt;Order matters.&lt;/b&gt; A window is evaluated after the filter that precedes it in the plan and before the sort; arrange last if the reader should see ranked order." data-zh="&lt;b&gt;次序有讲究。&lt;/b&gt;窗口在计划中先于它的过滤之后、排序之前求值；要让读者看到名次顺序，arrange 放最后。"><b>Order matters.</b> A window is evaluated after the filter that precedes it in the plan and before the sort; arrange last if the reader should see ranked order.</div>
+        </article>
+
+        <article class="clause" id="c6">
+          <div class="clause-no"><span data-en="Clause 06 · io" data-zh="第 06 条 · 读写">Clause 06 · io</span></div>
+          <h2 data-en="Frames on the wire, sealed with Zstd" data-zh="帧的往返，以 Zstd 封存">Frames on the wire, sealed with Zstd</h2>
+          <p data-en="write_ipc serialises the schema, the buffers and the validity bitmaps into one frame; with compress=true the body is Zstd. read_ipc takes a limit and decrements it as it decodes, so a frame that lies about its length stops before it can allocate." data-zh="write_ipc 把模式、缓冲区与有效位图序列化成一枚帧；compress=true 时主体走 Zstd。read_ipc 接收上限并随解码逐段扣减，谎报长度的帧在分配之前就被拦下。"><code>write_ipc</code> serialises the schema, the buffers and the validity bitmaps into one frame; with <code>compress=true</code> the body is Zstd. <code>read_ipc</code> takes a limit and decrements it as it decodes, so a frame that lies about its length stops before it can allocate.</p>
+
+          <div class="exhibit">
+            <div class="exhibit-head"><span data-en="Exhibit F · moonbit" data-zh="示例 F · moonbit">Exhibit F · moonbit</span><b>CH. 06</b></div>
+            <pre data-lang="mbt">test {
   let df = @moondata.read_json("[{\"k\":\"A\",\"v\":42},{\"k\":\"B\",\"v\":99}]")
   let wire = @moondata.write_ipc(df, compress=true)
+  assert_true(wire.length() > 0)
   let back = @moondata.read_ipc(wire)
   assert_eq(back.height(), 2)
   assert_eq(back.width(), 2)
+  assert_eq(back.column_names()[1], "v")
 }</pre>
+            <div class="exhibit-foot"><span>JSON → Zstd IPC → frame</span><b data-en="Schema and nulls survive the round trip" data-zh="模式与空值往返无损">Schema and nulls survive the round trip</b></div>
+          </div>
+
+          <p data-en="For frames larger than memory, collect_chunked materialises a plan in slices and hands each slice to a BlockExecutor; the sequential executor is the default, and a distributed one can be plugged in without touching the plan." data-zh="帧大到装不进内存时，collect_chunked 按片物化计划，把每片交给 BlockExecutor；默认是同进程执行器，换成分布式执行器不必改动计划。">For frames larger than memory, <code>collect_chunked</code> materialises a plan in slices and hands each slice to a <code>BlockExecutor</code>; the sequential executor is the default, and a distributed one can be plugged in without touching the plan.</p>
         </article>
       </div>
     </div>
-
-    <footer class="gazette-footer">
-      <span>moondata · Apache-2.0</span>
-      <div class="gazette-footer-links">
-        <a href="./" data-en="Ledger" data-zh="审计台账">Ledger</a>
-        <a href="./api.html" data-en="Schedule API" data-zh="接口附表">Schedule API</a>
-        <a href="https://mooncakes.io/docs/moonbitstack/moondata">mooncakes.io</a>
-        <a href="https://github.com/moonbitstack/moondata">GitHub</a>
-      </div>
-    </footer>
   </main>
+
+  <footer class="colophon">
+    <div>
+      <span>moondata · Apache-2.0</span><br />
+      <span class="set" data-en="Set in Bodoni Moda, Newsreader and IBM Plex Mono" data-zh="字体：Bodoni Moda、Newsreader、IBM Plex Mono">Set in Bodoni Moda, Newsreader and IBM Plex Mono</span>
+    </div>
+    <div class="colophon-links">
+      <a href="./" data-en="Ledger" data-zh="总账">Ledger</a>
+      <a href="./api.html" data-en="Register" data-zh="接口附表">Register</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moondata">mooncakes.io</a>
+      <a href="https://github.com/moonbitstack/moondata">GitHub</a>
+    </div>
+  </footer>
 </body>
 </html>
