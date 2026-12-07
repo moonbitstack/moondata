@@ -218,9 +218,13 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------------- header plate ---------------- */
+/* The header sits on the same measure as the plate: one 1180 box, the same
+   inset, so the mark lands on the same vertical as the statement below it. */
 .head {
   position: relative;
   z-index: 5;
+  max-width: 1180px;
+  margin: 0 auto;
   padding: 26px clamp(18px, 4vw, 52px) 0;
 }
 
@@ -229,8 +233,6 @@ p { margin: 0 0 1em; }
   align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
-  max-width: 1180px;
-  margin: 0 auto;
   padding-bottom: 14px;
 }
 
@@ -315,8 +317,6 @@ p { margin: 0 0 1em; }
 .voucher[aria-pressed="true"] svg, .voucher.is-on svg { color: #fdf7ec; }
 
 .head-rule {
-  max-width: 1180px;
-  margin: 0 auto;
   height: 4px;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
@@ -395,7 +395,7 @@ p { margin: 0 0 1em; }
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 6px 22px;
-  padding: 16px 0 12px;
+  padding: 20px 0 14px;
   font: 500 9px/1.5 var(--mono);
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -448,6 +448,13 @@ h1.statement .hang {
   display: inline-block;
   text-indent: -0.06em;
   white-space: nowrap;
+}
+
+/* Chinese has no italic: an oblique 先审后行 is a synthesised slope, not a typeface.
+   Set it upright and let the red ink carry the emphasis. */
+html[data-lang="zh"] h1.statement em {
+  font-style: normal;
+  letter-spacing: 0.01em;
 }
 
 .standfirst {
@@ -548,29 +555,8 @@ h1.statement .hang {
 }
 .install .voucher { flex: none; }
 
-/* seal */
 .card-wrap { position: relative; }
 .card-wrap > .card { display: block; }
-.seal {
-  position: absolute;
-  width: 96px;
-  height: 96px;
-  right: -14px;
-  bottom: -66px;
-  z-index: 1;
-  transform: rotate(-9deg);
-  color: var(--stamp);
-  opacity: 0.82;
-  pointer-events: none;
-}
-html[data-resolved-theme="dark"] .seal { opacity: 0.9; }
-.seal text {
-  font-family: var(--mono);
-  font-size: 8.2px;
-  letter-spacing: 0.14em;
-  fill: currentColor;
-}
-.seal .ring { fill: none; stroke: currentColor; }
 
 /* ---------------- array rule band ---------------- */
 .band {
@@ -583,15 +569,15 @@ html[data-resolved-theme="dark"] .seal { opacity: 0.9; }
 .band figcaption {
   display: flex;
   justify-content: space-between;
-  font: 500 8px/1 var(--mono);
-  letter-spacing: 0.24em;
+  font: 500 8.5px/1 var(--mono);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
-  padding: 5px 0 0;
+  padding: 6px 0 0;
 }
 
 /* ---------------- schedule (live ledger) ---------------- */
-.schedule { padding-top: clamp(30px, 4vw, 50px); }
+.schedule { padding-top: clamp(32px, 4vw, 48px); }
 
 .schedule-head {
   display: flex;
@@ -901,7 +887,7 @@ html[data-resolved-theme="dark"] pre.plan .k { color: #7fd9c6; }
 }
 
 /* ---------------- notes to the schedule ---------------- */
-.notes { margin-top: clamp(36px, 5vw, 64px); }
+.notes { margin-top: clamp(40px, 5vw, 64px); }
 .notes-head {
   display: flex;
   align-items: baseline;
@@ -954,7 +940,7 @@ html[data-resolved-theme="dark"] pre.plan .k { color: #7fd9c6; }
 
 /* ---------------- certificate ---------------- */
 .cert {
-  margin: clamp(40px, 6vw, 76px) 0 0;
+  margin: clamp(48px, 6vw, 80px) 0 0;
   border: 1px solid var(--ink);
   background: var(--sheet);
   position: relative;
@@ -1013,15 +999,17 @@ html[data-resolved-theme="dark"] pre.plan .k { color: #7fd9c6; }
   letter-spacing: 0.02em;
   margin-bottom: 2px;
 }
+/* The certificate is a stamp kept in the empty top corner of the sheet, clear of the three
+   signature rules — pressed over a signature line it would read as an erasure. */
 .cert-seal {
   position: absolute;
-  right: clamp(18px, 3vw, 30px);
-  bottom: clamp(14px, 2vw, 22px);
-  width: 86px;
-  height: 86px;
+  right: clamp(16px, 2.4vw, 24px);
+  top: clamp(14px, 2vw, 20px);
+  width: 74px;
+  height: 74px;
   color: var(--stamp);
-  opacity: 0.66;
-  transform: rotate(-11deg);
+  opacity: 0.52;
+  transform: rotate(-9deg);
   pointer-events: none;
 }
 
@@ -1316,8 +1304,8 @@ html[data-resolved-theme="dark"] pre.plan .k { color: #7fd9c6; }
   .index { position: static; }
   .notes-grid { grid-template-columns: minmax(0, 1fr); }
   .signs { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .seal { right: 0; bottom: -26px; width: 90px; height: 90px; }
 }
+
 
 @media (width <= 720px) {
   html { font-size: 15.4px; }

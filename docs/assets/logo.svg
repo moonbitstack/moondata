@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 106" role="img" aria-label="moondata">
   <title>moondata</title>
-  <desc>A red impression struck on the register, its check left open to the paper.</desc>
+  <desc>The register: a headed table, its subject column and its figure column, one figure struck in red.</desc>
   <!--
-    The impression. Neither moon nor chart: the red stamp pressed on the register — the one mark
-    a ledger makes on a figure it has already audited. The check is not laid on top of the red,
-    it is knocked out of it, so at 16px the seal reads as a single red square with light lifted
-    out of it, and at 128px the relief rule inside the edge shows it was struck, not printed.
-    One colour, so it holds on both stocks: ledger red on cotton, ledger red on obsidian.
+    The register, taken from the table glyph and nothing else. The heading band overhangs the
+    columns by 4 units, the way a printed heading rule overhangs its own table; the gutters are
+    6 units whether they run across or down, so the grid stays true at 17px and at 200px.
+    Two columns only — what the row is about on the left, the figure it carries on the right —
+    and the last figure is struck in red ink, which is how a ledger marks the number it has
+    already checked. Flat colours, no arcs: it reads on cotton and on obsidian alike.
   -->
-  <mask id="moondata-press" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="106">
-    <rect x="0" y="0" width="100" height="106" fill="#fff"/>
-    <g transform="translate(10.4,10.2) scale(0.80)" stroke="#000" stroke-width="2.2">
-      <path d="M 10.2,53.3 Q 20.2,72.3 32.1,89.8 Q 33.8,92.8 35.8,89.9 L 90.7,10.6 L 89.3,9.4 L 35.8,69.4 Q 34.2,71.2 32.5,69.5 L 13.8,50.7 Z" fill="#000"/>
-    </g>
-    <rect x="15" y="15" width="70" height="76" fill="none" stroke="#000" stroke-width="1.6"/>
-  </mask>
-  <rect x="8" y="8" width="84" height="90" fill="#bb3b45" mask="url(#moondata-press)"/>
+  <rect x="6" y="8" width="88" height="14" fill="#bb3b45"/>
+  <g fill="#7c93a7">
+    <rect x="10" y="30" width="42" height="31"/>
+    <rect x="10" y="67" width="42" height="31"/>
+    <rect x="58" y="30" width="32" height="31"/>
+  </g>
+  <rect x="58" y="67" width="32" height="31" fill="#bb3b45"/>
 </svg>
