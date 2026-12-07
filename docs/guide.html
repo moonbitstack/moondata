@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manual — moondata</title>
+  <meta name="description" content="Progressive manual for moondata: CSV/JSON ingestion, LazyFrame expressions, joins, pivots, and Zstd IPC." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/ledger.css" />
+  <script src="./scripts/ledger.js"></script>
+</head>
+<body>
+  <header class="gazette-bar">
+    <div class="gazette-bar-inner">
+      <a class="ledger-brand" href="./" aria-label="moondata home">
+        <img src="./assets/logo.svg" alt="" width="28" height="28" />
+        <span class="ledger-brand-word">moondata</span>
+      </a>
+      <nav class="ledger-nav" aria-label="Primary">
+        <a href="./" data-en="Ledger" data-zh="审计台账">Ledger</a>
+        <a href="./guide.html" aria-current="page" data-en="Manual" data-zh="算子手册">Manual</a>
+        <a href="./api.html" data-en="Schedule API" data-zh="接口附表">Schedule API</a>
+      </nav>
+      <div class="ledger-ctls">
+        <button class="ledger-btn" id="l-theme-trigger" type="button" aria-label="Paper edition">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4" stroke="currentColor" stroke-width="1.6"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="2.2"/></svg>
+          <span id="l-theme-label">Auto</span>
+        </button>
+        <div class="ledger-pop" id="ledger-pop" role="dialog" aria-label="Theme and timezone">
+          <div class="l-pop-lbl" data-en="Ledger Stock" data-zh="纸张四态">Ledger Stock</div>
+          <div class="l-pop-grid">
+            <button class="l-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="l-opt" type="button" data-theme-opt="light" data-en="Broadsheet" data-zh="鲑粉账页">Broadsheet</button>
+            <button class="l-opt" type="button" data-theme-opt="dark" data-en="Terminal" data-zh="暗色终端">Terminal</button>
+            <button class="l-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时切换">Timed</button>
+          </div>
+          <div class="l-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="l-tz" id="l-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="ledger-btn" id="lang-toggle" type="button">中文</button>
+        <a class="ledger-btn" href="https://github.com/moonbitstack/moondata" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="folio-wrap">
+    <section class="filing-header">
+      <div class="filing-meta-row">
+        <span data-en="OPERATING MANUAL · RELATIONAL &amp; COLUMNAR VERBS" data-zh="算子手册 · 关系代数与列存操作">OPERATING MANUAL · RELATIONAL &amp; COLUMNAR VERBS</span>
+        <span>MOONDATA</span>
+      </div>
+      <h1 class="filing-h1" style="margin-bottom:0.4rem" data-en="Ingest, Optimize, Reconcile, Archive" data-zh="读入、优化、核销、归档">Ingest, Optimize, Reconcile, Archive</h1>
+      <p style="margin:0;color:var(--ink-soft)" data-en="Every code schedule below is compiled and checked against moondata in CI." data-zh="以下全部代码示例均在 CI 中编译核验。">Every code schedule below is compiled and checked against <code>moondata</code> in CI.</p>
+    </section>
+
+    <div class="folio-cols">
+      <aside class="folio-toc">
+        <h4 data-en="Schedules" data-zh="章节">Schedules</h4>
+        <a href="#m-lazy">1. LazyFrame &amp; Summarise</a>
+        <a href="#m-join">2. Joins &amp; Window Over</a>
+        <a href="#m-ipc">3. Zstd Columnar IPC</a>
+      </aside>
+
+      <div>
+        <article class="folio-sec" id="m-lazy">
+          <span class="schedule-no">SCHEDULE 01</span>
+          <h2 data-en="Lazy Filtering, Aggregation &amp; Ordering" data-zh="惰性筛选、分组汇总与排序">Lazy Filtering, Aggregation &amp; Ordering</h2>
+          <p data-en="Build a LazyFrame pipeline from CSV or in-memory Series and materialize with @moondata.collect." data-zh="从 CSV 或内存列构造 LazyFrame 管道，经优化器裁剪后通过 @moondata.collect 物化结果。">Build a <code>LazyFrame</code> pipeline from CSV or in-memory <code>Series</code> and materialize with <code>@moondata.collect</code>.</p>
+          <pre class="plan-box" data-nocheck>moon add moonbitstack/moondata</pre>
+          <pre class="plan-box" data-lang="mbt">test {
+  let df = @moondata.read_csv("region,sales\neast,10.0\nwest,25.0\neast,15.0\n")
+  let out = @moondata.collect(
+    @moondata.LazyFrame::from_df(df)
+      .filter(@moondata.col("sales").ge(@moondata.lit_f64(10.0)))
+      .summarise(["region"], [@moondata.col("sales").sum().alias_("total")])
+      .arrange([@moondata.SortKey::desc("total")]),
+  )
+  assert_eq(out.height(), 2)
+}</pre>
+        </article>
+
+        <article class="folio-sec" id="m-join">
+          <span class="schedule-no">SCHEDULE 02</span>
+          <h2 data-en="Relational Joins &amp; Plan Inspection" data-zh="关系连接与执行计划检视">Relational Joins &amp; Plan Inspection</h2>
+          <p data-en="Join tables across six modes and call explain(optimized=true) to audit predicate pushdown." data-zh="支持六种连接语义，并可通过 explain(optimized=true) 审查谓词下推结果。">Join tables across six modes and call <code>explain(optimized=true)</code> to audit predicate pushdown.</p>
+          <pre class="plan-box" data-lang="mbt">test {
+  let left = @moondata.read_csv("id,desk\n1,FX\n2,Rates\n")
+  let right = @moondata.read_csv("id,pnl\n1,120.5\n2,310.0\n")
+  let lf = @moondata.LazyFrame::from_df(left)
+    .join(@moondata.LazyFrame::from_df(right), left_on=["id"], right_on=["id"], how=@moondata.JoinHow::Inner)
+  assert_true(lf.explain(optimized=true).length() > 0)
+  let joined = @moondata.collect(lf)
+  assert_eq(joined.height(), 2)
+}</pre>
+        </article>
+
+        <article class="folio-sec" id="m-ipc">
+          <span class="schedule-no">SCHEDULE 03</span>
+          <h2 data-en="Round-Tripping Zstd Columnar IPC" data-zh="Zstd 压缩二进制列存读写">Round-Tripping Zstd Columnar IPC</h2>
+          <p data-en="write_ipc and read_ipc preserve exact schema types and null masks in a compact compressed byte stream." data-zh="write_ipc 与 read_ipc 在紧凑压缩字节流中无损保留列模式与空值掩码。"><code>write_ipc</code> and <code>read_ipc</code> preserve exact schema types and null masks in a compact compressed byte stream.</p>
+          <pre class="plan-box" data-lang="mbt">test {
+  let df = @moondata.read_json("[{\"k\":\"A\",\"v\":42},{\"k\":\"B\",\"v\":99}]")
+  let wire = @moondata.write_ipc(df, compress=true)
+  let back = @moondata.read_ipc(wire)
+  assert_eq(back.height(), 2)
+  assert_eq(back.width(), 2)
+}</pre>
+        </article>
+      </div>
+    </div>
+
+    <footer class="gazette-footer">
+      <span>moondata · Apache-2.0</span>
+      <div class="gazette-footer-links">
+        <a href="./" data-en="Ledger" data-zh="审计台账">Ledger</a>
+        <a href="./api.html" data-en="Schedule API" data-zh="接口附表">Schedule API</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moondata">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moondata">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

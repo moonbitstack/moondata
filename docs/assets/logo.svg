@@ -1,9 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="moondata">
-  <rect x="8" y="8" width="104" height="104" rx="10" fill="#fafaf7" stroke="#1e293b" stroke-width="2"/>
-  <rect x="20" y="22" width="80" height="16" fill="#1e293b"/>
-  <line x1="20" y1="52" x2="100" y2="52" stroke="#94a3b8" stroke-width="1.5"/>
-  <line x1="20" y1="68" x2="100" y2="68" stroke="#94a3b8" stroke-width="1.5"/>
-  <line x1="20" y1="84" x2="100" y2="84" stroke="#1e293b" stroke-width="2"/>
-  <line x1="20" y1="90" x2="100" y2="90" stroke="#1e293b" stroke-width="2"/>
-  <line x1="56" y1="22" x2="56" y2="90" stroke="#cbd5e1" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="moondata">
+  <title>moondata</title>
+  <defs>
+    <linearGradient id="md-steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b85a6"/>
+      <stop offset="55%" stop-color="#435b78"/>
+      <stop offset="100%" stop-color="#293b52"/>
+    </linearGradient>
+    <linearGradient id="md-claret" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#e35252"/>
+      <stop offset="55%" stop-color="#b82e30"/>
+      <stop offset="100%" stop-color="#851c20"/>
+    </linearGradient>
+    <linearGradient id="md-brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3b15a"/>
+      <stop offset="100%" stop-color="#a87424"/>
+    </linearGradient>
+  </defs>
+  <!-- Three silky calligraphic columnar sails sweeping smoothly out of a double-rule balance arc -->
+  <path d="M18 88 C22 50 44 20 82 12 C62 28 50 52 48 84 L30 85 C31 66 37 49 47 35 C33 48 23 67 18 88 Z" fill="url(#md-steel)"/>
+  <path d="M56 84 C57 53 71 29 98 18 C85 35 78 56 77 83 Z" fill="url(#md-claret)"/>
+  <path d="M85 83 C86 61 94 43 111 32 C103 47 100 63 100 84 Z" fill="url(#md-brass)"/>
+  <!-- Silky calligraphic accounting double-underline -->
+  <path d="M15 95 C46 89 82 89 113 95" fill="none" stroke="#5b7391" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M23 105 C50 100 78 100 105 105" fill="none" stroke="#c83c3c" stroke-width="3.2" stroke-linecap="round"/>
 </svg>

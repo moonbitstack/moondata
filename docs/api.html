@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schedule API — moondata</title>
+  <meta name="description" content="Complete API schedule for moondata generated from pkg.generated.mbti and source doc comments." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/ledger.css" />
+  <script src="./scripts/ledger.js"></script>
+</head>
+<body>
+  <header class="gazette-bar">
+    <div class="gazette-bar-inner">
+      <a class="ledger-brand" href="./" aria-label="moondata home">
+        <img src="./assets/logo.svg" alt="" width="28" height="28" />
+        <span class="ledger-brand-word">moondata</span>
+      </a>
+      <nav class="ledger-nav" aria-label="Primary">
+        <a href="./" data-en="Ledger" data-zh="审计台账">Ledger</a>
+        <a href="./guide.html" data-en="Manual" data-zh="算子手册">Manual</a>
+        <a href="./api.html" aria-current="page" data-en="Schedule API" data-zh="接口附表">Schedule API</a>
+      </nav>
+      <div class="ledger-ctls">
+        <button class="ledger-btn" id="l-theme-trigger" type="button" aria-label="Paper edition">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4" stroke="currentColor" stroke-width="1.6"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="2.2"/></svg>
+          <span id="l-theme-label">Auto</span>
+        </button>
+        <div class="ledger-pop" id="ledger-pop" role="dialog" aria-label="Theme and timezone">
+          <div class="l-pop-lbl" data-en="Ledger Stock" data-zh="纸张四态">Ledger Stock</div>
+          <div class="l-pop-grid">
+            <button class="l-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="l-opt" type="button" data-theme-opt="light" data-en="Broadsheet" data-zh="鲑粉账页">Broadsheet</button>
+            <button class="l-opt" type="button" data-theme-opt="dark" data-en="Terminal" data-zh="暗色终端">Terminal</button>
+            <button class="l-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时切换">Timed</button>
+          </div>
+          <div class="l-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="l-tz" id="l-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="ledger-btn" id="lang-toggle" type="button">中文</button>
+        <a class="ledger-btn" href="https://github.com/moonbitstack/moondata" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="folio-wrap">
+    <section class="filing-header">
+      <div class="filing-meta-row">
+        <span>v0.0.1 · 5 PACKAGES</span>
+        <span>205 RECONCILED DECLARATIONS</span>
+      </div>
+      <h1 class="filing-h1" style="margin-bottom:0.4rem" data-en="Complete Public API Schedule" data-zh="公开接口完整核销附表">Complete Public API Schedule</h1>
+      <p style="margin:0;color:var(--ink-soft)" data-en="Generated deterministically from pkg.generated.mbti and source doc comments." data-zh="由各子包 pkg.generated.mbti 与源码文档注释自动生成。">Generated deterministically from <code>pkg.generated.mbti</code> and source doc comments.</p>
+    </section>
+
+    <div class="folio-cols">
+      <aside class="folio-toc">
+        <h4 data-en="Packages" data-zh="子包附表">Packages</h4>
+        <a href="#pkg-col">moondata/col <small>(78)</small></a>
+        <a href="#pkg-exec">moondata/exec <small>(9)</small></a>
+        <a href="#pkg-expr">moondata/expr <small>(74)</small></a>
+        <a href="#pkg-io">moondata/io <small>(10)</small></a>
+        <a href="#pkg-root">moondata <small>(34)</small></a>
+      </aside>
+      <div>
+        <input class="folio-search" id="folio-search" type="search" placeholder="Filter Series, DataFrame, LazyFrame, Expr, Joins, and IPC..." data-placeholder-en="Filter Series, DataFrame, LazyFrame, Expr, Joins, and IPC..." data-placeholder-zh="筛选 Series、DataFrame、LazyFrame 与连接算子…" aria-label="Filter declarations" />
+                <section class="folio-sec" data-pkg="moonbitstack/moondata/col" id="pkg-col">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--rule-heavy);padding-bottom:0.5rem;margin-bottom:0.8rem"><h2 style="margin:0;font-size:1.1rem">moonbitstack/moondata/col</h2><span class="schedule-no" style="margin:0">78 items</span></div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) suberror Refused {
+  MissingColumn(String)
+  DuplicateColumn(String)
+  ShapeMismatch(String)
+  TypeMismatch(String)
+  Malformed(String)
+  Exceeded(limit~ : Int32, got~ : Int32)
+  Broken(String)
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Refused::message(Self) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) enum DType {
+  Int64
+  Float64
+  Bool
+  Str
+  Date
+  Timestamp
+  Binary
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DType::label(Self) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub struct DataFrame {
+  cols : Array[Series]
+  rows : Int32
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::column(Self, String) -&gt; Series raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::column_names(Self) -&gt; Array[String]</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::columns(Self) -&gt; Array[Series]</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::describe(Self) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::drop(Self, Array[String]) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::empty() -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::filter_mask(Self, Array[Bool]) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::head(Self, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::height(Self) -&gt; Int32</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::hstack(Self, Self) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::new(Array[Series]) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::schema(Self) -&gt; Schema</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::select_cols(Self, Array[String]) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::slice(Self, Int32, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::tail(Self, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::take(Self, Array[Int32]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::to_pretty_string(Self) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::vstack(Self, Self) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::width(Self) -&gt; Int32</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn DataFrame::with_column(Self, Series) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Field {
+  name : String
+  dtype : DType
+  nullable : Bool
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Field::new(String, DType, nullable? : Bool) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Scalar {
+  Null
+  I64(Int64)
+  F64(Double)
+  Bool(Bool)
+  Str(String)
+  Date(Int32)
+  Timestamp(Int64)
+  Binary(Bytes)
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Scalar::as_bool(Self) -&gt; Bool?</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Scalar::as_f64(Self) -&gt; Double?</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Scalar::as_i64(Self) -&gt; Int64?</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Scalar::to_display(Self) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Schema {
+  fields : Array[Field]
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Schema::field(Self, String) -&gt; Field?</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Schema::len(Self) -&gt; Int32</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Schema::names(Self) -&gt; Array[String]</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Schema::new(Array[Field]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub struct Series {
+  name : String
+  dtype : DType
+  valid : Array[Bool]
+  // private fields
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::cast(Self, DType) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::count(Self) -&gt; Int32</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::drop_nulls(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::dtype(Self) -&gt; DType</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::fill_null(Self, Scalar) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::filter_mask(Self, Array[Bool]) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_binary(String, Array[Bytes]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_bool(String, Array[Bool]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_bool_opt(String, Array[Bool?]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_dates(String, Array[Int32]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_f64(String, Array[Double]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_f64_opt(String, Array[Double?]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_i64(String, Array[Int64]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_i64_opt(String, Array[Int64?]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_ndarray(String, @moonvec.NDArray) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_scalars(String, DType, Array[Scalar]) -&gt; Self raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_str(String, Array[String]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_str_opt(String, Array[String?]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::from_timestamps(String, Array[Int64]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::get(Self, Int32) -&gt; Scalar</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::is_empty(Self) -&gt; Bool</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::is_null(Self, Int32) -&gt; Bool</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::len(Self) -&gt; Int32</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::max(Self) -&gt; Scalar</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::mean(Self) -&gt; Scalar</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::min(Self) -&gt; Scalar</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::n_unique(Self) -&gt; Int32</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::name(Self) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::null_count(Self) -&gt; Int32</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::rank(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::rename(Self, String) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::rolling_mean(Self, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::rolling_sum(Self, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::shift(Self, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::slice(Self, Int32, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::std(Self) -&gt; Scalar</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::sum(Self) -&gt; Scalar</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::take(Self, Array[Int32]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::to_ndarray(Self) -&gt; @moonvec.NDArray raise Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Series::unique(Self) -&gt; Self</pre>
+          </div>
+        </section>
+        <section class="folio-sec" data-pkg="moonbitstack/moondata/exec" id="pkg-exec">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--rule-heavy);padding-bottom:0.5rem;margin-bottom:0.8rem"><h2 style="margin:0;font-size:1.1rem">moonbitstack/moondata/exec</h2><span class="schedule-no" style="margin:0">9 items</span></div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn collect(@expr.LazyFrame, optimize? : Bool) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Materialize a `LazyFrame` into a `DataFrame`.</p>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn collect_chunked(@expr.LazyFrame, chunk_size~ : Int32, executor? : &amp;BlockExecutor) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Execute a `LazyFrame` in row chunks via `BlockExecutor`.</p>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn collect_plan(@expr.LogicalPlan, optimize? : Bool) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Execute a logical plan (optimizing first by default).</p>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn eval_agg(@col.DataFrame, @expr.Expr) -&gt; @col.Scalar raise @col.Refused</pre>
+            <p class="decl-doc">Evaluate an aggregate or scalar-producing expression over `df`.</p>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn eval_expr(@col.DataFrame, @expr.Expr) -&gt; @col.Series raise @col.Refused</pre>
+            <p class="decl-doc">Vectorized expression evaluation over `df`.</p>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub struct SequentialExecutor {
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn SequentialExecutor::new() -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub impl BlockExecutor for SequentialExecutor</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(open) trait BlockExecutor {
+  fn run_blocks(Self, Array[@col.DataFrame], (@col.DataFrame) -&gt; @col.DataFrame raise @col.Refused) -&gt; Array[@col.DataFrame] raise @col.Refused
+}</pre>
+          </div>
+        </section>
+        <section class="folio-sec" data-pkg="moonbitstack/moondata/expr" id="pkg-expr">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--rule-heavy);padding-bottom:0.5rem;margin-bottom:0.8rem"><h2 style="margin:0;font-size:1.1rem">moonbitstack/moondata/expr</h2><span class="schedule-no" style="margin:0">74 items</span></div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn col(String) -&gt; Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn explain_plan(LogicalPlan) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn fold_expr(Expr) -&gt; Expr</pre>
+            <p class="decl-doc">Fold constant sub-expressions (`Lit + Lit`, `Not(Lit)`, etc.).</p>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn lit_bool(Bool) -&gt; Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn lit_f64(Double) -&gt; Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn lit_i64(Int64) -&gt; Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn lit_null() -&gt; Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn lit_str(String) -&gt; Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn optimize(LogicalPlan) -&gt; LogicalPlan</pre>
+            <p class="decl-doc">Optimize a logical query plan (constant folding, predicate fusion/pushdown, and projection pruning onto `Scan`).</p>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn output_name(Expr) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn referenced_columns(Expr) -&gt; Array[String]</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn when(Expr, then_expr~ : Expr, otherwise_expr~ : Expr) -&gt; Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) enum AggOp {
+  Sum
+  Mean
+  Min
+  Max
+  Count
+  NUnique
+  Std
+  First
+  Last
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) enum BinOp {
+  Add
+  Sub
+  Mul
+  Div
+  Eq
+  Ne
+  Lt
+  Le
+  Gt
+  Ge
+  And
+  Or
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Expr {
+  Col(String)
+  Lit(@col.Scalar)
+  Unary(UnaryOp, Expr)
+  Binary(BinOp, Expr, Expr)
+  Cast(Expr, @col.DType)
+  Alias(Expr, String)
+  FillNull(Expr, Expr)
+  When(cond~ : Expr, then_expr~ : Expr, otherwise_expr~ : Expr)
+  Agg(AggOp, Expr)
+  RollingMean(Expr, Int32)
+  RollingSum(Expr, Int32)
+  Shift(Expr, Int32)
+  Rank(Expr)
+  Over(Expr, Array[String])
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::abs(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::add(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::alias_(Self, String) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::and_(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::cast(Self, @col.DType) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::count(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::div(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::eq(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::fill_null(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::first(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::ge(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::gt(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::is_not_null(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::is_null(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::last(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::le(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::lt(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::max(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::mean(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::min(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::mul(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::n_unique(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::ne(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::neg(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::not_(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::or_(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::over(Self, Array[String]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::rank(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::rolling_mean(Self, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::rolling_sum(Self, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::shift(Self, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::std(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::sub(Self, Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn Expr::sum(Self) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) enum JoinHow {
+  Inner
+  Left
+  Right
+  Full
+  Semi
+  Anti
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub struct LazyFrame {
+  plan : LogicalPlan
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::arrange(Self, Array[SortKey]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::distinct(Self, subset? : Array[String]?) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::drop_nulls(Self, subset? : Array[String]?) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::explain(Self, optimized? : Bool) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::filter(Self, Expr) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::from_df(@col.DataFrame) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::group_by_agg(Self, Array[String], Array[Expr]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::join(Self, Self, left_on~ : Array[String], right_on~ : Array[String], how? : JoinHow, suffix? : String) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::limit(Self, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::melt(Self, id_cols~ : Array[String], value_cols~ : Array[String], var_name? : String, val_name? : String) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::mutate(Self, Array[Expr]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::pivot_longer(Self, id_cols~ : Array[String], value_cols~ : Array[String], var_name? : String, val_name? : String) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::pivot_wider(Self, index~ : Array[String], columns~ : String, values~ : String, agg? : AggOp) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::plan(Self) -&gt; LogicalPlan</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::select(Self, Array[Expr]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::sort(Self, Array[SortKey]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::summarise(Self, Array[String], Array[Expr]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn LazyFrame::with_columns(Self, Array[Expr]) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) enum LogicalPlan {
+  Scan(df~ : @col.DataFrame, projection~ : Array[String]?)
+  Filter(input~ : LogicalPlan, predicate~ : Expr)
+  Project(input~ : LogicalPlan, exprs~ : Array[Expr])
+  WithColumns(input~ : LogicalPlan, exprs~ : Array[Expr])
+  Sort(input~ : LogicalPlan, keys~ : Array[SortKey])
+  Limit(input~ : LogicalPlan, count~ : Int32)
+  Distinct(input~ : LogicalPlan, subset~ : Array[String]?)
+  DropNulls(input~ : LogicalPlan, subset~ : Array[String]?)
+  GroupBy(input~ : LogicalPlan, keys~ : Array[String], aggs~ : Array[Expr])
+  Join(left~ : LogicalPlan, right~ : LogicalPlan, left_on~ : Array[String], right_on~ : Array[String], how~ : JoinHow, suffix~ : String)
+  PivotWider(input~ : LogicalPlan, index~ : Array[String], columns~ : String, values~ : String, agg~ : AggOp)
+  PivotLonger(input~ : LogicalPlan, id_cols~ : Array[String], value_cols~ : Array[String], var_name~ : String, val_name~ : String)
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) struct SortKey {
+  column : String
+  descending : Bool
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn SortKey::asc(String) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn SortKey::desc(String) -&gt; Self</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) enum UnaryOp {
+  Neg
+  Not
+  IsNull
+  IsNotNull
+  Abs
+}</pre>
+          </div>
+        </section>
+        <section class="folio-sec" data-pkg="moonbitstack/moondata/io" id="pkg-io">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--rule-heavy);padding-bottom:0.5rem;margin-bottom:0.8rem"><h2 style="margin:0;font-size:1.1rem">moonbitstack/moondata/io</h2><span class="schedule-no" style="margin:0">10 items</span></div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn read_csv(StringView, options? : CsvOptions) -&gt; @col.DataFrame raise @col.Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn read_ipc(BytesView, limit? : Int32) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Deserialize columnar binary IPC (`MDAT0001`), enforcing `limit` against decompression bombs.</p>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn read_json(StringView) -&gt; @col.DataFrame raise @col.Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn read_ndjson(StringView) -&gt; @col.DataFrame raise @col.Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn write_csv(@col.DataFrame, options? : CsvOptions) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn write_ipc(@col.DataFrame, compress? : Bool) -&gt; Bytes</pre>
+            <p class="decl-doc">Serialize a `DataFrame` into columnar binary IPC (`MDAT0001`), optionally Zstd-compressed.</p>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn write_json(@col.DataFrame) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn write_ndjson(@col.DataFrame) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub(all) struct CsvOptions {
+  delimiter : Char
+  has_header : Bool
+  null_values : Array[String]
+}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn CsvOptions::default() -&gt; Self</pre>
+          </div>
+        </section>
+        <section class="folio-sec" data-pkg="moonbitstack/moondata" id="pkg-root">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--rule-heavy);padding-bottom:0.5rem;margin-bottom:0.8rem"><h2 style="margin:0;font-size:1.1rem">moonbitstack/moondata</h2><span class="schedule-no" style="margin:0">34 items</span></div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn col(String) -&gt; @expr.Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn collect(@expr.LazyFrame, optimize? : Bool) -&gt; @col.DataFrame raise @col.Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn collect_chunked(@expr.LazyFrame, chunk_size~ : Int32, executor? : &amp;@exec.BlockExecutor) -&gt; @col.DataFrame raise @col.Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn collect_plan(@expr.LogicalPlan, optimize? : Bool) -&gt; @col.DataFrame raise @col.Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn lit_bool(Bool) -&gt; @expr.Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn lit_f64(Double) -&gt; @expr.Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn lit_i64(Int64) -&gt; @expr.Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn lit_null() -&gt; @expr.Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn lit_str(String) -&gt; @expr.Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn read_csv(StringView, options? : @io.CsvOptions) -&gt; @col.DataFrame raise @col.Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn read_ipc(BytesView, limit? : Int32) -&gt; @col.DataFrame raise @col.Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn read_json(StringView) -&gt; @col.DataFrame raise @col.Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn read_ndjson(StringView) -&gt; @col.DataFrame raise @col.Refused</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn when(@expr.Expr, then_expr~ : @expr.Expr, otherwise_expr~ : @expr.Expr) -&gt; @expr.Expr</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn write_csv(@col.DataFrame, options? : @io.CsvOptions) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn write_ipc(@col.DataFrame, compress? : Bool) -&gt; Bytes</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn write_json(@col.DataFrame) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub fn write_ndjson(@col.DataFrame) -&gt; String</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @expr {type AggOp}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @io {type CsvOptions}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @col {type DType}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @col {type DataFrame}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @expr {type Expr}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @col {type Field}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @expr {type JoinHow}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @expr {type LazyFrame}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @expr {type LogicalPlan}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @col {type Refused}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @col {type Scalar}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @col {type Schema}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @exec {type SequentialExecutor}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @col {type Series}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @expr {type SortKey}</pre>
+          </div>
+          <div class="decl-line">
+            <pre class="decl-sig" data-nocheck>pub using @exec {trait BlockExecutor}</pre>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="gazette-footer">
+      <span>moondata · v0.0.1 · Apache-2.0</span>
+      <div class="gazette-footer-links">
+        <a href="./" data-en="Ledger" data-zh="审计台账">Ledger</a>
+        <a href="./guide.html" data-en="Manual" data-zh="算子手册">Manual</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moondata">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moondata">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

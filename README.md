@@ -1,4 +1,17 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" alt="moondata" width="78" height="78" />
+
 # moondata
+
+<p>
+<a href="https://moonbitstack.github.io/moondata/">Ledger</a> ·
+<a href="https://moonbitstack.github.io/moondata/guide.html">Manual</a> ·
+<a href="https://moonbitstack.github.io/moondata/api.html">API</a> ·
+<a href="https://mooncakes.io/docs/moonbitstack/moondata">mooncakes</a>
+</p>
+
+</div>
 
 Columnar DataFrames, lazy expressions, query optimizer, and CSV/JSON/IPC I/O for MoonBit.
 

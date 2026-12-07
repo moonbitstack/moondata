@@ -1,66 +1,201 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>moondata</title>
+  <title>moondata — Columnar DataFrames &amp; Lazy Query Optimizer for MoonBit</title>
+  <meta name="description" content="Zero-I/O columnar Series, DataFrames, Polars/dplyr lazy expressions, predicate pushdown, joins, pivots, and CSV/JSON/Zstd-IPC codecs for MoonBit." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/theme.css" />
+  <link rel="stylesheet" href="./styles/ledger.css" />
+  <script src="./scripts/ledger.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="#">
-        <img src="./assets/logo.svg" alt="moondata" />
-        <span>moondata</span>
+  <header class="gazette-bar">
+    <div class="gazette-bar-inner">
+      <a class="ledger-brand" href="./" aria-label="moondata home">
+        <img src="./assets/logo.svg" alt="" width="28" height="28" />
+        <span class="ledger-brand-word">moondata</span>
       </a>
-      <div class="controls">
-        <button class="pill" data-theme-btn="system" data-zh="跟随系统" data-en="System">跟随系统</button>
-        <button class="pill" data-theme-btn="light" data-zh="浅色" data-en="Light">浅色</button>
-        <button class="pill" data-theme-btn="dark" data-zh="暗色" data-en="Dark">暗色</button>
-        <button class="pill" data-theme-btn="scheduled" data-zh="定时" data-en="Scheduled">定时</button>
-        <button class="pill" data-lang-btn="zh">中文</button>
-        <button class="pill" data-lang-btn="en">EN</button>
+      <nav class="ledger-nav" aria-label="Primary">
+        <a href="./" aria-current="page" data-en="Ledger" data-zh="审计台账">Ledger</a>
+        <a href="./guide.html" data-en="Manual" data-zh="算子手册">Manual</a>
+        <a href="./api.html" data-en="Schedule API" data-zh="接口附表">Schedule API</a>
+      </nav>
+      <div class="ledger-ctls">
+        <button class="ledger-btn" id="l-theme-trigger" type="button" aria-label="Paper edition">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4" stroke="currentColor" stroke-width="1.6"/><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="2.2"/></svg>
+          <span id="l-theme-label">Auto</span>
+        </button>
+        <div class="ledger-pop" id="ledger-pop" role="dialog" aria-label="Theme and timezone">
+          <div class="l-pop-lbl" data-en="Ledger Stock" data-zh="纸张四态">Ledger Stock</div>
+          <div class="l-pop-grid">
+            <button class="l-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="l-opt" type="button" data-theme-opt="light" data-en="Broadsheet" data-zh="鲑粉账页">Broadsheet</button>
+            <button class="l-opt" type="button" data-theme-opt="dark" data-en="Terminal" data-zh="暗色终端">Terminal</button>
+            <button class="l-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时切换">Timed</button>
+          </div>
+          <div class="l-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="l-tz" id="l-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="ledger-btn" id="lang-toggle" type="button">中文</button>
+        <a class="ledger-btn" href="https://github.com/moonbitstack/moondata" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="statement">
-      <h1>moondata</h1>
-      <p data-zh="列存数据框与惰性查询引擎：零拷贝列块、谓词/投影下推优化器、6 类连接、窗口函数、透视表与 CSV/JSON/Zstd IPC。" data-en="Columnar DataFrames & lazy query optimizer: predicate/projection pushdown, 6 join types, window ops, pivot, and CSV/JSON/Zstd IPC.">列存数据框与惰性查询引擎：零拷贝列块、谓词/投影下推优化器、6 类连接、窗口函数、透视表与 CSV/JSON/Zstd IPC。</p>
-      <div class="stats">
-        <span><span data-zh="版本：" data-en="Version: ">版本：</span><strong id="mod-version">-</strong></span>
-        <span><span data-zh="子包：" data-en="Packages: ">子包：</span><strong id="pkg-count">-</strong></span>
-        <span><span data-zh="公开项：" data-en="API: ">公开项：</span><strong id="api-count">-</strong></span>
+  <main class="folio-wrap">
+    <!-- Archival Financial Statement Masthead -->
+    <section class="filing-header">
+      <div class="filing-meta-row">
+        <span data-en="FORM MD-10K · COLUMNAR DATAFRAME &amp; LAZY OPTIMIZER" data-zh="报表编号 MD-10K · 列式数据框与惰性查询优化引擎">FORM MD-10K · COLUMNAR DATAFRAME &amp; LAZY OPTIMIZER</span>
+        <span data-en="ALL TARGETS RECONCILED (WASM · WASM-GC · JS · NATIVE)" data-zh="四目标逐位核对一致 (WASM · WASM-GC · JS · NATIVE)">ALL TARGETS RECONCILED (WASM · WASM-GC · JS · NATIVE)</span>
+      </div>
+
+      <div class="filing-grid">
+        <div>
+          <h1 class="filing-h1" data-en="Every Column Typed. Every Query Audited Before Execution." data-zh="列存定界，先审执行计划而后落账。">Every Column Typed. Every Query Audited Before Execution.</h1>
+          <p class="filing-lede" data-en="moondata unites typed columnar Series with null bitmasks, Polars &amp; dplyr lazy relational expressions, constant folding, predicate pushdown, six join modes, window partitions, pivots, and Zstd-compressed binary IPC." data-zh="moondata 将带空值掩码的强类型列存、Polars/dplyr 惰性关系代数、常量折叠、谓词与投影下推、六类连接、窗口分区、透视重塑与 Zstd 列式二进制 IPC 融为一体。">moondata unites typed columnar <code>Series</code> with null bitmasks, Polars &amp; dplyr lazy relational expressions, constant folding, predicate pushdown, six join modes, window partitions, pivots, and Zstd-compressed binary IPC.</p>
+          <div class="voucher-cmd">
+            <code id="install-cmd">moon add moonbitstack/moondata</code>
+            <button class="ledger-btn" type="button" data-copy="#install-cmd" data-en="Copy" data-zh="复制">Copy</button>
+          </div>
+        </div>
+
+        <aside class="summary-voucher" aria-label="Module audit voucher">
+          <div class="voucher-row"><span data-en="Filing Version" data-zh="报表版本">Filing Version</span><strong id="m-ver">v0.0.1</strong></div>
+          <div class="voucher-row"><span data-en="Sub-Schedules (Packages)" data-zh="核算子包">Sub-Schedules (Packages)</span><strong id="m-pkgs">5</strong></div>
+          <div class="voucher-row"><span data-en="Physical DTypes" data-zh="物理列类型">Physical DTypes</span><strong>7</strong></div>
+          <div class="voucher-row is-total"><span data-en="Host I/O Coupling" data-zh="宿主 I/O 耦合">Host I/O Coupling</span><strong>0.00</strong></div>
+        </aside>
       </div>
     </section>
 
-    <section class="ledger-wrap">
-      <h2 style="margin-top:0;" data-zh="审计台账：执行算子与优化器核验" data-en="Audit Ledger: Operators & Optimizer">审计台账：执行算子与优化器核验</h2>
-      <table class="ledger">
-        <thead>
-          <tr>
-            <th data-zh="模块" data-en="Package">模块</th>
-            <th data-zh="职责" data-en="Capability">职责</th>
-            <th class="num" data-zh="状态" data-en="Status">状态</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><code>moondata/col</code></td><td data-zh="DataFrame、Series、Schema 与空值掩码" data-en="DataFrame, Series, Schema, and validity masks">DataFrame、Series、Schema 与空值掩码</td><td class="num">PASS</td></tr>
-          <tr><td><code>moondata/expr</code></td><td data-zh="惰性表达式树、投影裁剪与谓词下推" data-en="Lazy expressions, projection & predicate pushdown">惰性表达式树、投影裁剪与谓词下推</td><td class="num">PASS</td></tr>
-          <tr><td><code>moondata/exec</code></td><td data-zh="HashJoin (6 类)、GroupBy、Window 与 Pivot" data-en="6 Join modes, GroupBy, Window, and Pivot">HashJoin (6 类)、GroupBy、Window 与 Pivot</td><td class="num">PASS</td></tr>
-          <tr class="total"><td><code>moondata/io</code></td><td data-zh="CSV / JSON / NDJSON / Zstd 列存 IPC" data-en="CSV / JSON / NDJSON / Zstd columnar IPC">CSV / JSON / NDJSON / Zstd 列存 IPC</td><td class="num">10 / 10</td></tr>
-        </tbody>
-      </table>
+    <!-- Live Compiled MoonBit Balance Schedule & Query Plan Audit -->
+    <section class="schedule-sheet" id="schedule">
+      <div class="schedule-toolbar">
+        <div>
+          <span class="schedule-no" data-en="SCHEDULE I · LIVE IN-BROWSER LAZYFRAME EXECUTION" data-zh="附表壹 · 浏览器实编 LAZYFRAME 查询与优化">SCHEDULE I · LIVE IN-BROWSER LAZYFRAME EXECUTION</span>
+          <strong style="font-family:var(--font-serif);font-size:1.25rem" data-en="Trading Desk Consolidation &amp; Predicate Pushdown" data-zh="交易台汇总核算与谓词下推对照">Trading Desk Consolidation &amp; Predicate Pushdown</strong>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+          <button class="ledger-btn is-active" type="button" data-group="desk" data-en="GroupBy Desk" data-zh="按部门汇总">GroupBy Desk</button>
+          <button class="ledger-btn" type="button" data-group="quarter" data-en="GroupBy Quarter" data-zh="按季度汇总">GroupBy Quarter</button>
+          <button class="ledger-btn" type="button" data-group="raw" data-en="Unaggregated Rows" data-zh="原始明细账">Unaggregated Rows</button>
+          <button class="ledger-btn" type="button" id="filter-toggle" data-en="Filter: Gross ≥ 220" data-zh="筛选: Gross ≥ 220">Filter: Gross ≥ 220</button>
+        </div>
+      </div>
+
+      <div class="schedule-split">
+        <div class="acct-table-wrap">
+          <table class="acct-table" id="acct-table" aria-live="polite"></table>
+          <div style="margin-top:0.7rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-faint)" id="ipc-footnote">Zstd Columnar IPC: — bytes</div>
+        </div>
+
+        <div class="plan-compare">
+          <div>
+            <span class="schedule-no" data-en="OPTIMIZED LOGICAL PLAN (LazyFrame::explain)" data-zh="优化后逻辑执行计划 (LazyFrame::explain)">OPTIMIZED LOGICAL PLAN (LazyFrame::explain)</span>
+            <pre class="plan-box" id="opt-plan"></pre>
+          </div>
+          <div>
+            <span class="schedule-no" data-en="UNOPTIMIZED AST PLAN" data-zh="优化前原始计划">UNOPTIMIZED AST PLAN</span>
+            <pre class="plan-box" id="raw-plan"></pre>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="api-box">
-      <h2 style="margin-top:0;" data-zh="API 索引" data-en="API Reference">API 索引</h2>
-      <div class="api-controls">
-        <input id="api-search" class="api-search" type="search" placeholder="Filter symbols..." />
-      </div>
-      <div id="api-list" class="api-list"></div>
+    <!-- Four Audited Notes -->
+    <section class="audit-notes">
+      <article class="note-col">
+        <span class="schedule-no">NOTE 01 · COL</span>
+        <h3 data-en="Typed Columnar Blocks" data-zh="强类型列块与空值掩码">Typed Columnar Blocks</h3>
+        <p data-en="Int64, Float64, Bool, Str, Date, Timestamp, and Binary columns with validity bitmasks, rolling windows, rank, and moonvec NDArray bridge." data-zh="支持七种列物理类型、空值位图、滑动窗口、秩次计算以及与 moonvec 张量互转。"><code>Int64</code>, <code>Float64</code>, <code>Bool</code>, <code>Str</code>, <code>Date</code>, <code>Timestamp</code>, and <code>Binary</code> columns with validity bitmasks and rolling windows.</p>
+      </article>
+      <article class="note-col">
+        <span class="schedule-no">NOTE 02 · EXPR</span>
+        <h3 data-en="Lazy Optimizer Rules" data-zh="惰性代数与下推优化">Lazy Optimizer Rules</h3>
+        <p data-en="Folds constant arithmetic, pushes filter predicates down toward scans, and prunes unreferenced columns before materialization." data-zh="在物化执行前自动完成常量折叠、过滤谓词下推与未引用列裁剪。">Folds constant arithmetic, pushes filter predicates down toward scans, and prunes unreferenced columns before materialization.</p>
+      </article>
+      <article class="note-col">
+        <span class="schedule-no">NOTE 03 · EXEC</span>
+        <h3 data-en="Joins, Windows &amp; Pivots" data-zh="六类连接、窗口与透视">Joins, Windows &amp; Pivots</h3>
+        <p data-en="Inner, Left, Right, Full, Semi, and Anti hash joins alongside Over(partition_by) window expressions and pivot_wider / pivot_longer." data-zh="内置六种连接策略、Over 分区窗口函数与宽长表双向透视。">Inner, Left, Right, Full, Semi, and Anti hash joins alongside <code>Over</code> window expressions and <code>pivot_wider</code> / <code>pivot_longer</code>.</p>
+      </article>
+      <article class="note-col">
+        <span class="schedule-no">NOTE 04 · IO</span>
+        <h3 data-en="CSV, JSON &amp; Zstd IPC" data-zh="CSV、JSON 与压缩列存 IPC">CSV, JSON &amp; Zstd IPC</h3>
+        <p data-en="RFC 4180 CSV/TSV, strict JSON/NDJSON, and compact Zstd-compressed binary IPC frames for zero-copy archival transport." data-zh="支持标准 CSV/TSV、JSON/NDJSON 以及紧凑的 Zstd 压缩二进制列存帧。">RFC 4180 CSV/TSV, strict JSON/NDJSON, and compact Zstd-compressed binary IPC frames for archival transport.</p>
+      </article>
     </section>
-  </div>
-  <script src="./scripts/site.js"></script>
+
+    <footer class="gazette-footer">
+      <span>moondata · Apache-2.0</span>
+      <div class="gazette-footer-links">
+        <a href="./guide.html" data-en="Manual" data-zh="算子手册">Manual</a>
+        <a href="./api.html" data-en="Schedule API" data-zh="接口附表">Schedule API</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moondata">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moondata">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    let curMode = "desk";
+    let filtered = false;
+
+    const tbl = document.getElementById("acct-table");
+    const optEl = document.getElementById("opt-plan");
+    const rawEl = document.getElementById("raw-plan");
+    const ipcNote = document.getElementById("ipc-footnote");
+    const filterBtn = document.getElementById("filter-toggle");
+
+    try {
+      const mod = await import("./engine/moondata.js");
+      function render() {
+        const minG = filtered ? 220.0 : 0.0;
+        const res = JSON.parse(mod.audit_schedule(curMode, minG));
+        if (!res.ok) return;
+
+        const lines = res.csv.trim().split("\n").map((r) => r.split(","));
+        const headers = lines[0] || [];
+        const body = lines.slice(1);
+        const isNumCol = headers.map((_, ci) => body.every((r) => r[ci] !== undefined && !Number.isNaN(Number(r[ci]))));
+        const totals = headers.map((_, ci) =>
+          isNumCol[ci] ? body.reduce((acc, r) => acc + Number(r[ci] || 0), 0) : (ci === 0 ? "TOTAL" : "—")
+        );
+
+        const thead = `<thead><tr>${headers.map((h, i) => `<th class="${isNumCol[i] ? "num" : ""}">${h}</th>`).join("")}</tr></thead>`;
+        const tbody = `<tbody>` +
+          body.map((r) => `<tr>${r.map((c, i) => `<td class="${isNumCol[i] ? "num" : ""}">${isNumCol[i] ? Number(c).toFixed(2) : c}</td>`).join("")}</tr>`).join("") +
+          `<tr class="grand-total">${totals.map((t, i) => `<td class="${isNumCol[i] ? "num" : ""}">${typeof t === "number" ? t.toFixed(2) : t}</td>`).join("")}</tr>` +
+          `</tbody>`;
+        if (tbl) tbl.innerHTML = thead + tbody;
+        if (optEl) optEl.textContent = res.optPlan;
+        if (rawEl) rawEl.textContent = res.rawPlan;
+        if (ipcNote) ipcNote.textContent = `Reconciled ${res.rows} rows · Zstd Columnar IPC frame: ${res.ipcBytes} bytes`;
+      }
+
+      document.querySelectorAll("[data-group]").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("[data-group]").forEach((x) => x.classList.remove("is-active"));
+          b.classList.add("is-active");
+          curMode = b.dataset.group;
+          render();
+        });
+      });
+      if (filterBtn) {
+        filterBtn.addEventListener("click", () => {
+          filtered = !filtered;
+          filterBtn.classList.toggle("is-active", filtered);
+          render();
+        });
+      }
+      render();
+    } catch (_) {
+      if (optEl) optEl.textContent = "Build docs/engine/moondata.js to run live queries.";
+    }
+  </script>
 </body>
 </html>

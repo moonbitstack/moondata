@@ -1,0 +1,9 @@
+import {
+  "moonbitstack/moondata",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")
