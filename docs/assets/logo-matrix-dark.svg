@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="moondata">
+  <rect x="4" y="5" width="4.4" height="6.2" rx="1.3" fill="#ff6a58"/>
+  <rect x="9.8" y="5" width="10.2" height="6.2" rx="1.3" fill="#e9eef3"/>
+  <rect x="4" y="12.8" width="10.2" height="6.2" rx="1.3" fill="#e9eef3" opacity="0.78"/>
+  <rect x="15.6" y="12.8" width="4.4" height="6.2" rx="1.3" fill="#e9eef3" opacity="0.38"/>
+</svg>

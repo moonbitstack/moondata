@@ -3,6 +3,21 @@
   const TZ_KEY = "moondata_tz";
   const LANG_KEY = "moondata_lang";
   const root = document.documentElement;
+  const params = new URLSearchParams(window.location.search);
+
+  const pickLogo = (param) => {
+    const v = String(param || "").toLowerCase();
+    if (v === "e" || v === "matrix") return "matrix";
+    if (v === "a" || v === "fold") return "default";
+    return Math.random() < 0.05 ? "matrix" : "default";
+  };
+
+  const logoVariant = pickLogo(params.get("logo"));
+  root.dataset.logo = logoVariant;
+  if (logoVariant === "matrix") {
+    const icon = document.querySelector('link[rel="icon"]');
+    if (icon) icon.setAttribute("href", "./assets/logo-matrix.svg");
+  }
 
   const markScroll = () => root.classList.toggle("at-top", window.scrollY === 0);
   window.addEventListener("scroll", markScroll, { passive: true });
@@ -62,8 +77,9 @@
     if (label) label.textContent = (LABELS[root.dataset.lang === "zh" ? "zh" : "en"] || LABELS.en)[mode] || "Auto";
     // The mark is struck twice, once on cotton and once on obsidian: pick the one that belongs
     // to the stock the reader is actually on, so a manual override does not leave the wrong ink.
+    const markPrefix = logoVariant === "matrix" ? "logo-matrix" : "logo";
     document.querySelectorAll("img.brand-mark").forEach((img) => {
-      const next = `./assets/logo-${resolved}.svg`;
+      const next = `./assets/${markPrefix}-${resolved}.svg`;
       if (img.getAttribute("src") !== next) img.setAttribute("src", next);
     });
   };
@@ -87,7 +103,6 @@
     document.dispatchEvent(new CustomEvent("moondata:lang", { detail: { lang } }));
   };
 
-  const params = new URLSearchParams(window.location.search);
   const initMode = params.get("theme") || sessionStorage.getItem(THEME_KEY) || "system";
   const initLang = params.get("lang") || detectLang();
   root.dataset.themeMode = initMode;
