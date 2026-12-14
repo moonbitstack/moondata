@@ -25,12 +25,16 @@ pub fn Refused::message(Self) -> String
 #derive(Eq, @debug.Debug)
 pub(all) enum DType {
   Int64
+  Int32
   Float64
+  Float32
   Bool
   Str
   Date
   Timestamp
   Binary
+  Categorical
+  FixedList(Int32)
 }
 pub fn DType::label(Self) -> String
 
@@ -46,6 +50,7 @@ pub fn DataFrame::describe(Self) -> Self raise Refused
 pub fn DataFrame::drop(Self, Array[String]) -> Self raise Refused
 pub fn DataFrame::empty() -> Self
 pub fn DataFrame::filter_mask(Self, Array[Bool]) -> Self raise Refused
+pub fn DataFrame::from_ndarray(Array[String], @moonvec.NDArray) -> Self raise Refused
 pub fn DataFrame::head(Self, Int32) -> Self
 pub fn DataFrame::height(Self) -> Int32
 pub fn DataFrame::hstack(Self, Self) -> Self raise Refused
@@ -55,6 +60,7 @@ pub fn DataFrame::select_cols(Self, Array[String]) -> Self raise Refused
 pub fn DataFrame::slice(Self, Int32, Int32) -> Self
 pub fn DataFrame::tail(Self, Int32) -> Self
 pub fn DataFrame::take(Self, Array[Int32]) -> Self
+pub fn DataFrame::to_ndarray(Self, cols? : Array[String]?) -> @moonvec.NDArray raise Refused
 pub fn DataFrame::to_pretty_string(Self) -> String
 pub fn DataFrame::vstack(Self, Self) -> Self raise Refused
 pub fn DataFrame::width(Self) -> Int32
@@ -72,12 +78,16 @@ pub fn Field::new(String, DType, nullable? : Bool) -> Self
 pub(all) enum Scalar {
   Null
   I64(Int64)
+  I32(Int32)
   F64(Double)
+  F32(Float)
   Bool(Bool)
   Str(String)
   Date(Int32)
   Timestamp(Int64)
   Binary(Bytes)
+  Cat(Int32, String)
+  Vec(Array[Float])
 }
 pub fn Scalar::as_bool(Self) -> Bool?
 pub fn Scalar::as_f64(Self) -> Double?
@@ -110,9 +120,13 @@ pub fn Series::filter_mask(Self, Array[Bool]) -> Self raise Refused
 pub fn Series::from_binary(String, Array[Bytes]) -> Self
 pub fn Series::from_bool(String, Array[Bool]) -> Self
 pub fn Series::from_bool_opt(String, Array[Bool?]) -> Self
+pub fn Series::from_categorical(String, Array[String]) -> Self
 pub fn Series::from_dates(String, Array[Int32]) -> Self
+pub fn Series::from_f32(String, Array[Float]) -> Self
 pub fn Series::from_f64(String, Array[Double]) -> Self
 pub fn Series::from_f64_opt(String, Array[Double?]) -> Self
+pub fn Series::from_fixed_list(String, Int32, Array[Array[Float]]) -> Self raise Refused
+pub fn Series::from_i32(String, Array[Int32]) -> Self
 pub fn Series::from_i64(String, Array[Int64]) -> Self
 pub fn Series::from_i64_opt(String, Array[Int64?]) -> Self
 pub fn Series::from_ndarray(String, @moonvec.NDArray) -> Self raise Refused

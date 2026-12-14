@@ -67,7 +67,7 @@
 
   <main class="plate">
     <div class="filed">
-      <span>v0.0.1 · 5 packages · 205 declarations</span>
+      <span>v0.1.0 · 7 packages · 219 declarations</span>
       <span data-en="Extracted from pkg.generated.mbti" data-zh="由 pkg.generated.mbti 抽取">Extracted from pkg.generated.mbti</span>
     </div>
 
@@ -87,21 +87,23 @@
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
           <input id="reg-search" type="search" placeholder="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-en="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-zh="筛选 Series、LazyFrame、连接、透视、IPC…" aria-label="Filter declarations" />
         </label>
-        <span class="reg-count"><b id="reg-shown">205</b> / 205</span>
+        <span class="reg-count"><b id="reg-shown">219</b> / 219</span>
       </div>
 
       <div class="reg-body">
         <aside class="index">
           <h4 data-en="Packages" data-zh="子包">Packages</h4>
-          <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>78</b></a>
+          <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>84</b></a>
           <a href="#pkg-exec"><i>02</i><span>moondata/exec</span><b>9</b></a>
           <a href="#pkg-expr"><i>03</i><span>moondata/expr</span><b>74</b></a>
           <a href="#pkg-io"><i>04</i><span>moondata/io</span><b>10</b></a>
-          <a href="#pkg-root"><i>05</i><span>moondata</span><b>34</b></a>
+          <a href="#pkg-laws"><i>05</i><span>moondata/laws</span><b>4</b></a>
+          <a href="#pkg-root"><i>06</i><span>moondata</span><b>34</b></a>
+          <a href="#pkg-sql"><i>07</i><span>moondata/sql</span><b>4</b></a>
         </aside>
         <div>
                   <section class="subschedule" data-pkg="moonbitstack/moondata/col" id="pkg-col">
-          <div class="subschedule-head"><h2>moondata/col</h2><span class="count">Sub-schedule 01 · 78 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/col</h2><span class="count">Sub-schedule 01 · 84 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">error</span>
             <div>
@@ -127,12 +129,16 @@
             <div>
               <pre class="decl-sig" data-nocheck>pub(all) enum DType {
   Int64
+  Int32
   Float64
+  Float32
   Bool
   Str
   Date
   Timestamp
   Binary
+  Categorical
+  FixedList(Int32)
 }</pre>
             </div>
           </div>
@@ -196,6 +202,13 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn DataFrame::from_ndarray(Array[String], @moonvec.NDArray) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Construct a `DataFrame` from a 1D or 2D `@moonvec.NDArray`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn DataFrame::head(Self, Int32) -&gt; Self</pre>
             </div>
           </div>
@@ -250,6 +263,13 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn DataFrame::to_ndarray(Self, cols? : Array[String]?) -&gt; @moonvec.NDArray raise Refused</pre>
+            <p class="decl-doc">Convert numeric columns of this `DataFrame` into a 2D `@moonvec.NDArray` of shape `[rows, cols]`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn DataFrame::to_pretty_string(Self) -&gt; String</pre>
             </div>
           </div>
@@ -293,12 +313,16 @@
               <pre class="decl-sig" data-nocheck>pub(all) enum Scalar {
   Null
   I64(Int64)
+  I32(Int32)
   F64(Double)
+  F32(Float)
   Bool(Bool)
   Str(String)
   Date(Int32)
   Timestamp(Int64)
   Binary(Bytes)
+  Cat(Int32, String)
+  Vec(Array[Float])
 }</pre>
             </div>
           </div>
@@ -426,7 +450,19 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn Series::from_categorical(String, Array[String]) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_dates(String, Array[Int32]) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Series::from_f32(String, Array[Float]) -&gt; Self</pre>
             </div>
           </div>
           <div class="decl">
@@ -439,6 +475,18 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_f64_opt(String, Array[Double?]) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Series::from_fixed_list(String, Int32, Array[Array[Float]]) -&gt; Self raise Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Series::from_i32(String, Array[Int32]) -&gt; Self</pre>
             </div>
           </div>
           <div class="decl">
@@ -1262,8 +1310,35 @@
             </div>
           </div>
         </section>
+        <section class="subschedule" data-pkg="moonbitstack/moondata/laws" id="pkg-laws">
+          <div class="subschedule-head"><h2>moondata/laws</h2><span class="count">Sub-schedule 05 · 4 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn categorical_code_valid(Int32, Int32) -&gt; Bool</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn fixed_list_dim_guard(Int32) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ipc_budget_valid(Int32, Int32) -&gt; Bool</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn slice_end_bound(Int32, Int32, Int32) -&gt; Int32</pre>
+            </div>
+          </div>
+        </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata" id="pkg-root">
-          <div class="subschedule-head"><h2>moondata</h2><span class="count">Sub-schedule 05 · 34 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata</h2><span class="count">Sub-schedule 06 · 34 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -1469,6 +1544,35 @@
             </div>
           </div>
         </section>
+        <section class="subschedule" data-pkg="moonbitstack/moondata/sql" id="pkg-sql">
+          <div class="subschedule-head"><h2>moondata/sql</h2><span class="count">Sub-schedule 07 · 4 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn from_rows(Array[String], Array[@moondb.Row]) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Convert `moondb.Row` results into a `DataFrame`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">decl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub async fn read_sql(&amp;@moondb.AsyncDriver, String, Array[String], params? : Array[@moondb.Value]) -&gt; @col.DataFrame</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn to_value_rows(@col.DataFrame) -&gt; Array[Array[@moondb.Value]]</pre>
+            <p class="decl-doc">Convert a `DataFrame` into parameter rows of `@moondb.Value` for batched `INSERT`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">decl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub async fn write_sql(&amp;@moondb.AsyncDriver, String, @col.DataFrame) -&gt; Int64</pre>
+            </div>
+          </div>
+        </section>
         </div>
       </div>
     </div>
@@ -1476,7 +1580,7 @@
 
   <footer class="colophon">
     <div>
-      <span>moondata · v0.0.1 · Apache-2.0</span><br />
+      <span>moondata · v0.1.0 · Apache-2.0</span><br />
       <span class="set" data-en="Set in Bodoni Moda, Newsreader and IBM Plex Mono" data-zh="字体：Bodoni Moda、Newsreader、IBM Plex Mono">Set in Bodoni Moda, Newsreader and IBM Plex Mono</span>
     </div>
     <div class="colophon-links">

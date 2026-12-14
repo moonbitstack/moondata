@@ -190,12 +190,16 @@ fn exec_group_by(
       let s = eval_agg(df, agg)
       let dt = match s {
         @col.I64(_) => @col.Int64
+        @col.I32(_) => @col.Int32
         @col.F64(_) => @col.Float64
+        @col.F32(_) => @col.Float32
         @col.Bool(_) => @col.Bool
         @col.Str(_) => @col.Str
         @col.Date(_) => @col.Date
         @col.Timestamp(_) => @col.Timestamp
         @col.Binary(_) => @col.Binary
+        @col.Cat(_, _) => @col.Categorical
+        @col.Vec(v) => @col.FixedList(v.length())
         @col.Null => @col.Float64
       }
       out_cols.push(@col.Series::from_scalars(@expr.output_name(agg), dt, [s]))
@@ -266,6 +270,22 @@ fn exec_group_by(
         }
         @col.Binary(_) => {
           dt = @col.Binary
+          break
+        }
+        @col.I32(_) => {
+          dt = @col.Int32
+          break
+        }
+        @col.F32(_) => {
+          dt = @col.Float32
+          break
+        }
+        @col.Cat(_, _) => {
+          dt = @col.Categorical
+          break
+        }
+        @col.Vec(v) => {
+          dt = @col.FixedList(v.length())
           break
         }
       }

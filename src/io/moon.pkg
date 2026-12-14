@@ -1,6 +1,8 @@
 import {
+  "moonbitstack/mooncsv",
   "moonbitstack/moondata/col",
   "moonbitstack/moonjson",
+  "moonbitstack/moonvar/fixed",
   "moonbitstack/moonvar/leb128",
   "moonbitstack/moonzip",
   "moonbitstack/moonzip/zstd",

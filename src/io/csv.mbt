@@ -22,81 +22,24 @@ fn is_null_token(token : String, null_values : Array[String]) -> Bool {
 }
 
 ///|
+fn csv_dialect(delimiter : Char) -> @mooncsv.Dialect {
+  {
+    ..@mooncsv.Dialect::csv(),
+    delimiter: delimiter.to_int().to_byte(),
+    has_header: false,
+  }
+}
+
+///|
 fn parse_csv_rows(
   text : StringView,
   delimiter : Char,
 ) -> Array[Array[String]] raise @col.Refused {
-  let rows : Array[Array[String]] = []
-  let mut row : Array[String] = []
-  let field = StringBuilder()
-  let mut in_quotes = false
-  let mut field_started = false
-  let chars = text.to_owned()
-  let len = chars.length()
-  let mut i = 0
-  while i < len {
-    let ch = chars[i].to_int().unsafe_to_char()
-    if in_quotes {
-      if ch == '"' {
-        if i + 1 < len && chars[i + 1].to_int().unsafe_to_char() == '"' {
-          field.write_char('"')
-          i = i + 2
-          continue
-        } else {
-          in_quotes = false
-          i = i + 1
-          continue
-        }
-      } else {
-        field.write_char(ch)
-        i = i + 1
-        continue
-      }
-    } else if ch == '"' && !field_started {
-      in_quotes = true
-      field_started = true
-      i = i + 1
-      continue
-    } else if ch == delimiter {
-      row.push(field.to_string())
-      field.reset()
-      field_started = false
-      i = i + 1
-      continue
-    } else if ch == '\r' {
-      if i + 1 < len && chars[i + 1].to_int().unsafe_to_char() == '\n' {
-        i = i + 1
-      }
-      row.push(field.to_string())
-      field.reset()
-      field_started = false
-      rows.push(row)
-      row = []
-      i = i + 1
-      continue
-    } else if ch == '\n' {
-      row.push(field.to_string())
-      field.reset()
-      field_started = false
-      rows.push(row)
-      row = []
-      i = i + 1
-      continue
-    } else {
-      field.write_char(ch)
-      field_started = true
-      i = i + 1
-      continue
-    }
+  let (_, recs) = @mooncsv.parse_string(text, dialect=csv_dialect(delimiter)) catch {
+    @mooncsv.Exceeded(kind=_, limit~, got~) => raise @col.Exceeded(limit~, got~)
+    err => raise @col.Malformed(Show::to_string(err))
   }
-  if in_quotes {
-    raise @col.Malformed("unterminated quoted CSV field")
-  }
-  if field_started || !row.is_empty() {
-    row.push(field.to_string())
-    rows.push(row)
-  }
-  rows
+  recs.map(fn(r) { r.fields().to_owned() })
 }
 
 ///|
@@ -297,36 +240,6 @@ pub fn read_csv(
 }
 
 ///|
-fn write_csv_field(
-  sb : StringBuilder,
-  value : String,
-  delimiter : Char,
-) -> Unit {
-  let mut needs_quote = false
-  for i in 0..<value.length() {
-    let ch = value[i].to_int().unsafe_to_char()
-    if ch == delimiter || ch == '"' || ch == '\n' || ch == '\r' {
-      needs_quote = true
-      break
-    }
-  }
-  if !needs_quote {
-    sb.write_string(value)
-    return
-  }
-  sb.write_char('"')
-  for i in 0..<value.length() {
-    let ch = value[i].to_int().unsafe_to_char()
-    if ch == '"' {
-      sb.write_string("\"\"")
-    } else {
-      sb.write_char(ch)
-    }
-  }
-  sb.write_char('"')
-}
-
-///|
 pub fn write_csv(
   df : @col.DataFrame,
   options~ : CsvOptions = CsvOptions::default(),
@@ -334,28 +247,23 @@ pub fn write_csv(
   if df.width() == 0 {
     return ""
   }
-  let sb = StringBuilder()
-  if options.has_header {
-    let names = df.column_names()
-    for i, name in names {
-      if i > 0 {
-        sb.write_char(options.delimiter)
-      }
-      write_csv_field(sb, name, options.delimiter)
-    }
-    sb.write_char('\n')
-  }
   let cols = df.columns()
+  let rows : Array[Array[String]] = []
+  if options.has_header {
+    rows.push(df.column_names())
+  }
   for r in 0..<df.height() {
-    for c, s in cols {
-      if c > 0 {
-        sb.write_char(options.delimiter)
-      }
-      if !s.is_null(r) {
-        write_csv_field(sb, s.get(r).to_display(), options.delimiter)
+    let row : Array[String] = []
+    for s in cols {
+      if s.is_null(r) {
+        row.push("")
+      } else {
+        row.push(s.get(r).to_display())
       }
     }
-    sb.write_char('\n')
+    rows.push(row)
   }
-  sb.to_string()
+  @mooncsv.dumps(rows[:], dialect=csv_dialect(options.delimiter)) catch {
+    _ => ""
+  }
 }

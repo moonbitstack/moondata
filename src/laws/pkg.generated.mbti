@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondata/laws"
+
+// Values
+pub fn categorical_code_valid(Int32, Int32) -> Bool
+
+pub fn fixed_list_dim_guard(Int32) -> Int32
+
+pub fn ipc_budget_valid(Int32, Int32) -> Bool
+
+pub fn slice_end_bound(Int32, Int32, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

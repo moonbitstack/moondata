@@ -22,12 +22,16 @@ fn scalar_to_json(s : @col.Scalar) -> Json {
   match s {
     @col.Null => Json::null()
     @col.I64(v) => Json::number(v.to_double())
+    @col.I32(v) => Json::number(v.to_double())
     @col.F64(v) => Json::number(v)
+    @col.F32(v) => Json::number(v.to_double())
     @col.Bool(b) => Json::boolean(b)
     @col.Str(t) => Json::string(t)
     @col.Date(d) => Json::number(d.to_double())
     @col.Timestamp(t) => Json::number(t.to_double())
     @col.Binary(b) => Json::string("<bytes:\{b.length()}>")
+    @col.Cat(_, label) => Json::string(label)
+    @col.Vec(v) => Json::array(v.map(fn(x) { Json::number(x.to_double()) }))
   }
 }
 

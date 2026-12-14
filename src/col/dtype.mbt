@@ -2,24 +2,32 @@
 #derive(Eq, Debug)
 pub(all) enum DType {
   Int64
+  Int32
   Float64
+  Float32
   Bool
   Str
   Date
   Timestamp
   Binary
+  Categorical
+  FixedList(Int32)
 }
 
 ///|
 pub fn DType::label(self : DType) -> String {
   match self {
     Int64 => "i64"
+    Int32 => "i32"
     Float64 => "f64"
+    Float32 => "f32"
     Bool => "bool"
     Str => "str"
     Date => "date"
     Timestamp => "timestamp"
     Binary => "binary"
+    Categorical => "categorical"
+    FixedList(dim) => "list[f32;\{dim}]"
   }
 }
 
@@ -28,19 +36,25 @@ pub fn DType::label(self : DType) -> String {
 pub(all) enum Scalar {
   Null
   I64(Int64)
+  I32(Int32)
   F64(Double)
+  F32(Float)
   Bool(Bool)
   Str(String)
   Date(Int32)
   Timestamp(Int64)
   Binary(Bytes)
+  Cat(Int32, String)
+  Vec(Array[Float])
 }
 
 ///|
 pub fn Scalar::as_f64(self : Scalar) -> Double? {
   match self {
     F64(v) => Some(v)
+    F32(v) => Some(v.to_double())
     I64(v) => Some(v.to_double())
+    I32(v) => Some(v.to_double())
     Bool(b) => Some(if b { 1.0 } else { 0.0 })
     Date(d) => Some(d.to_double())
     Timestamp(t) => Some(t.to_double())
@@ -52,10 +66,13 @@ pub fn Scalar::as_f64(self : Scalar) -> Double? {
 pub fn Scalar::as_i64(self : Scalar) -> Int64? {
   match self {
     I64(v) => Some(v)
+    I32(v) => Some(v.to_int64())
     F64(v) => Some(v.to_int64())
+    F32(v) => Some(v.to_double().to_int64())
     Bool(b) => Some(if b { 1L } else { 0L })
     Date(d) => Some(d.to_int64())
     Timestamp(t) => Some(t)
+    Cat(code, _) => Some(code.to_int64())
     _ => None
   }
 }
@@ -75,12 +92,16 @@ pub fn Scalar::to_display(self : Scalar) -> String {
   match self {
     Null => "null"
     I64(v) => v.to_string()
+    I32(v) => v.to_string()
     F64(v) => v.to_string()
+    F32(v) => v.to_string()
     Bool(b) => b.to_string()
     Str(s) => s
     Date(d) => "date(\{d})"
     Timestamp(t) => "ts(\{t})"
     Binary(b) => "<bytes:\{b.length()}>"
+    Cat(_, label) => label
+    Vec(v) => "<vec:\{v.length()}>"
   }
 }
 

@@ -267,3 +267,77 @@ pub fn DataFrame::to_pretty_string(self : DataFrame) -> String {
   }
   sb.to_string()
 }
+
+///|
+/// Convert numeric columns of this `DataFrame` into a 2D `@moonvec.NDArray` of shape `[rows, cols]`.
+pub fn DataFrame::to_ndarray(
+  self : DataFrame,
+  cols~ : Array[String]? = None,
+) -> @moonvec.NDArray raise Refused {
+  let picked : Array[Series] = match cols {
+    Some(names) => {
+      let arr : Array[Series] = []
+      for n in names {
+        arr.push(self.column(n))
+      }
+      arr
+    }
+    None => self.cols
+  }
+  if picked.is_empty() || self.rows == 0 {
+    raise ShapeMismatch("cannot convert empty DataFrame to 2D NDArray")
+  }
+  let width = picked.length()
+  let buf : Array[Double] = Array(capacity=self.rows * width)
+  for r in 0..<self.rows {
+    for s in picked {
+      if s.is_null(r) {
+        raise TypeMismatch(
+          "cannot convert null cell in \"\{s.name()}\" to NDArray",
+        )
+      }
+      match s.get(r).as_f64() {
+        Some(v) => buf.push(v)
+        None => raise TypeMismatch("column \"\{s.name()}\" is not numeric")
+      }
+    }
+  }
+  @moonvec.from_doubles(buf, [self.rows, width]) catch {
+    _ => raise Broken("moonvec from_doubles failed")
+  }
+}
+
+///|
+/// Construct a `DataFrame` from a 1D or 2D `@moonvec.NDArray`.
+pub fn DataFrame::from_ndarray(
+  names : Array[String],
+  nd : @moonvec.NDArray,
+) -> DataFrame raise Refused {
+  let shape = nd.shape()
+  let vals = nd.to_doubles() catch {
+    _ => raise Malformed("moonvec conversion failed")
+  }
+  if shape.length() == 1 {
+    if names.length() != 1 {
+      raise ShapeMismatch("1D NDArray requires 1 column name")
+    }
+    return DataFrame::new([Series::from_f64(names[0], vals)])
+  }
+  if shape.length() != 2 {
+    raise ShapeMismatch("expected 1D or 2D NDArray")
+  }
+  let rows = shape[0]
+  let cols = shape[1]
+  if names.length() != cols {
+    raise ShapeMismatch("expected \{cols} column names, got \{names.length()}")
+  }
+  let series : Array[Series] = []
+  for c in 0..<cols {
+    let col_vals : Array[Double] = Array(capacity=rows)
+    for r in 0..<rows {
+      col_vals.push(vals[r * cols + c])
+    }
+    series.push(Series::from_f64(names[c], col_vals))
+  }
+  DataFrame::new(series)
+}

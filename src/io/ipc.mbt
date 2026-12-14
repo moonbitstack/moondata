@@ -11,11 +11,15 @@ fn dtype_to_tag(dt : @col.DType) -> Byte {
     @col.Date => b'\x04'
     @col.Timestamp => b'\x05'
     @col.Binary => b'\x06'
+    @col.Int32 => b'\x07'
+    @col.Float32 => b'\x08'
+    @col.Categorical => b'\x09'
+    @col.FixedList(_) => b'\x0a'
   }
 }
 
 ///|
-fn tag_to_dtype(tag : Byte) -> @col.DType raise @col.Refused {
+fn tag_to_dtype(tag : Byte, dim : Int32) -> @col.DType raise @col.Refused {
   match tag {
     b'\x00' => @col.Int64
     b'\x01' => @col.Float64
@@ -24,22 +28,22 @@ fn tag_to_dtype(tag : Byte) -> @col.DType raise @col.Refused {
     b'\x04' => @col.Date
     b'\x05' => @col.Timestamp
     b'\x06' => @col.Binary
+    b'\x07' => @col.Int32
+    b'\x08' => @col.Float32
+    b'\x09' => @col.Categorical
+    b'\x0a' => @col.FixedList(dim)
     _ => raise @col.Malformed("unknown IPC dtype tag")
   }
 }
 
 ///|
 fn write_u32_le(buf : @buffer.Buffer, v : UInt32) -> Unit {
-  for i in 0..<4 {
-    buf.write_byte(((v >> (i * 8)) & 0xffU).to_byte())
-  }
+  @fixed.write_u32(buf, v, order=@fixed.order)
 }
 
 ///|
 fn write_u64_le(buf : @buffer.Buffer, v : UInt64) -> Unit {
-  for i in 0..<8 {
-    buf.write_byte(((v >> (i * 8)) & 0xffUL).to_byte())
-  }
+  @fixed.write_u64(buf, v, order=@fixed.order)
 }
 
 ///|
@@ -47,14 +51,10 @@ fn read_u32_le(
   bytes : BytesView,
   at : Int32,
 ) -> (UInt32, Int32) raise @col.Refused {
-  if at + 4 > bytes.length() {
-    raise @col.Malformed("truncated u32 in IPC")
+  match @fixed.read_u32(bytes, at~, order=@fixed.order) {
+    Some(v) => (v, at + 4)
+    None => raise @col.Malformed("truncated u32 in IPC")
   }
-  let mut v = 0U
-  for i in 0..<4 {
-    v = v | (bytes[at + i].to_uint() << (i * 8))
-  }
-  (v, at + 4)
 }
 
 ///|
@@ -62,14 +62,10 @@ fn read_u64_le(
   bytes : BytesView,
   at : Int32,
 ) -> (UInt64, Int32) raise @col.Refused {
-  if at + 8 > bytes.length() {
-    raise @col.Malformed("truncated u64 in IPC")
+  match @fixed.read_u64(bytes, at~, order=@fixed.order) {
+    Some(v) => (v, at + 8)
+    None => raise @col.Malformed("truncated u64 in IPC")
   }
-  let mut v = 0UL
-  for i in 0..<8 {
-    v = v | (bytes[at + i].to_uint64() << (i * 8))
-  }
-  (v, at + 8)
 }
 
 ///|
@@ -95,6 +91,10 @@ fn encode_body(df : @col.DataFrame) -> Bytes {
     @leb128.write(buf, name_bytes.length().to_uint64())
     buf.write_bytesview(name_bytes[:])
     buf.write_byte(dtype_to_tag(s.dtype()))
+    match s.dtype() {
+      @col.FixedList(dim) => @leb128.write(buf, dim.to_uint64())
+      _ => ()
+    }
     // Bit-packed validity bitmap.
     let n = s.len()
     let bm_len = (n + 7) / 8
@@ -149,6 +149,39 @@ fn encode_body(df : @col.DataFrame) -> Bytes {
           }
           @leb128.write(buf, raw.length().to_uint64())
           buf.write_bytesview(raw[:])
+        }
+      @col.Int32 =>
+        for r in 0..<n {
+          let v = match s.get(r) {
+            @col.I32(x) => x.reinterpret_as_uint()
+            _ => 0U
+          }
+          write_u32_le(buf, v)
+        }
+      @col.Float32 =>
+        for r in 0..<n {
+          let v = match s.get(r) {
+            @col.F32(x) => x
+            _ => 0.0F
+          }
+          @fixed.write_f32(buf, v, order=@fixed.order)
+        }
+      @col.Categorical =>
+        for r in 0..<n {
+          let raw = @utf8.encode(s.get(r).to_display())
+          @leb128.write(buf, raw.length().to_uint64())
+          buf.write_bytesview(raw[:])
+        }
+      @col.FixedList(dim) =>
+        for r in 0..<n {
+          let vec = match s.get(r) {
+            @col.Vec(v) => v
+            _ => Array::make(dim, 0.0F)
+          }
+          for j in 0..<dim {
+            let f = if j < vec.length() { vec[j] } else { 0.0F }
+            @fixed.write_f32(buf, f, order=@fixed.order)
+          }
         }
     }
   }
@@ -219,8 +252,16 @@ pub fn read_ipc(
     if pos >= view.length() {
       raise @col.Malformed("truncated dtype in IPC")
     }
-    let dt = tag_to_dtype(view[pos])
+    let tag = view[pos]
     pos = pos + 1
+    let dim = if tag == b'\x0a' {
+      let (d, next) = read_varint_i32(view, pos)
+      pos = next
+      d
+    } else {
+      0
+    }
+    let dt = tag_to_dtype(tag, dim)
     if pos + bm_len > view.length() {
       raise @col.Malformed("truncated validity bitmap in IPC")
     }
@@ -311,6 +352,52 @@ pub fn read_ipc(
           let b = view[next:next + blen].to_owned()
           pos = next + blen
           scalars.push(if valid[r] { @col.Binary(b) } else { @col.Null })
+        }
+      @col.Int32 =>
+        for r in 0..<row_count {
+          let (u, next) = read_u32_le(view, pos)
+          pos = next
+          scalars.push(
+            if valid[r] {
+              @col.I32(u.reinterpret_as_int())
+            } else {
+              @col.Null
+            },
+          )
+        }
+      @col.Float32 =>
+        for r in 0..<row_count {
+          let f = match @fixed.read_f32(view, at=pos, order=@fixed.order) {
+            Some(v) => v
+            None => raise @col.Malformed("truncated f32 in IPC")
+          }
+          pos = pos + 4
+          scalars.push(if valid[r] { @col.F32(f) } else { @col.Null })
+        }
+      @col.Categorical =>
+        for r in 0..<row_count {
+          let (slen, next) = read_varint_i32(view, pos)
+          if next + slen > view.length() {
+            raise @col.Malformed("truncated categorical in IPC")
+          }
+          let s = @utf8.decode(view[next:next + slen]) catch {
+            _ => raise @col.Malformed("invalid UTF-8 categorical in IPC")
+          }
+          pos = next + slen
+          scalars.push(if valid[r] { @col.Str(s) } else { @col.Null })
+        }
+      @col.FixedList(dim) =>
+        for r in 0..<row_count {
+          let vec : Array[Float] = Array(capacity=dim)
+          for _ in 0..<dim {
+            let f = match @fixed.read_f32(view, at=pos, order=@fixed.order) {
+              Some(v) => v
+              None => raise @col.Malformed("truncated fixed_list in IPC")
+            }
+            pos = pos + 4
+            vec.push(f)
+          }
+          scalars.push(if valid[r] { @col.Vec(vec) } else { @col.Null })
         }
     }
     series.push(@col.Series::from_scalars(name, dt, scalars))

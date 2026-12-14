@@ -1,6 +1,6 @@
 name = "moonbitstack/moondata"
 
-version = "0.0.1"
+version = "0.1.0"
 
 readme = "README.md"
 
@@ -29,9 +29,11 @@ description = "Columnar DataFrames, lazy expressions, query optimizer, and CSV/J
 source = "src"
 
 import {
-  "moonbitstack/moonvec@0.1.0",
-  "moonbitstack/moonvar@0.3.2",
-  "moonbitstack/moondate@0.2.2",
-  "moonbitstack/moonjson@0.5.2",
-  "moonbitstack/moonzip@0.5.0",
+  "moonbitstack/moonvec@0.2.0",
+  "moonbitstack/mooncsv@0.0.1",
+  "moonbitstack/moondb@0.4.2",
+  "moonbitstack/moonvar@0.3.3",
+  "moonbitstack/moondate@0.2.3",
+  "moonbitstack/moonjson@0.5.3",
+  "moonbitstack/moonzip@0.5.1",
 }

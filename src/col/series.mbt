@@ -2,12 +2,16 @@
 #derive(Eq, Debug)
 priv enum ColData {
   I64(Array[Int64])
+  I32(Array[Int32])
   F64(Array[Double])
+  F32(Array[Float])
   Bool(Array[Bool])
   Str(Array[String])
   Date(Array[Int32])
   Timestamp(Array[Int64])
   Binary(Array[Bytes])
+  Cat(Array[Int32], Array[String])
+  Vec(Array[Array[Float]])
 }
 
 ///|
@@ -87,6 +91,78 @@ pub fn Series::from_binary(name : String, values : Array[Bytes]) -> Series {
     dtype: Binary,
     valid: Array::make(values.length(), true),
     data: Binary(values.copy()),
+  }
+}
+
+///|
+pub fn Series::from_i32(name : String, values : Array[Int32]) -> Series {
+  {
+    name,
+    dtype: Int32,
+    valid: Array::make(values.length(), true),
+    data: I32(values.copy()),
+  }
+}
+
+///|
+pub fn Series::from_f32(name : String, values : Array[Float]) -> Series {
+  {
+    name,
+    dtype: Float32,
+    valid: Array::make(values.length(), true),
+    data: F32(values.copy()),
+  }
+}
+
+///|
+pub fn Series::from_categorical(
+  name : String,
+  labels : Array[String],
+) -> Series {
+  let codes : Array[Int32] = []
+  let dict : Array[String] = []
+  let seen : Map[String, Int32] = Map([])
+  for lbl in labels {
+    let code = match seen.get(lbl) {
+      Some(c) => c
+      None => {
+        let c = dict.length()
+        dict.push(lbl)
+        seen[lbl] = c
+        c
+      }
+    }
+    codes.push(code)
+  }
+  {
+    name,
+    dtype: Categorical,
+    valid: Array::make(labels.length(), true),
+    data: Cat(codes, dict),
+  }
+}
+
+///|
+pub fn Series::from_fixed_list(
+  name : String,
+  dim : Int32,
+  rows : Array[Array[Float]],
+) -> Series raise Refused {
+  if dim <= 0 {
+    raise ShapeMismatch("FixedList dimension must be positive, got \{dim}")
+  }
+  let out : Array[Array[Float]] = []
+  for r in rows {
+    if r.length() != dim {
+      raise ShapeMismatch("expected FixedList(\{dim}), got \{r.length()}")
+    }
+    out.push(r.copy())
+  }
+  {
+    name,
+    dtype: FixedList(dim),
+    valid: Array::make(rows.length(), true),
+    data: Vec(out),
   }
 }
 
@@ -313,6 +389,102 @@ pub fn Series::from_scalars(
       }
       { name, dtype, valid, data: Binary(out), }
     }
+    Int32 => {
+      let out : Array[Int32] = []
+      for s in scalars {
+        match s {
+          Null => {
+            valid.push(false)
+            out.push(0)
+          }
+          I32(v) => {
+            valid.push(true)
+            out.push(v)
+          }
+          I64(v) => {
+            valid.push(true)
+            out.push(v.to_int())
+          }
+          _ => raise TypeMismatch("cannot coerce scalar to i32")
+        }
+      }
+      { name, dtype, valid, data: I32(out), }
+    }
+    Float32 => {
+      let out : Array[Float] = []
+      for s in scalars {
+        match s {
+          Null => {
+            valid.push(false)
+            out.push(0.0F)
+          }
+          F32(v) => {
+            valid.push(true)
+            out.push(v)
+          }
+          F64(v) => {
+            valid.push(true)
+            out.push(Float::from_double(v))
+          }
+          I64(v) => {
+            valid.push(true)
+            out.push(Float::from_int64(v))
+          }
+          _ => raise TypeMismatch("cannot coerce scalar to f32")
+        }
+      }
+      { name, dtype, valid, data: F32(out), }
+    }
+    Categorical => {
+      let codes : Array[Int32] = []
+      let dict : Array[String] = []
+      let seen : Map[String, Int32] = Map([])
+      for s in scalars {
+        match s {
+          Null => {
+            valid.push(false)
+            codes.push(-1)
+          }
+          Cat(_, label) | Str(label) => {
+            valid.push(true)
+            let code = match seen.get(label) {
+              Some(c) => c
+              None => {
+                let c = dict.length()
+                dict.push(label)
+                seen[label] = c
+                c
+              }
+            }
+            codes.push(code)
+          }
+          _ => raise TypeMismatch("cannot coerce scalar to categorical")
+        }
+      }
+      { name, dtype, valid, data: Cat(codes, dict), }
+    }
+    FixedList(dim) => {
+      let out : Array[Array[Float]] = []
+      for s in scalars {
+        match s {
+          Null => {
+            valid.push(false)
+            out.push(Array::make(dim, 0.0F))
+          }
+          Vec(v) => {
+            if v.length() != dim {
+              raise ShapeMismatch(
+                "expected FixedList(\{dim}), got \{v.length()}",
+              )
+            }
+            valid.push(true)
+            out.push(v.copy())
+          }
+          _ => raise TypeMismatch("cannot coerce scalar to fixed_list")
+        }
+      }
+      { name, dtype, valid, data: Vec(out), }
+    }
   }
 }
 
@@ -398,6 +570,14 @@ pub fn Series::get(self : Series, index : Int32) -> Scalar {
     Date(a) => Date(a[index])
     Timestamp(a) => Timestamp(a[index])
     Binary(a) => Binary(a[index])
+    I32(a) => I32(a[index])
+    F32(a) => F32(a[index])
+    Cat(codes, dict) => {
+      let c = codes[index]
+      let lbl = if c >= 0 && c < dict.length() { dict[c] } else { "" }
+      Cat(c, lbl)
+    }
+    Vec(a) => Vec(a[index])
   }
 }
 
@@ -519,6 +699,67 @@ pub fn Series::take(self : Series, indices : Array[Int32]) -> Series {
         }
       }
       { name: self.name, dtype: self.dtype, valid, data: Binary(out), }
+    }
+    I32(a) => {
+      let out : Array[Int32] = []
+      for idx in indices {
+        if idx >= 0 && idx < n && self.valid[idx] {
+          valid.push(true)
+          out.push(a[idx])
+        } else {
+          valid.push(false)
+          out.push(0)
+        }
+      }
+      { name: self.name, dtype: self.dtype, valid, data: I32(out), }
+    }
+    F32(a) => {
+      let out : Array[Float] = []
+      for idx in indices {
+        if idx >= 0 && idx < n && self.valid[idx] {
+          valid.push(true)
+          out.push(a[idx])
+        } else {
+          valid.push(false)
+          out.push(0.0F)
+        }
+      }
+      { name: self.name, dtype: self.dtype, valid, data: F32(out), }
+    }
+    Cat(codes, dict) => {
+      let out : Array[Int32] = []
+      for idx in indices {
+        if idx >= 0 && idx < n && self.valid[idx] {
+          valid.push(true)
+          out.push(codes[idx])
+        } else {
+          valid.push(false)
+          out.push(-1)
+        }
+      }
+      {
+        name: self.name,
+        dtype: self.dtype,
+        valid,
+        data: Cat(out, dict.copy()),
+      }
+    }
+    Vec(a) => {
+      let dim = match self.dtype {
+        FixedList(d) => d
+        _ => 0
+      }
+      let out : Array[Array[Float]] = []
+      for idx in indices {
+        if idx >= 0 && idx < n && self.valid[idx] {
+          valid.push(true)
+          out.push(a[idx].copy())
+        } else {
+          valid.push(false)
+          out.push(Array::make(dim, 0.0F))
+        }
+      }
+      { name: self.name, dtype: self.dtype, valid, data: Vec(out), }
     }
   }
 }

@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondata/sql"
+
+import {
+  "moonbitstack/moondata/col",
+  "moonbitstack/moondb",
+}
+
+// Values
+pub fn from_rows(Array[String], Array[@moondb.Row]) -> @col.DataFrame raise @col.Refused
+
+pub async fn read_sql(&@moondb.AsyncDriver, String, Array[String], params? : Array[@moondb.Value]) -> @col.DataFrame
+
+pub fn to_value_rows(@col.DataFrame) -> Array[Array[@moondb.Value]]
+
+pub async fn write_sql(&@moondb.AsyncDriver, String, @col.DataFrame) -> Int64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

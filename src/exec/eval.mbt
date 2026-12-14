@@ -7,12 +7,16 @@ fn series_from_scalar(
   let dtype = match scalar {
     @col.Null => @col.DType::Str
     @col.I64(_) => @col.Int64
+    @col.I32(_) => @col.Int32
     @col.F64(_) => @col.Float64
+    @col.F32(_) => @col.Float32
     @col.Bool(_) => @col.Bool
     @col.Str(_) => @col.Str
     @col.Date(_) => @col.Date
     @col.Timestamp(_) => @col.Timestamp
     @col.Binary(_) => @col.Binary
+    @col.Cat(_, _) => @col.Categorical
+    @col.Vec(v) => @col.FixedList(v.length())
   }
   @col.Series::from_scalars(name, dtype, Array::make(len, scalar))
 }

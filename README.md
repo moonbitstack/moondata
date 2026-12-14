@@ -58,7 +58,14 @@ test {
 | `moondata/col` | `Series`, `DataFrame`, `DType`, `Scalar`, `Schema`, validity bitmaps, rolling/shift/rank, `moonvec` bridge |
 | `moondata/expr` | `Expr` AST, `LogicalPlan`, `LazyFrame` verbs, constant folding, predicate pushdown, projection pruning |
 | `moondata/exec` | Vectorised evaluation, `Over` windows, six joins, `GroupBy`, pivots, `collect_chunked` |
-| `moondata/io` | RFC 4180 CSV/TSV, JSON/NDJSON, Zstd columnar IPC with a decode ceiling |
+| `moondata/io` | RFC 4180 CSV/TSV (`mooncsv`), JSON/NDJSON, Zstd columnar IPC (`moonvar/fixed`) with a decode ceiling |
+| `moondata/sql` | SQL `DataFrame` bridge (`from_rows`, `to_value_rows`, `read_sql`, `write_sql`) over `moondb` |
+| `moondata/laws` | Formal `moon prove` invariants (`slice_end_bound`, `categorical_code_valid`, `fixed_list_dim_guard`, `ipc_budget_valid`) |
+
+## Conformance
+
+- **Formal proofs (`moon prove src/laws`)**: verified with Z3 on every Linux CI run.
+- **CSV & IPC codecs**: CSV/TSV delegates to `moonbitstack/mooncsv`; IPC uses `moonbitstack/moonvar/fixed` and `moonvar/leb128` across all dtypes (`Int32`, `Int64`, `Float32`, `Float64`, `Bool`, `Str`, `Date`, `Timestamp`, `Binary`, `Categorical`, `FixedList`).
 
 ## Running the example
 

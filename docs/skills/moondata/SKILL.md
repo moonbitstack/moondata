@@ -40,3 +40,5 @@ test {
 - All packages are zero-I/O and run on `wasm`, `wasm-gc`, `js`, and `native`.
 - `collect(lf, optimize=true)` folds constants, fuses and pushes filters, and prunes unused `Scan` columns.
 - `read_ipc(..., limit~)` enforces a decompression byte ceiling and raises `Refused::Exceeded` on oversized payloads.
+- `DataFrame::to_ndarray(cols?)` and `DataFrame::from_ndarray(names, nd)` convert 2D numeric frames via `moonvec`.
+- `@sql.read_sql` / `@sql.write_sql` / `@sql.from_rows` / `@sql.to_value_rows` bridge `DataFrame` with `moondb.AsyncDriver`.
