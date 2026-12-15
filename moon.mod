@@ -1,6 +1,6 @@
 name = "moonbitstack/moondata"
 
-version = "0.1.0"
+version = "0.1.1"
 
 readme = "README.md"
 
@@ -31,10 +31,10 @@ source = "src"
 import {
   "moonbitstack/moonvec@0.2.0",
   "moonbitstack/mooncsv@0.0.1",
-  "moonbitstack/moondb@0.4.2",
-  "moonbitstack/moonvar@0.3.3",
+  "moonbitstack/moondb@0.4.3",
+  "moonbitstack/moonvar@0.3.4",
   "moonbitstack/moondate@0.2.3",
   "moonbitstack/moonjson@0.5.3",
-  "moonbitstack/moonmodel@0.2.3",
+  "moonbitstack/moonmodel@0.2.4",
   "moonbitstack/moonzip@0.5.1",
 }
