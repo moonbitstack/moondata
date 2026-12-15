@@ -35,5 +35,6 @@ import {
   "moonbitstack/moonvar@0.3.3",
   "moonbitstack/moondate@0.2.3",
   "moonbitstack/moonjson@0.5.3",
+  "moonbitstack/moonmodel@0.2.3",
   "moonbitstack/moonzip@0.5.1",
 }

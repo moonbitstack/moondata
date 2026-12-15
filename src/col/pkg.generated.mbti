@@ -3,6 +3,7 @@ package "moonbitstack/moondata/col"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonmodel",
   "moonbitstack/moonvec",
 }
 
@@ -36,7 +37,9 @@ pub(all) enum DType {
   Categorical
   FixedList(Int32)
 }
+pub fn DType::from_model_type(@moonmodel.Type, check? : @moonmodel.Check) -> Self raise Refused
 pub fn DType::label(Self) -> String
+pub fn DType::to_model_type(Self) -> (@moonmodel.Type, @moonmodel.Check)
 
 #derive(Eq, @debug.Debug)
 pub struct DataFrame {
@@ -60,8 +63,10 @@ pub fn DataFrame::select_cols(Self, Array[String]) -> Self raise Refused
 pub fn DataFrame::slice(Self, Int32, Int32) -> Self
 pub fn DataFrame::tail(Self, Int32) -> Self
 pub fn DataFrame::take(Self, Array[Int32]) -> Self
+pub fn DataFrame::to_model(Self, String, doc? : String) -> @moonmodel.Model
 pub fn DataFrame::to_ndarray(Self, cols? : Array[String]?) -> @moonvec.NDArray raise Refused
 pub fn DataFrame::to_pretty_string(Self) -> String
+pub fn DataFrame::validate_model(Self, @moonmodel.Model) -> Unit raise Refused
 pub fn DataFrame::vstack(Self, Self) -> Self raise Refused
 pub fn DataFrame::width(Self) -> Int32
 pub fn DataFrame::with_column(Self, Series) -> Self raise Refused
@@ -72,7 +77,9 @@ pub(all) struct Field {
   dtype : DType
   nullable : Bool
 }
+pub fn Field::from_model_field(@moonmodel.Field) -> Self raise Refused
 pub fn Field::new(String, DType, nullable? : Bool) -> Self
+pub fn Field::to_model_field(Self, doc? : String) -> @moonmodel.Field
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Scalar {
@@ -100,9 +107,11 @@ pub(all) struct Schema {
   fields : Array[Field]
 }
 pub fn Schema::field(Self, String) -> Field?
+pub fn Schema::from_model(@moonmodel.Model) -> Self raise Refused
 pub fn Schema::len(Self) -> Int32
 pub fn Schema::names(Self) -> Array[String]
 pub fn Schema::new(Array[Field]) -> Self
+pub fn Schema::to_model(Self, String, doc? : String) -> @moonmodel.Model
 
 #derive(Eq, @debug.Debug)
 pub struct Series {

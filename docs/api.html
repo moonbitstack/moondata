@@ -67,7 +67,7 @@
 
   <main class="plate">
     <div class="filed">
-      <span>v0.1.0 · 7 packages · 219 declarations</span>
+      <span>v0.1.0 · 7 packages · 227 declarations</span>
       <span data-en="Extracted from pkg.generated.mbti" data-zh="由 pkg.generated.mbti 抽取">Extracted from pkg.generated.mbti</span>
     </div>
 
@@ -87,13 +87,13 @@
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
           <input id="reg-search" type="search" placeholder="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-en="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-zh="筛选 Series、LazyFrame、连接、透视、IPC…" aria-label="Filter declarations" />
         </label>
-        <span class="reg-count"><b id="reg-shown">219</b> / 219</span>
+        <span class="reg-count"><b id="reg-shown">227</b> / 227</span>
       </div>
 
       <div class="reg-body">
         <aside class="index">
           <h4 data-en="Packages" data-zh="子包">Packages</h4>
-          <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>84</b></a>
+          <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>92</b></a>
           <a href="#pkg-exec"><i>02</i><span>moondata/exec</span><b>9</b></a>
           <a href="#pkg-expr"><i>03</i><span>moondata/expr</span><b>74</b></a>
           <a href="#pkg-io"><i>04</i><span>moondata/io</span><b>10</b></a>
@@ -103,7 +103,7 @@
         </aside>
         <div>
                   <section class="subschedule" data-pkg="moonbitstack/moondata/col" id="pkg-col">
-          <div class="subschedule-head"><h2>moondata/col</h2><span class="count">Sub-schedule 01 · 84 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/col</h2><span class="count">Sub-schedule 01 · 92 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">error</span>
             <div>
@@ -145,7 +145,21 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn DType::from_model_type(@moonmodel.Type, check? : @moonmodel.Check) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Recover a `DType` from a `@moonmodel.Type` and optional `@moonmodel.Check`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn DType::label(Self) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn DType::to_model_type(Self) -&gt; (@moonmodel.Type, @moonmodel.Check)</pre>
+            <p class="decl-doc">Project a `DType` into its corresponding `@moonmodel.Type` and `@moonmodel.Check` constraint.</p>
             </div>
           </div>
           <div class="decl">
@@ -263,6 +277,13 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn DataFrame::to_model(Self, String, doc? : String) -&gt; @moonmodel.Model</pre>
+            <p class="decl-doc">Project this `DataFrame`'s inferred schema into a `@moonmodel.Model`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn DataFrame::to_ndarray(Self, cols? : Array[String]?) -&gt; @moonvec.NDArray raise Refused</pre>
             <p class="decl-doc">Convert numeric columns of this `DataFrame` into a 2D `@moonvec.NDArray` of shape `[rows, cols]`.</p>
             </div>
@@ -271,6 +292,13 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn DataFrame::to_pretty_string(Self) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn DataFrame::validate_model(Self, @moonmodel.Model) -&gt; Unit raise Refused</pre>
+            <p class="decl-doc">Validate that this `DataFrame` conforms to `model` (presence, dtype, and nullability).</p>
             </div>
           </div>
           <div class="decl">
@@ -304,7 +332,21 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn Field::from_model_field(@moonmodel.Field) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Recover a `Field` from a `@moonmodel.Field`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn Field::new(String, DType, nullable? : Bool) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Field::to_model_field(Self, doc? : String) -&gt; @moonmodel.Field</pre>
+            <p class="decl-doc">Project a `Field` into a `@moonmodel.Field`.</p>
             </div>
           </div>
           <div class="decl">
@@ -367,6 +409,13 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn Schema::from_model(@moonmodel.Model) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Recover a `Schema` from a `@moonmodel.Model`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn Schema::len(Self) -&gt; Int32</pre>
             </div>
           </div>
@@ -380,6 +429,13 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Schema::new(Array[Field]) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Schema::to_model(Self, String, doc? : String) -&gt; @moonmodel.Model</pre>
+            <p class="decl-doc">Project a `Schema` into a `@moonmodel.Model`.</p>
             </div>
           </div>
           <div class="decl">

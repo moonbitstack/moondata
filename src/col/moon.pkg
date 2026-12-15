@@ -1,3 +1,4 @@
 import {
+  "moonbitstack/moonmodel",
   "moonbitstack/moonvec",
 }
