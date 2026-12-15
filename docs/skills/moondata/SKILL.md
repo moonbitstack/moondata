@@ -42,3 +42,16 @@ test {
 - `read_ipc(..., limit~)` enforces a decompression byte ceiling and raises `Refused::Exceeded` on oversized payloads.
 - `DataFrame::to_ndarray(cols?)` and `DataFrame::from_ndarray(names, nd)` convert 2D numeric frames via `moonvec`.
 - `@sql.read_sql` / `@sql.write_sql` / `@sql.from_rows` / `@sql.to_value_rows` bridge `DataFrame` with `moondb.AsyncDriver`.
+- `@col.Schema::to_model` / `@col.Schema::from_model` and `DataFrame::to_model` / `DataFrame::validate_model` bridge schemas and frames with `@moonmodel.Model` (`src/examples/02-model-bridge`):
+
+```moonbit
+test "Schema and DataFrame moonmodel bridge" {
+  let df = @col.DataFrame::new([
+    @col.Series::from_i64("id", [1L, 2L]),
+    @col.Series::from_str_opt("note", [Some("ok"), None]),
+  ])
+  let model = df.to_model("Items")
+  df.validate_model(model)
+  assert_eq(@col.Schema::from_model(model), df.schema())
+}
+```

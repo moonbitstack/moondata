@@ -71,6 +71,27 @@ test {
 
 ```bash
 moon run src/examples/01-sales-pipeline --target native
+moon run src/examples/02-model-bridge --target native
+```
+
+## Schema & moonmodel bridge
+
+`Schema::to_model` / `Schema::from_model` and `DataFrame::to_model` / `DataFrame::validate_model` in `@col` (`moondata/col`) bridge tabular schemas with `moonmodel.Model` (`src/examples/02-model-bridge`):
+
+```mbt
+test "Schema and DataFrame moonmodel bridge" {
+  let schema = @col.Schema::new([
+    @col.Field::new("id", Int64, nullable=false),
+    @col.Field::new("name", Str, nullable=true),
+  ])
+  let model = schema.to_model("ItemRow")
+  assert_eq(@col.Schema::from_model(model), schema)
+  let df = @col.DataFrame::new([
+    @col.Series::from_i64("id", [1L]),
+    @col.Series::from_str_opt("name", [Some("ok")]),
+  ])
+  df.validate_model(df.to_model("ItemRow"))
+}
 ```
 
 ## Licence
