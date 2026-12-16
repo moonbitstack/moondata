@@ -130,8 +130,8 @@ pub struct LazyFrame {
   plan : LogicalPlan
 }
 pub fn LazyFrame::arrange(Self, Array[SortKey]) -> Self
-pub fn LazyFrame::distinct(Self, subset? : Array[String]?) -> Self
-pub fn LazyFrame::drop_nulls(Self, subset? : Array[String]?) -> Self
+pub fn LazyFrame::distinct(Self, subset? : Array[String]) -> Self
+pub fn LazyFrame::drop_nulls(Self, subset? : Array[String]) -> Self
 pub fn LazyFrame::explain(Self, optimized? : Bool) -> String
 pub fn LazyFrame::filter(Self, Expr) -> Self
 pub fn LazyFrame::from_df(@col.DataFrame) -> Self

@@ -17,7 +17,7 @@ test "extended dtypes and DataFrame 2D moonvec round-trip" {
   assert_eq(df.column("tier").dtype(), @col.Categorical)
   assert_eq(df.column("emb").dtype(), @col.FixedList(2))
 
-  let nd = df.to_ndarray(cols=Some(["id", "wt"]))
+  let nd = df.to_ndarray(cols=["id", "wt"])
   assert_eq(nd.shape(), [3, 2])
   let back = @col.DataFrame::from_ndarray(["id", "wt"], nd)
   assert_eq(back.height(), 3)

@@ -64,7 +64,7 @@ pub fn DataFrame::slice(Self, Int32, Int32) -> Self
 pub fn DataFrame::tail(Self, Int32) -> Self
 pub fn DataFrame::take(Self, Array[Int32]) -> Self
 pub fn DataFrame::to_model(Self, String, doc? : String) -> @moonmodel.Model
-pub fn DataFrame::to_ndarray(Self, cols? : Array[String]?) -> @moonvec.NDArray raise Refused
+pub fn DataFrame::to_ndarray(Self, cols? : Array[String]) -> @moonvec.NDArray raise Refused
 pub fn DataFrame::to_pretty_string(Self) -> String
 pub fn DataFrame::validate_model(Self, @moonmodel.Model) -> Unit raise Refused
 pub fn DataFrame::vstack(Self, Self) -> Self raise Refused

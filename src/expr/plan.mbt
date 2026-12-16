@@ -120,7 +120,7 @@ pub fn LazyFrame::limit(self : LazyFrame, count : Int32) -> LazyFrame {
 ///|
 pub fn LazyFrame::distinct(
   self : LazyFrame,
-  subset~ : Array[String]? = None,
+  subset? : Array[String],
 ) -> LazyFrame {
   { plan: Distinct(input=self.plan, subset~), }
 }
@@ -128,7 +128,7 @@ pub fn LazyFrame::distinct(
 ///|
 pub fn LazyFrame::drop_nulls(
   self : LazyFrame,
-  subset~ : Array[String]? = None,
+  subset? : Array[String],
 ) -> LazyFrame {
   { plan: DropNulls(input=self.plan, subset~), }
 }

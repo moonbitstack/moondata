@@ -272,7 +272,7 @@ pub fn DataFrame::to_pretty_string(self : DataFrame) -> String {
 /// Convert numeric columns of this `DataFrame` into a 2D `@moonvec.NDArray` of shape `[rows, cols]`.
 pub fn DataFrame::to_ndarray(
   self : DataFrame,
-  cols~ : Array[String]? = None,
+  cols? : Array[String],
 ) -> @moonvec.NDArray raise Refused {
   let picked : Array[Series] = match cols {
     Some(names) => {
