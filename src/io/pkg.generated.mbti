@@ -4,6 +4,7 @@ package "moonbitstack/moondata/io"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moondata/col",
+  "moonbitstack/moonknob",
 }
 
 // Values
@@ -33,6 +34,8 @@ pub(all) struct CsvOptions {
   null_values : Array[String]
 }
 pub fn CsvOptions::default() -> Self
+#callsite(autofill(loc))
+pub fn CsvOptions::resolve(config? : Self, delimiter? : Char, has_header? : Bool, null_values? : Array[String], wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 // Type aliases
 

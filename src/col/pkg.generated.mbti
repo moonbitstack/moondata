@@ -46,6 +46,7 @@ pub struct DataFrame {
   cols : Array[Series]
   rows : Int32
 }
+#alias("_[_]")
 pub fn DataFrame::column(Self, String) -> Series raise Refused
 pub fn DataFrame::column_names(Self) -> Array[String]
 pub fn DataFrame::columns(Self) -> Array[Series]
@@ -143,6 +144,7 @@ pub fn Series::from_scalars(String, DType, Array[Scalar]) -> Self raise Refused
 pub fn Series::from_str(String, Array[String]) -> Self
 pub fn Series::from_str_opt(String, Array[String?]) -> Self
 pub fn Series::from_timestamps(String, Array[Int64]) -> Self
+#alias("_[_]")
 pub fn Series::get(Self, Int32) -> Scalar
 pub fn Series::is_empty(Self) -> Bool
 pub fn Series::is_null(Self, Int32) -> Bool
@@ -159,6 +161,8 @@ pub fn Series::rolling_mean(Self, Int32) -> Self
 pub fn Series::rolling_sum(Self, Int32) -> Self
 pub fn Series::shift(Self, Int32) -> Self
 pub fn Series::slice(Self, Int32, Int32) -> Self
+#alias("_[_:_]")
+pub fn Series::slice_view(Self, start? : Int32, end? : Int32) -> Self
 pub fn Series::std(Self) -> Scalar
 pub fn Series::sum(Self) -> Scalar
 pub fn Series::take(Self, Array[Int32]) -> Self

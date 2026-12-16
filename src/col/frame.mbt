@@ -62,6 +62,7 @@ pub fn DataFrame::schema(self : DataFrame) -> Schema {
 }
 
 ///|
+#alias("_[_]")
 pub fn DataFrame::column(
   self : DataFrame,
   name : String,

@@ -67,7 +67,7 @@
 
   <main class="plate">
     <div class="filed">
-      <span>v0.2.1 · 7 packages · 227 declarations</span>
+      <span>v0.2.2 · 7 packages · 229 declarations</span>
       <span data-en="Extracted from pkg.generated.mbti" data-zh="由 pkg.generated.mbti 抽取">Extracted from pkg.generated.mbti</span>
     </div>
 
@@ -87,23 +87,23 @@
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
           <input id="reg-search" type="search" placeholder="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-en="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-zh="筛选 Series、LazyFrame、连接、透视、IPC…" aria-label="Filter declarations" />
         </label>
-        <span class="reg-count"><b id="reg-shown">227</b> / 227</span>
+        <span class="reg-count"><b id="reg-shown">229</b> / 229</span>
       </div>
 
       <div class="reg-body">
         <aside class="index">
           <h4 data-en="Packages" data-zh="子包">Packages</h4>
-          <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>92</b></a>
+          <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>93</b></a>
           <a href="#pkg-exec"><i>02</i><span>moondata/exec</span><b>9</b></a>
           <a href="#pkg-expr"><i>03</i><span>moondata/expr</span><b>74</b></a>
-          <a href="#pkg-io"><i>04</i><span>moondata/io</span><b>10</b></a>
+          <a href="#pkg-io"><i>04</i><span>moondata/io</span><b>11</b></a>
           <a href="#pkg-laws"><i>05</i><span>moondata/laws</span><b>4</b></a>
           <a href="#pkg-root"><i>06</i><span>moondata</span><b>34</b></a>
           <a href="#pkg-sql"><i>07</i><span>moondata/sql</span><b>4</b></a>
         </aside>
         <div>
                   <section class="subschedule" data-pkg="moonbitstack/moondata/col" id="pkg-col">
-          <div class="subschedule-head"><h2>moondata/col</h2><span class="count">Sub-schedule 01 · 92 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/col</h2><span class="count">Sub-schedule 01 · 93 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">error</span>
             <div>
@@ -681,6 +681,13 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::slice(Self, Int32, Int32) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Series::slice_view(Self, start? : Int32, end? : Int32) -&gt; Self</pre>
+            <p class="decl-doc">Slice a `Series` with half-open bounds `s[start:end]`.</p>
             </div>
           </div>
           <div class="decl">
@@ -1298,7 +1305,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/io" id="pkg-io">
-          <div class="subschedule-head"><h2>moondata/io</h2><span class="count">Sub-schedule 04 · 10 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/io</h2><span class="count">Sub-schedule 04 · 11 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -1363,6 +1370,13 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn CsvOptions::default() -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CsvOptions::resolve(config? : Self, delimiter? : Char, has_header? : Bool, null_values? : Array[String], wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</pre>
+            <p class="decl-doc">Resolve a base `CsvOptions` against flat overrides using `@moonknob` precedence.</p>
             </div>
           </div>
         </section>
@@ -1636,7 +1650,7 @@
 
   <footer class="colophon">
     <div>
-      <span>moondata · v0.2.1 · Apache-2.0</span><br />
+      <span>moondata · v0.2.2 · Apache-2.0</span><br />
       <span class="set" data-en="Set in Bodoni Moda, Newsreader and IBM Plex Mono" data-zh="字体：Bodoni Moda、Newsreader、IBM Plex Mono">Set in Bodoni Moda, Newsreader and IBM Plex Mono</span>
     </div>
     <div class="colophon-links">

@@ -94,6 +94,10 @@ test "Schema and DataFrame moonmodel bridge" {
 }
 ```
 
+## Conformance
+
+Schema and algebraic expression invariants are formally proved with `moon prove src/laws` in the parallel `conformance` CI job.
+
 ## Licence
 
 Apache-2.0.

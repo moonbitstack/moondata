@@ -12,6 +12,73 @@ pub fn CsvOptions::default() -> CsvOptions {
 }
 
 ///|
+/// Resolve a base `CsvOptions` against flat overrides using `@moonknob` precedence.
+#callsite(autofill(loc))
+pub fn CsvOptions::resolve(
+  config~ : CsvOptions = CsvOptions::default(),
+  delimiter? : Char,
+  has_header? : Bool,
+  null_values? : Array[String],
+  wins~ : @moonknob.Wins = Extra,
+  clash~ : @moonknob.OnClash[CsvOptions] = Ignore,
+  loc~ : SourceLoc,
+) -> CsvOptions {
+  let names : Array[String] = []
+  let pick_char = fn(name : String, base_v : Char, over : Char?) -> Char {
+    match over {
+      Some(v) => {
+        names.push(name)
+        match wins {
+          Extra => v
+          Base => base_v
+        }
+      }
+      None => base_v
+    }
+  }
+  let pick_bool = fn(name : String, base_v : Bool, over : Bool?) -> Bool {
+    match over {
+      Some(v) => {
+        names.push(name)
+        match wins {
+          Extra => v
+          Base => base_v
+        }
+      }
+      None => base_v
+    }
+  }
+  let pick_strs = fn(
+    name : String,
+    base_v : Array[String],
+    over : Array[String]?,
+  ) -> Array[String] {
+    match over {
+      Some(v) => {
+        names.push(name)
+        match wins {
+          Extra => v
+          Base => base_v
+        }
+      }
+      None => base_v
+    }
+  }
+  let merged : CsvOptions = {
+    delimiter: pick_char("delimiter", config.delimiter, delimiter),
+    has_header: pick_bool("has_header", config.has_header, has_header),
+    null_values: pick_strs("null_values", config.null_values, null_values),
+  }
+  clash.settle(
+    config,
+    merged,
+    names,
+    "CsvOptions::resolve: config and arguments",
+    loc~,
+  )
+}
+
+///|
 fn is_null_token(token : String, null_values : Array[String]) -> Bool {
   for nv in null_values {
     if token == nv {

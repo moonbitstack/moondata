@@ -558,6 +558,7 @@ pub fn Series::null_count(self : Series) -> Int32 {
 }
 
 ///|
+#alias("_[_]")
 pub fn Series::get(self : Series, index : Int32) -> Scalar {
   if index < 0 || index >= self.valid.length() || !self.valid[index] {
     return Null
@@ -602,6 +603,21 @@ pub fn Series::slice(self : Series, offset : Int32, len : Int32) -> Series {
     indices.push(i)
   }
   self.take(indices)
+}
+
+///|
+/// Slice a `Series` with half-open bounds `s[start:end]`.
+#alias("_[_:_]")
+pub fn Series::slice_view(
+  self : Series,
+  start~ : Int32 = 0,
+  end? : Int32,
+) -> Series {
+  let stop = match end {
+    Some(e) => e
+    None => self.len()
+  }
+  self.slice(start, stop - start)
 }
 
 ///|
