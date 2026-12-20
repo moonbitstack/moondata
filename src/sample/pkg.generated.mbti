@@ -1,0 +1,92 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondata/sample"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondata/col",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BucketByLengthSampler {
+  lengths : Array[Int32]
+  batch_size : Int32
+  bucket_mult : Int32
+  seed : UInt64
+}
+pub fn BucketByLengthSampler::new(ArrayView[Int32], batch_size~ : Int32, bucket_mult? : Int32, seed? : UInt64) -> Self raise @col.Refused
+pub impl BatchSampler for BucketByLengthSampler
+
+pub struct DistributedSampler {
+  n : Int32
+  num_replicas : Int32
+  rank : Int32
+  shuffle : Bool
+  seed : UInt64
+}
+pub fn DistributedSampler::new(Int32, num_replicas~ : Int32, rank~ : Int32, shuffle? : Bool, seed? : UInt64) -> Self raise @col.Refused
+pub impl Sampler for DistributedSampler
+
+pub struct EpisodicSampler {
+  by_class : Map[Int32, Array[Int32]]
+  classes : Array[Int32]
+  n_way : Int32
+  k_shot : Int32
+  q_query : Int32
+  episodes : Int32
+  seed : UInt64
+}
+pub fn EpisodicSampler::new(ArrayView[Int32], n_way~ : Int32, k_shot~ : Int32, q_query~ : Int32, episodes~ : Int32, seed? : UInt64) -> Self raise @col.Refused
+pub fn EpisodicSampler::sample_episodes(Self, Int32) -> Array[EpisodicTask]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EpisodicTask {
+  support : Array[Int32]
+  query : Array[Int32]
+  classes : Array[Int32]
+}
+
+pub struct RandomSampler {
+  n : Int32
+  seed : UInt64
+}
+pub fn RandomSampler::new(Int32, seed? : UInt64) -> Self raise @col.Refused
+pub impl Sampler for RandomSampler
+
+pub struct SequentialSampler {
+  n : Int32
+}
+pub fn SequentialSampler::new(Int32) -> Self raise @col.Refused
+pub impl Sampler for SequentialSampler
+
+pub struct StratifiedBatchSampler {
+  labels : Array[Int32]
+  batch_size : Int32
+  seed : UInt64
+}
+pub fn StratifiedBatchSampler::new(ArrayView[Int32], batch_size~ : Int32, seed? : UInt64) -> Self raise @col.Refused
+pub impl BatchSampler for StratifiedBatchSampler
+
+pub struct WeightedRandomSampler {
+  probs : Array[Double]
+  cdf : Array[Double]
+  num_samples : Int32
+  seed : UInt64
+}
+pub fn WeightedRandomSampler::importance_weights(Self, ArrayView[Int32]) -> Array[Double]
+pub fn WeightedRandomSampler::new(ArrayView[Double], num_samples~ : Int32, seed? : UInt64) -> Self raise @col.Refused
+pub impl Sampler for WeightedRandomSampler
+
+// Type aliases
+
+// Traits
+pub(open) trait BatchSampler {
+  fn sample_batches(Self, Int32) -> Array[Array[Int32]] raise @col.Refused
+}
+
+pub(open) trait Sampler {
+  fn sample_indices(Self, Int32) -> Array[Int32] raise @col.Refused
+}

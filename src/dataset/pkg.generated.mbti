@@ -1,0 +1,296 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondata/dataset"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondata/col",
+  "moonbitstack/moonvar/slice",
+  "moonbitstack/moonvec",
+  "moonbitstack/moonvec/ragged",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ArrayDataset[T] {
+  items : Array[T]
+  fp : String
+}
+pub fn[T] ArrayDataset::as_dataset(Self[T]) -> Dataset[T]
+pub fn[T] ArrayDataset::as_iter_dataset(Self[T]) -> IterDataset[T]
+#alias("_[_]")
+pub fn[T] ArrayDataset::at(Self[T], Int32) -> T raise @col.Refused
+pub fn[T] ArrayDataset::fingerprint(Self[T]) -> String
+pub fn[T] ArrayDataset::iter(Self[T]) -> Iter[T]
+pub fn[T] ArrayDataset::length(Self[T]) -> Int32
+pub fn[T] ArrayDataset::new(Array[T], fingerprint? : String) -> Self[T]
+pub fn[T] ArrayDataset::to_array(Self[T]) -> Array[T]
+
+pub struct CaseDataset {
+  cases : Array[EvalCase]
+  fp : String
+}
+pub fn CaseDataset::as_dataset(Self) -> Dataset[EvalCase]
+pub fn CaseDataset::as_iter_dataset(Self) -> IterDataset[EvalCase]
+#alias("_[_]")
+pub fn CaseDataset::at(Self, Int32) -> EvalCase raise @col.Refused
+pub fn CaseDataset::fingerprint(Self) -> String
+pub fn CaseDataset::from_json_string(StringView) -> Self raise @col.Refused
+pub fn CaseDataset::iter(Self) -> Iter[EvalCase]
+pub fn CaseDataset::length(Self) -> Int32
+pub fn CaseDataset::new(Array[EvalCase]) -> Self
+pub fn CaseDataset::to_array(Self) -> Array[EvalCase]
+pub fn CaseDataset::to_json_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ColumnRoles {
+  features : Array[String]
+  targets : Array[String]
+  sample_weight : String?
+  group_id : String?
+  timestamp : String?
+  survival_time : String?
+  survival_event : String?
+  treatment : String?
+  propensity : String?
+  query_id : String?
+}
+pub fn ColumnRoles::empty() -> Self
+pub fn ColumnRoles::new(features? : Array[String], targets? : Array[String], sample_weight? : String, group_id? : String, timestamp? : String, survival_time? : String, survival_event? : String, treatment? : String, propensity? : String, query_id? : String) -> Self
+
+pub struct CowDataset[T] {
+  base : Dataset[T]
+  overrides : Map[Int32, T]
+  mut shared : Bool
+  mut epoch : Int32
+}
+pub fn[T] CowDataset::as_dataset(Self[T]) -> Dataset[T]
+#alias("_[_]")
+pub fn[T] CowDataset::at(Self[T], Int32) -> T raise @col.Refused
+pub fn[T] CowDataset::compact(Self[T]) -> ArrayDataset[T] raise @col.Refused
+pub fn[T] CowDataset::cow_dirty_count(Self[T]) -> Int32
+pub fn[T] CowDataset::fingerprint(Self[T]) -> String
+pub fn[T] CowDataset::fork(Self[T]) -> Self[T]
+pub fn[T] CowDataset::is_shared(Self[T]) -> Bool
+pub fn[T] CowDataset::length(Self[T]) -> Int32
+pub fn[T] CowDataset::new(Dataset[T]) -> Self[T]
+pub fn[T] CowDataset::patch(Self[T], Int32, T) -> Unit raise @col.Refused
+#alias("_[_]=_")
+pub fn[T] CowDataset::set_at(Self[T], Int32, T) -> Unit
+
+pub struct CowFrame {
+  frame : @col.DataFrame
+  dirty : Map[String, Bool]
+  shared : Bool
+}
+pub fn CowFrame::dirty_columns(Self) -> Array[String]
+pub fn CowFrame::fork(Self) -> Self
+pub fn CowFrame::height(Self) -> Int32
+pub fn CowFrame::is_shared(Self) -> Bool
+pub fn CowFrame::new(@col.DataFrame) -> Self
+pub fn CowFrame::patch_cell(Self, String, Int32, @col.Scalar) -> Self raise @col.Refused
+pub fn CowFrame::to_frame(Self) -> @col.DataFrame
+pub fn CowFrame::width(Self) -> Int32
+pub fn CowFrame::with_column(Self, @col.Series) -> Self raise @col.Refused
+
+pub struct Dataset[T] {
+  len : Int32
+  getter : (Int32) -> T raise @col.Refused
+  fp : String
+}
+pub fn[T] Dataset::fingerprint(Self[T]) -> String
+#alias("_[_]")
+pub fn[T] Dataset::get(Self[T], Int32) -> T raise @col.Refused
+pub fn[T] Dataset::length(Self[T]) -> Int32
+pub fn[T] Dataset::new(Int32, (Int32) -> T raise @col.Refused, fingerprint? : String) -> Self[T] raise @col.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EvalCase {
+  id : String
+  input : String
+  expected : String
+  reference_steps : Array[String]
+  meta : Map[String, String]
+}
+pub fn EvalCase::new(String, String, String, reference_steps? : Array[String], meta? : Map[String, String]) -> Self
+
+pub(all) struct Hasher {
+  mut state : UInt64
+}
+pub fn Hasher::finish(Self) -> String
+pub fn Hasher::new() -> Self
+pub fn Hasher::write_byte(Self, Byte) -> Unit
+pub fn Hasher::write_i32(Self, Int32) -> Unit
+pub fn Hasher::write_i64(Self, Int64) -> Unit
+pub fn Hasher::write_string(Self, String) -> Unit
+
+pub struct IterDataset[T] {
+  make_iter : () -> Iter[T]
+}
+pub fn[T] IterDataset::iter(Self[T]) -> Iter[T]
+pub fn[T] IterDataset::new(() -> Iter[T]) -> Self[T]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum LoadPolicy {
+  Eager
+  Lazy(cache_limit~ : Int32)
+  OnDemand
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PreferencePair {
+  prompt : String
+  chosen : String
+  rejected : String
+  margin : Double
+}
+pub fn PreferencePair::new(String, String, String, margin? : Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RelationEdge {
+  parent_table : String
+  parent_key : String
+  child_table : String
+  child_key : String
+  time_col : String?
+}
+pub fn RelationEdge::new(String, String, String, String, time_col? : String) -> Self
+
+pub struct RelationalDataset {
+  tables : Map[String, CowFrame]
+  table_names : Array[String]
+  relations : Array[RelationEdge]
+  topo : Array[String]
+  fp : String
+}
+pub fn RelationalDataset::as_of(Self, String, Int64, time_col? : String) -> @col.DataFrame raise @col.Refused
+pub fn RelationalDataset::fingerprint(Self) -> String
+pub fn RelationalDataset::fork(Self) -> Self
+pub fn RelationalDataset::new(Map[String, @col.DataFrame], Array[RelationEdge]) -> Self raise @col.Refused
+pub fn RelationalDataset::relations(Self) -> Array[RelationEdge]
+pub fn RelationalDataset::table(Self, String) -> @col.DataFrame raise @col.Refused
+pub fn RelationalDataset::table_names(Self) -> Array[String]
+pub fn RelationalDataset::topo_order(Self) -> Array[String]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ShardEntry {
+  offset : Int64
+  length : Int32
+}
+pub fn ShardEntry::new(Int64, Int32) -> Self
+
+pub struct ShardedDataset[T] {
+  source : &@slice.ByteSource
+  entries : Array[ShardEntry]
+  decoder : (Bytes) -> T raise @col.Refused
+  storage : StorageDataset[T]
+}
+pub fn[T] ShardedDataset::as_dataset(Self[T]) -> Dataset[T]
+#alias("_[_]")
+pub fn[T] ShardedDataset::at(Self[T], Int32) -> T raise @col.Refused
+pub fn[T] ShardedDataset::cached_count(Self[T]) -> Int32
+pub fn[T] ShardedDataset::evict_cache(Self[T]) -> Unit
+pub fn[T] ShardedDataset::fingerprint(Self[T]) -> String
+pub fn[T] ShardedDataset::length(Self[T]) -> Int32
+pub fn[T] ShardedDataset::load_count(Self[T]) -> Int32
+pub fn[T] ShardedDataset::new(&@slice.ByteSource, Array[ShardEntry], (Bytes) -> T raise @col.Refused, policy? : LoadPolicy, fingerprint? : String) -> Self[T] raise @col.Refused
+pub fn[T] ShardedDataset::policy(Self[T]) -> LoadPolicy
+pub fn[T] ShardedDataset::source_length(Self[T]) -> Int64
+pub fn[T, R] ShardedDataset::with_batch(Self[T], ArrayView[Int32], (Array[T]) -> R raise @col.Refused) -> R raise @col.Refused
+pub fn[T, R] ShardedDataset::with_item(Self[T], Int32, (T) -> R raise @col.Refused) -> R raise @col.Refused
+pub fn[T] ShardedDataset::with_policy(Self[T], LoadPolicy) -> Self[T] raise @col.Refused
+
+pub struct StorageDataset[T] {
+  len : Int32
+  policy : LoadPolicy
+  loader : (Int32) -> T raise @col.Refused
+  eager_items : Array[T]?
+  cache : Map[Int32, T]
+  cache_order : Array[Int32]
+  mut loads : Int32
+  fp : String
+}
+pub fn[T] StorageDataset::as_dataset(Self[T]) -> Dataset[T]
+#alias("_[_]")
+pub fn[T] StorageDataset::at(Self[T], Int32) -> T raise @col.Refused
+pub fn[T] StorageDataset::cached_count(Self[T]) -> Int32
+pub fn[T] StorageDataset::evict_cache(Self[T]) -> Unit
+pub fn[T] StorageDataset::fingerprint(Self[T]) -> String
+pub fn[T] StorageDataset::length(Self[T]) -> Int32
+pub fn[T] StorageDataset::load_count(Self[T]) -> Int32
+pub fn[T] StorageDataset::materialize(Self[T]) -> ArrayDataset[T] raise @col.Refused
+pub fn[T] StorageDataset::new(Int32, (Int32) -> T raise @col.Refused, policy? : LoadPolicy, fingerprint? : String) -> Self[T] raise @col.Refused
+pub fn[T] StorageDataset::policy(Self[T]) -> LoadPolicy
+pub fn[T] StorageDataset::to_lazy(Self[T], cache_limit? : Int32) -> Self[T] raise @col.Refused
+pub fn[T] StorageDataset::to_ondemand(Self[T]) -> Self[T] raise @col.Refused
+pub fn[T, R] StorageDataset::with_batch(Self[T], ArrayView[Int32], (Array[T]) -> R raise @col.Refused) -> R raise @col.Refused
+pub fn[T, R] StorageDataset::with_item(Self[T], Int32, (T) -> R raise @col.Refused) -> R raise @col.Refused
+
+pub struct SubsetDataset[T] {
+  base : Dataset[T]
+  indices : Array[Int32]
+  fp : String
+}
+pub fn[T] SubsetDataset::as_dataset(Self[T]) -> Dataset[T]
+#alias("_[_]")
+pub fn[T] SubsetDataset::at(Self[T], Int32) -> T raise @col.Refused
+pub fn[T] SubsetDataset::fingerprint(Self[T]) -> String
+pub fn[T] SubsetDataset::indices(Self[T]) -> Array[Int32]
+pub fn[T] SubsetDataset::length(Self[T]) -> Int32
+pub fn[T] SubsetDataset::new(Dataset[T], Array[Int32]) -> Self[T] raise @col.Refused
+#alias("_[_:_]")
+pub fn[T] SubsetDataset::slice(Self[T], start? : Int32, end? : Int32) -> Self[T] raise @col.Refused
+
+pub struct TabularDataset {
+  cow : CowFrame
+  roles : ColumnRoles
+  policy : LoadPolicy
+  fp : String
+}
+pub fn TabularDataset::as_dataset(Self) -> Dataset[Array[@col.Scalar]]
+pub fn TabularDataset::cow_frame(Self) -> CowFrame
+pub fn TabularDataset::feature_matrix(Self) -> @moonvec.NDArray raise @col.Refused
+pub fn TabularDataset::fork(Self) -> Self
+pub fn TabularDataset::frame(Self) -> @col.DataFrame
+pub fn TabularDataset::length(Self) -> Int32
+pub fn TabularDataset::new(@col.DataFrame, roles? : ColumnRoles, policy? : LoadPolicy) -> Self raise @col.Refused
+pub fn TabularDataset::patch_cell(Self, String, Int32, @col.Scalar) -> Self raise @col.Refused
+pub fn TabularDataset::policy(Self) -> LoadPolicy
+pub fn TabularDataset::roles(Self) -> ColumnRoles
+#alias("_[_]")
+pub fn TabularDataset::row(Self, Int32) -> Array[@col.Scalar] raise @col.Refused
+pub fn TabularDataset::target_array(Self) -> Array[Double] raise @col.Refused
+
+pub struct TrajectoryDataset {
+  episode_offsets : Array[Int32]
+  transitions : Array[Transition]
+  preferences : Array[PreferencePair]
+  fp : String
+}
+pub fn TrajectoryDataset::as_dataset(Self) -> Dataset[Array[Transition]]
+#alias("_[_]")
+pub fn TrajectoryDataset::episode(Self, Int32) -> Array[Transition] raise @col.Refused
+pub fn TrajectoryDataset::episode_count(Self) -> Int32
+pub fn TrajectoryDataset::episode_lengths(Self) -> Array[Int32]
+pub fn TrajectoryDataset::new(Array[Array[Transition]], preferences? : Array[PreferencePair]) -> Self
+pub fn TrajectoryDataset::preferences(Self) -> Array[PreferencePair]
+pub fn TrajectoryDataset::ragged_rewards(Self) -> @ragged.Ragged raise @col.Refused
+pub fn TrajectoryDataset::transition_count(Self) -> Int32
+pub fn TrajectoryDataset::window_slices(Self, size~ : Int32, stride? : Int32) -> Array[Array[Transition]] raise @col.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Transition {
+  obs : Array[Double]
+  action : Array[Double]
+  reward : Double
+  logprob : Double
+  terminated : Bool
+  truncated : Bool
+}
+pub fn Transition::new(Array[Double], Array[Double], Double, logprob? : Double, terminated? : Bool, truncated? : Bool) -> Self
+
+// Type aliases
+
+// Traits

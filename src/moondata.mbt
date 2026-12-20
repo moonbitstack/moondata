@@ -47,3 +47,65 @@ pub using @io {
   write_json,
   write_ndjson,
 }
+
+///|
+pub using @dataset {
+  type ArrayDataset,
+  type CaseDataset,
+  type ColumnRoles,
+  type CowDataset,
+  type CowFrame,
+  type Dataset,
+  type EvalCase,
+  type IterDataset,
+  type LoadPolicy,
+  type PreferencePair,
+  type RelationEdge,
+  type RelationalDataset,
+  type ShardEntry,
+  type ShardedDataset,
+  type StorageDataset,
+  type SubsetDataset,
+  type TabularDataset,
+  type TrajectoryDataset,
+  type Transition,
+}
+
+///|
+pub using @split {
+  type FoldSplit,
+  group_k_fold,
+  k_fold,
+  leave_one_out,
+  repeated_stratified_k_fold,
+  stratified_group_k_fold,
+  stratified_k_fold,
+  time_series_split,
+  train_val_test_split,
+}
+
+///|
+pub using @sample {
+  trait BatchSampler,
+  trait Sampler,
+  type BucketByLengthSampler,
+  type DistributedSampler,
+  type EpisodicSampler,
+  type EpisodicTask,
+  type RandomSampler,
+  type SequentialSampler,
+  type StratifiedBatchSampler,
+  type WeightedRandomSampler,
+}
+
+///|
+pub using @pipe {
+  trait FrameTransform,
+  type Collate,
+  type DataLoader,
+  type DataPipe,
+  type LoaderConfig,
+  type LoaderState,
+  default_loader_config,
+  identity_collate,
+}

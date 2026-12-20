@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondata/split"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondata/col",
+  "moonbitstack/moondata/dataset",
+}
+
+// Values
+pub fn group_k_fold(ArrayView[Int32], n_splits~ : Int32) -> Array[FoldSplit] raise @col.Refused
+
+pub fn k_fold(Int32, n_splits~ : Int32, shuffle? : Bool, seed? : UInt64) -> Array[FoldSplit] raise @col.Refused
+
+pub fn leave_one_out(Int32) -> Array[FoldSplit] raise @col.Refused
+
+pub fn repeated_stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, n_repeats~ : Int32, seed? : UInt64) -> Array[FoldSplit] raise @col.Refused
+
+pub fn stratified_group_k_fold(ArrayView[Int32], ArrayView[Int32], n_splits~ : Int32, seed? : UInt64) -> Array[FoldSplit] raise @col.Refused
+
+pub fn stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, shuffle? : Bool, seed? : UInt64) -> Array[FoldSplit] raise @col.Refused
+
+pub fn time_series_split(Int32, n_splits~ : Int32, gap? : Int32, max_train_size? : Int32) -> Array[FoldSplit] raise @col.Refused
+
+pub fn train_val_test_split(Int32, val_ratio? : Double, test_ratio? : Double, seed? : UInt64, stratify? : ArrayView[Int32], groups? : ArrayView[Int32]) -> (Array[Int32], Array[Int32], Array[Int32]) raise @col.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FoldSplit {
+  train : Array[Int32]
+  val : Array[Int32]
+}
+pub fn[T] FoldSplit::subset_pair(Self, @dataset.Dataset[T]) -> (@dataset.SubsetDataset[T], @dataset.SubsetDataset[T]) raise @col.Refused
+
+// Type aliases
+
+// Traits

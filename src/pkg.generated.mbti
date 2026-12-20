@@ -3,9 +3,13 @@ package "moonbitstack/moondata"
 
 import {
   "moonbitstack/moondata/col",
+  "moonbitstack/moondata/dataset",
   "moonbitstack/moondata/exec",
   "moonbitstack/moondata/expr",
   "moonbitstack/moondata/io",
+  "moonbitstack/moondata/pipe",
+  "moonbitstack/moondata/sample",
+  "moonbitstack/moondata/split",
 }
 
 // Values
@@ -16,6 +20,16 @@ pub fn collect(@expr.LazyFrame, optimize? : Bool) -> @col.DataFrame raise @col.R
 pub fn collect_chunked(@expr.LazyFrame, chunk_size~ : Int32, executor? : &@exec.BlockExecutor) -> @col.DataFrame raise @col.Refused
 
 pub fn collect_plan(@expr.LogicalPlan, optimize? : Bool) -> @col.DataFrame raise @col.Refused
+
+pub let default_loader_config : @pipe.LoaderConfig
+
+pub fn group_k_fold(ArrayView[Int32], n_splits~ : Int32) -> Array[@split.FoldSplit] raise @col.Refused
+
+pub fn[T] identity_collate() -> @pipe.Collate[T, Array[T]]
+
+pub fn k_fold(Int32, n_splits~ : Int32, shuffle? : Bool, seed? : UInt64) -> Array[@split.FoldSplit] raise @col.Refused
+
+pub fn leave_one_out(Int32) -> Array[@split.FoldSplit] raise @col.Refused
 
 pub fn lit_bool(Bool) -> @expr.Expr
 
@@ -35,6 +49,16 @@ pub fn read_json(StringView) -> @col.DataFrame raise @col.Refused
 
 pub fn read_ndjson(StringView) -> @col.DataFrame raise @col.Refused
 
+pub fn repeated_stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, n_repeats~ : Int32, seed? : UInt64) -> Array[@split.FoldSplit] raise @col.Refused
+
+pub fn stratified_group_k_fold(ArrayView[Int32], ArrayView[Int32], n_splits~ : Int32, seed? : UInt64) -> Array[@split.FoldSplit] raise @col.Refused
+
+pub fn stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, shuffle? : Bool, seed? : UInt64) -> Array[@split.FoldSplit] raise @col.Refused
+
+pub fn time_series_split(Int32, n_splits~ : Int32, gap? : Int32, max_train_size? : Int32) -> Array[@split.FoldSplit] raise @col.Refused
+
+pub fn train_val_test_split(Int32, val_ratio? : Double, test_ratio? : Double, seed? : UInt64, stratify? : ArrayView[Int32], groups? : ArrayView[Int32]) -> (Array[Int32], Array[Int32], Array[Int32]) raise @col.Refused
+
 pub fn when(@expr.Expr, then_expr~ : @expr.Expr, otherwise_expr~ : @expr.Expr) -> @expr.Expr
 
 pub fn write_csv(@col.DataFrame, options? : @io.CsvOptions) -> String
@@ -52,23 +76,69 @@ pub fn write_ndjson(@col.DataFrame) -> String
 // Type aliases
 pub using @expr {type AggOp}
 
+pub using @dataset {type ArrayDataset}
+
+pub using @sample {type BucketByLengthSampler}
+
+pub using @dataset {type CaseDataset}
+
+pub using @pipe {type Collate}
+
+pub using @dataset {type ColumnRoles}
+
+pub using @dataset {type CowDataset}
+
+pub using @dataset {type CowFrame}
+
 pub using @io {type CsvOptions}
 
 pub using @col {type DType}
 
 pub using @col {type DataFrame}
 
+pub using @pipe {type DataLoader}
+
+pub using @pipe {type DataPipe}
+
+pub using @dataset {type Dataset}
+
+pub using @sample {type DistributedSampler}
+
+pub using @sample {type EpisodicSampler}
+
+pub using @sample {type EpisodicTask}
+
+pub using @dataset {type EvalCase}
+
 pub using @expr {type Expr}
 
 pub using @col {type Field}
+
+pub using @split {type FoldSplit}
+
+pub using @dataset {type IterDataset}
 
 pub using @expr {type JoinHow}
 
 pub using @expr {type LazyFrame}
 
+pub using @dataset {type LoadPolicy}
+
+pub using @pipe {type LoaderConfig}
+
+pub using @pipe {type LoaderState}
+
 pub using @expr {type LogicalPlan}
 
+pub using @dataset {type PreferencePair}
+
+pub using @sample {type RandomSampler}
+
 pub using @col {type Refused}
+
+pub using @dataset {type RelationEdge}
+
+pub using @dataset {type RelationalDataset}
 
 pub using @col {type Scalar}
 
@@ -76,10 +146,36 @@ pub using @col {type Schema}
 
 pub using @exec {type SequentialExecutor}
 
+pub using @sample {type SequentialSampler}
+
 pub using @col {type Series}
+
+pub using @dataset {type ShardEntry}
+
+pub using @dataset {type ShardedDataset}
 
 pub using @expr {type SortKey}
 
+pub using @dataset {type StorageDataset}
+
+pub using @sample {type StratifiedBatchSampler}
+
+pub using @dataset {type SubsetDataset}
+
+pub using @dataset {type TabularDataset}
+
+pub using @dataset {type TrajectoryDataset}
+
+pub using @dataset {type Transition}
+
+pub using @sample {type WeightedRandomSampler}
+
+pub using @sample {trait BatchSampler}
+
 pub using @exec {trait BlockExecutor}
+
+pub using @pipe {trait FrameTransform}
+
+pub using @sample {trait Sampler}
 
 // Traits

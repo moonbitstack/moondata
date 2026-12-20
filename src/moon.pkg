@@ -3,4 +3,8 @@ import {
   "moonbitstack/moondata/expr",
   "moonbitstack/moondata/exec",
   "moonbitstack/moondata/io",
+  "moonbitstack/moondata/dataset",
+  "moonbitstack/moondata/split",
+  "moonbitstack/moondata/sample",
+  "moonbitstack/moondata/pipe",
 }

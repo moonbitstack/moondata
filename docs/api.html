@@ -67,7 +67,7 @@
 
   <main class="plate">
     <div class="filed">
-      <span>v0.2.2 · 7 packages · 229 declarations</span>
+      <span>v0.3.0 · 11 packages · 489 declarations</span>
       <span data-en="Extracted from pkg.generated.mbti" data-zh="由 pkg.generated.mbti 抽取">Extracted from pkg.generated.mbti</span>
     </div>
 
@@ -87,19 +87,23 @@
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
           <input id="reg-search" type="search" placeholder="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-en="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-zh="筛选 Series、LazyFrame、连接、透视、IPC…" aria-label="Filter declarations" />
         </label>
-        <span class="reg-count"><b id="reg-shown">229</b> / 229</span>
+        <span class="reg-count"><b id="reg-shown">489</b> / 489</span>
       </div>
 
       <div class="reg-body">
         <aside class="index">
           <h4 data-en="Packages" data-zh="子包">Packages</h4>
           <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>93</b></a>
-          <a href="#pkg-exec"><i>02</i><span>moondata/exec</span><b>9</b></a>
-          <a href="#pkg-expr"><i>03</i><span>moondata/expr</span><b>74</b></a>
-          <a href="#pkg-io"><i>04</i><span>moondata/io</span><b>11</b></a>
-          <a href="#pkg-laws"><i>05</i><span>moondata/laws</span><b>4</b></a>
-          <a href="#pkg-root"><i>06</i><span>moondata</span><b>34</b></a>
-          <a href="#pkg-sql"><i>07</i><span>moondata/sql</span><b>4</b></a>
+          <a href="#pkg-dataset"><i>02</i><span>moondata/dataset</span><b>140</b></a>
+          <a href="#pkg-exec"><i>03</i><span>moondata/exec</span><b>9</b></a>
+          <a href="#pkg-expr"><i>04</i><span>moondata/expr</span><b>74</b></a>
+          <a href="#pkg-io"><i>05</i><span>moondata/io</span><b>11</b></a>
+          <a href="#pkg-laws"><i>06</i><span>moondata/laws</span><b>9</b></a>
+          <a href="#pkg-pipe"><i>07</i><span>moondata/pipe</span><b>34</b></a>
+          <a href="#pkg-root"><i>08</i><span>moondata</span><b>80</b></a>
+          <a href="#pkg-sample"><i>09</i><span>moondata/sample</span><b>25</b></a>
+          <a href="#pkg-split"><i>10</i><span>moondata/split</span><b>10</b></a>
+          <a href="#pkg-sql"><i>11</i><span>moondata/sql</span><b>4</b></a>
         </aside>
         <div>
                   <section class="subschedule" data-pkg="moonbitstack/moondata/col" id="pkg-col">
@@ -721,8 +725,973 @@
             </div>
           </div>
         </section>
+        <section class="subschedule" data-pkg="moonbitstack/moondata/dataset" id="pkg-dataset">
+          <div class="subschedule-head"><h2>moondata/dataset</h2><span class="count">Sub-schedule 02 · 140 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct ArrayDataset[T] {
+  items : Array[T]
+  fp : String
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ArrayDataset::as_dataset(Self[T]) -&gt; Dataset[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ArrayDataset::as_iter_dataset(Self[T]) -&gt; IterDataset[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ArrayDataset::at(Self[T], Int32) -&gt; T raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ArrayDataset::fingerprint(Self[T]) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ArrayDataset::iter(Self[T]) -&gt; Iter[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ArrayDataset::length(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ArrayDataset::new(Array[T], fingerprint? : String) -&gt; Self[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ArrayDataset::to_array(Self[T]) -&gt; Array[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct CaseDataset {
+  cases : Array[EvalCase]
+  fp : String
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CaseDataset::as_dataset(Self) -&gt; Dataset[EvalCase]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CaseDataset::as_iter_dataset(Self) -&gt; IterDataset[EvalCase]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CaseDataset::at(Self, Int32) -&gt; EvalCase raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CaseDataset::fingerprint(Self) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CaseDataset::from_json_string(StringView) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Parse cases from a JSON array string via `@moonjson`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CaseDataset::iter(Self) -&gt; Iter[EvalCase]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CaseDataset::length(Self) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CaseDataset::new(Array[EvalCase]) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CaseDataset::to_array(Self) -&gt; Array[EvalCase]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CaseDataset::to_json_string(Self) -&gt; String</pre>
+            <p class="decl-doc">Serialize cases as a JSON array string via `@moonjson`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct ColumnRoles {
+  features : Array[String]
+  targets : Array[String]
+  sample_weight : String?
+  group_id : String?
+  timestamp : String?
+  survival_time : String?
+  survival_event : String?
+  treatment : String?
+  propensity : String?
+  query_id : String?
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ColumnRoles::empty() -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ColumnRoles::new(features? : Array[String], targets? : Array[String], sample_weight? : String, group_id? : String, timestamp? : String, survival_time? : String, survival_event? : String, treatment? : String, propensity? : String, query_id? : String) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct CowDataset[T] {
+  base : Dataset[T]
+  overrides : Map[Int32, T]
+  mut shared : Bool
+  mut epoch : Int32
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::as_dataset(Self[T]) -&gt; Dataset[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::at(Self[T], Int32) -&gt; T raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::compact(Self[T]) -&gt; ArrayDataset[T] raise @col.Refused</pre>
+            <p class="decl-doc">Flatten base + sparse overrides into a fresh standalone eager `ArrayDataset[T]`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::cow_dirty_count(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::fingerprint(Self[T]) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::fork(Self[T]) -&gt; Self[T]</pre>
+            <p class="decl-doc">Create an independent branch sharing `base` in O(1); copies only existing sparse overrides.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::is_shared(Self[T]) -&gt; Bool</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::length(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::new(Dataset[T]) -&gt; Self[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::patch(Self[T], Int32, T) -&gt; Unit raise @col.Refused</pre>
+            <p class="decl-doc">Write into the sparse overlay without mutating `base` or any forked branch.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] CowDataset::set_at(Self[T], Int32, T) -&gt; Unit</pre>
+            <p class="decl-doc">Subscript assignment writing into the sparse overlay (aborts on out-of-bounds index).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct CowFrame {
+  frame : @col.DataFrame
+  dirty : Map[String, Bool]
+  shared : Bool
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CowFrame::dirty_columns(Self) -&gt; Array[String]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CowFrame::fork(Self) -&gt; Self</pre>
+            <p class="decl-doc">Fork a column-level COW view in O(1); unmodified `Series` stay shared until replaced.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CowFrame::height(Self) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CowFrame::is_shared(Self) -&gt; Bool</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CowFrame::new(@col.DataFrame) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CowFrame::patch_cell(Self, String, Int32, @col.Scalar) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Update a single cell by cloning ONLY its owning column `Series`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CowFrame::to_frame(Self) -&gt; @col.DataFrame</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CowFrame::width(Self) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn CowFrame::with_column(Self, @col.Series) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Replace or append a single column, sharing all other columns zero-copy.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct Dataset[T] {
+  len : Int32
+  getter : (Int32) -&gt; T raise @col.Refused
+  fp : String
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] Dataset::fingerprint(Self[T]) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] Dataset::get(Self[T], Int32) -&gt; T raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] Dataset::length(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] Dataset::new(Int32, (Int32) -&gt; T raise @col.Refused, fingerprint? : String) -&gt; Self[T] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct EvalCase {
+  id : String
+  input : String
+  expected : String
+  reference_steps : Array[String]
+  meta : Map[String, String]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn EvalCase::new(String, String, String, reference_steps? : Array[String], meta? : Map[String, String]) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct Hasher {
+  mut state : UInt64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Hasher::finish(Self) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Hasher::new() -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Hasher::write_byte(Self, Byte) -&gt; Unit</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Hasher::write_i32(Self, Int32) -&gt; Unit</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Hasher::write_i64(Self, Int64) -&gt; Unit</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Hasher::write_string(Self, String) -&gt; Unit</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct IterDataset[T] {
+  make_iter : () -&gt; Iter[T]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] IterDataset::iter(Self[T]) -&gt; Iter[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] IterDataset::new(() -&gt; Iter[T]) -&gt; Self[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum LoadPolicy {
+  Eager
+  Lazy(cache_limit~ : Int32)
+  OnDemand
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct PreferencePair {
+  prompt : String
+  chosen : String
+  rejected : String
+  margin : Double
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn PreferencePair::new(String, String, String, margin? : Double) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct RelationEdge {
+  parent_table : String
+  parent_key : String
+  child_table : String
+  child_key : String
+  time_col : String?
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RelationEdge::new(String, String, String, String, time_col? : String) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct RelationalDataset {
+  tables : Map[String, CowFrame]
+  table_names : Array[String]
+  relations : Array[RelationEdge]
+  topo : Array[String]
+  fp : String
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RelationalDataset::as_of(Self, String, Int64, time_col? : String) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Point-in-Time anti-leakage filter keeping strictly rows where `time &lt;= cutoff_time`. Rows with null timestamps or `time &gt; cutoff_time` are excluded.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RelationalDataset::fingerprint(Self) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RelationalDataset::fork(Self) -&gt; Self</pre>
+            <p class="decl-doc">Fork all entity tables via O(1) column-level COW without copying data.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RelationalDataset::new(Map[String, @col.DataFrame], Array[RelationEdge]) -&gt; Self raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RelationalDataset::relations(Self) -&gt; Array[RelationEdge]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RelationalDataset::table(Self, String) -&gt; @col.DataFrame raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RelationalDataset::table_names(Self) -&gt; Array[String]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RelationalDataset::topo_order(Self) -&gt; Array[String]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct ShardEntry {
+  offset : Int64
+  length : Int32
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ShardEntry::new(Int64, Int32) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct ShardedDataset[T] {
+  source : &amp;@slice.ByteSource
+  entries : Array[ShardEntry]
+  decoder : (Bytes) -&gt; T raise @col.Refused
+  storage : StorageDataset[T]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::as_dataset(Self[T]) -&gt; Dataset[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::at(Self[T], Int32) -&gt; T raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::cached_count(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::evict_cache(Self[T]) -&gt; Unit</pre>
+            <p class="decl-doc">Immediately evict all cached shard items to reclaim memory.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::fingerprint(Self[T]) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::length(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::load_count(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::new(&amp;@slice.ByteSource, Array[ShardEntry], (Bytes) -&gt; T raise @col.Refused, policy? : LoadPolicy, fingerprint? : String) -&gt; Self[T] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::policy(Self[T]) -&gt; LoadPolicy</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::source_length(Self[T]) -&gt; Int64</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, R] ShardedDataset::with_batch(Self[T], ArrayView[Int32], (Array[T]) -&gt; R raise @col.Refused) -&gt; R raise @col.Refused</pre>
+            <p class="decl-doc">Load a batch of shard records for the scope of `f`, clearing the transient buffer via `defer`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, R] ShardedDataset::with_item(Self[T], Int32, (T) -&gt; R raise @col.Refused) -&gt; R raise @col.Refused</pre>
+            <p class="decl-doc">Load one shard record for the scope of `f`, clearing the transient holder via `defer`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] ShardedDataset::with_policy(Self[T], LoadPolicy) -&gt; Self[T] raise @col.Refused</pre>
+            <p class="decl-doc">Switch this sharded dataset to a new `LoadPolicy` without copying the underlying source.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct StorageDataset[T] {
+  len : Int32
+  policy : LoadPolicy
+  loader : (Int32) -&gt; T raise @col.Refused
+  eager_items : Array[T]?
+  cache : Map[Int32, T]
+  cache_order : Array[Int32]
+  mut loads : Int32
+  fp : String
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::as_dataset(Self[T]) -&gt; Dataset[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::at(Self[T], Int32) -&gt; T raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::cached_count(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::evict_cache(Self[T]) -&gt; Unit</pre>
+            <p class="decl-doc">Drop all lazily cached entries immediately to reclaim memory.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::fingerprint(Self[T]) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::length(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::load_count(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::materialize(Self[T]) -&gt; ArrayDataset[T] raise @col.Refused</pre>
+            <p class="decl-doc">Materialize all items into an eager `ArrayDataset[T]`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::new(Int32, (Int32) -&gt; T raise @col.Refused, policy? : LoadPolicy, fingerprint? : String) -&gt; Self[T] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::policy(Self[T]) -&gt; LoadPolicy</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::to_lazy(Self[T], cache_limit? : Int32) -&gt; Self[T] raise @col.Refused</pre>
+            <p class="decl-doc">Re-wrap the same underlying loader under a bounded or unbounded `Lazy` policy.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StorageDataset::to_ondemand(Self[T]) -&gt; Self[T] raise @col.Refused</pre>
+            <p class="decl-doc">Re-wrap the same underlying loader under zero-retention `OnDemand` policy.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, R] StorageDataset::with_batch(Self[T], ArrayView[Int32], (Array[T]) -&gt; R raise @col.Refused) -&gt; R raise @col.Refused</pre>
+            <p class="decl-doc">Load a batch for the scope of `f`, clearing the transient batch buffer via `defer` even on error.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, R] StorageDataset::with_item(Self[T], Int32, (T) -&gt; R raise @col.Refused) -&gt; R raise @col.Refused</pre>
+            <p class="decl-doc">Load one item for the scope of `f`, clearing the transient holder via `defer` even on error.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct SubsetDataset[T] {
+  base : Dataset[T]
+  indices : Array[Int32]
+  fp : String
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] SubsetDataset::as_dataset(Self[T]) -&gt; Dataset[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] SubsetDataset::at(Self[T], Int32) -&gt; T raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] SubsetDataset::fingerprint(Self[T]) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] SubsetDataset::indices(Self[T]) -&gt; Array[Int32]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] SubsetDataset::length(Self[T]) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] SubsetDataset::new(Dataset[T], Array[Int32]) -&gt; Self[T] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] SubsetDataset::slice(Self[T], start? : Int32, end? : Int32) -&gt; Self[T] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct TabularDataset {
+  cow : CowFrame
+  roles : ColumnRoles
+  policy : LoadPolicy
+  fp : String
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::as_dataset(Self) -&gt; Dataset[Array[@col.Scalar]]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::cow_frame(Self) -&gt; CowFrame</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::feature_matrix(Self) -&gt; @moonvec.NDArray raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::fork(Self) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::frame(Self) -&gt; @col.DataFrame</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::length(Self) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::new(@col.DataFrame, roles? : ColumnRoles, policy? : LoadPolicy) -&gt; Self raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::patch_cell(Self, String, Int32, @col.Scalar) -&gt; Self raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::policy(Self) -&gt; LoadPolicy</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::roles(Self) -&gt; ColumnRoles</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::row(Self, Int32) -&gt; Array[@col.Scalar] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TabularDataset::target_array(Self) -&gt; Array[Double] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct TrajectoryDataset {
+  episode_offsets : Array[Int32]
+  transitions : Array[Transition]
+  preferences : Array[PreferencePair]
+  fp : String
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TrajectoryDataset::as_dataset(Self) -&gt; Dataset[Array[Transition]]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TrajectoryDataset::episode(Self, Int32) -&gt; Array[Transition] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TrajectoryDataset::episode_count(Self) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TrajectoryDataset::episode_lengths(Self) -&gt; Array[Int32]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TrajectoryDataset::new(Array[Array[Transition]], preferences? : Array[PreferencePair]) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TrajectoryDataset::preferences(Self) -&gt; Array[PreferencePair]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TrajectoryDataset::ragged_rewards(Self) -&gt; @ragged.Ragged raise @col.Refused</pre>
+            <p class="decl-doc">Convert flat per-step rewards into a ragged `moonvec/ragged.Ragged` carrier grouped by episode.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TrajectoryDataset::transition_count(Self) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn TrajectoryDataset::window_slices(Self, size~ : Int32, stride? : Int32) -&gt; Array[Array[Transition]] raise @col.Refused</pre>
+            <p class="decl-doc">Extract fixed-size contiguous sliding windows within each episode (never crossing episode bounds).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct Transition {
+  obs : Array[Double]
+  action : Array[Double]
+  reward : Double
+  logprob : Double
+  terminated : Bool
+  truncated : Bool
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Transition::new(Array[Double], Array[Double], Double, logprob? : Double, terminated? : Bool, truncated? : Bool) -&gt; Self</pre>
+            </div>
+          </div>
+        </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/exec" id="pkg-exec">
-          <div class="subschedule-head"><h2>moondata/exec</h2><span class="count">Sub-schedule 02 · 9 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/exec</h2><span class="count">Sub-schedule 03 · 9 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -787,7 +1756,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/expr" id="pkg-expr">
-          <div class="subschedule-head"><h2>moondata/expr</h2><span class="count">Sub-schedule 03 · 74 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/expr</h2><span class="count">Sub-schedule 04 · 74 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -1305,7 +2274,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/io" id="pkg-io">
-          <div class="subschedule-head"><h2>moondata/io</h2><span class="count">Sub-schedule 04 · 11 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/io</h2><span class="count">Sub-schedule 05 · 11 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -1381,11 +2350,23 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/laws" id="pkg-laws">
-          <div class="subschedule-head"><h2>moondata/laws</h2><span class="count">Sub-schedule 05 · 4 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/laws</h2><span class="count">Sub-schedule 06 · 9 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn categorical_code_valid(Int32, Int32) -&gt; Bool</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn cow_index_in_bounds(Int32, Int32) -&gt; Bool</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn distributed_shard_bounds(Int32, Int32, Int32) -&gt; Bool</pre>
             </div>
           </div>
           <div class="decl">
@@ -1403,12 +2384,281 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn kfold_partition_conserved(Int32, Int32) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn lazy_cache_bounded(Int32, Int32) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn slice_end_bound(Int32, Int32, Int32) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn timeseries_gap_no_leak(Int32, Int32) -&gt; Int32</pre>
+            </div>
+          </div>
+        </section>
+        <section class="subschedule" data-pkg="moonbitstack/moondata/pipe" id="pkg-pipe">
+          <div class="subschedule-head"><h2>moondata/pipe</h2><span class="count">Sub-schedule 07 · 34 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">let</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub let default_loader_config : LoaderConfig</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] identity_collate() -&gt; Collate[T, Array[T]]</pre>
+            <p class="decl-doc">Default identity collator returning a fresh batch array copy.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct Collate[T, B] {
+  collate_fn : (Array[T]) -&gt; B raise @col.Refused
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, B] Collate::collate(Self[T, B], Array[T]) -&gt; B raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, B] Collate::new((Array[T]) -&gt; B raise @col.Refused) -&gt; Self[T, B]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct DataLoader[T, B] {
+  ds : @dataset.Dataset[T]
+  sampler : &amp;@sample.Sampler
+  collate : Collate[T, B]
+  config : LoaderConfig
+  mut epoch : Int32
+  mut batch_index : Int32
+  mut cursor : Int32
+  mut order : Array[Int32]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, B] DataLoader::collect_epoch(Self[T, B]) -&gt; Array[B] raise @col.Refused</pre>
+            <p class="decl-doc">Drain all remaining batches in the current epoch.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, B] DataLoader::config(Self[T, B]) -&gt; LoaderConfig</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, B] DataLoader::new(@dataset.Dataset[T], &amp;@sample.Sampler, Collate[T, B], config? : LoaderConfig, epoch? : Int32) -&gt; Self[T, B] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, B] DataLoader::next_batch(Self[T, B]) -&gt; B? raise @col.Refused</pre>
+            <p class="decl-doc">Pull the next collated batch, or `None` when the epoch is exhausted.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, B] DataLoader::reset_epoch(Self[T, B], Int32) -&gt; Unit raise @col.Refused</pre>
+            <p class="decl-doc">Reset loader to the beginning of `epoch` and draw a fresh deterministic index order.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, B] DataLoader::resume_from(Self[T, B], LoaderState) -&gt; Unit raise @col.Refused</pre>
+            <p class="decl-doc">Restore loader to an exact saved mid-epoch `LoaderState`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, B] DataLoader::state(Self[T, B]) -&gt; LoaderState</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, B, R] DataLoader::with_next_batch(Self[T, B], (B) -&gt; R raise @col.Refused) -&gt; R? raise @col.Refused</pre>
+            <p class="decl-doc">Scoped batch iteration releasing the transient raw items and batch holder via `defer` after `f` returns or raises.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct DataPipe[T] {
+  pull : () -&gt; Array[T] raise @col.Refused
+  mut cached : Array[T]?
+  cache_limit : Int32
+  is_ephemeral : Bool
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::cache(Self[T], limit? : Int32) -&gt; Self[T]</pre>
+            <p class="decl-doc">Enable lazy memoization of pipeline output up to `limit` items (`0` = unbounded).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::collect(Self[T]) -&gt; Array[T] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::ephemeral(Self[T]) -&gt; Self[T]</pre>
+            <p class="decl-doc">Disable retention so items are released immediately after consumption.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::evict(Self[T]) -&gt; Unit</pre>
+            <p class="decl-doc">Release any cached pipeline output immediately.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::filter(Self[T], (T) -&gt; Bool raise @col.Refused) -&gt; Self[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, U] DataPipe::flat_map(Self[T], (T) -&gt; Array[U] raise @col.Refused) -&gt; Self[U]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::for_each_releasing(Self[T], (T) -&gt; Unit raise @col.Refused) -&gt; Unit raise @col.Refused</pre>
+            <p class="decl-doc">Consume items one by one while clearing each transient slot via `defer`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::from_array(Array[T]) -&gt; Self[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::from_dataset(@dataset.Dataset[T]) -&gt; Self[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::from_iter(Iter[T]) -&gt; Self[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, U] DataPipe::map(Self[T], (T) -&gt; U raise @col.Refused) -&gt; Self[U]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::shuffle_buffer(Self[T], window~ : Int32, seed? : UInt64) -&gt; Self[T]</pre>
+            <p class="decl-doc">Deterministic sliding-buffer shuffle using `@moonrand/key`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::skip(Self[T], Int32) -&gt; Self[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::take(Self[T], Int32) -&gt; Self[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::window(Self[T], size~ : Int32, stride? : Int32) -&gt; Self[Array[T]]</pre>
+            <p class="decl-doc">Sliding window over pipe items with configurable `size` and `stride`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct LoaderConfig {
+  batch_size : Int32
+  drop_last : Bool
+  prefetch : Int32
+  workers : Int32
+  load_policy : @dataset.LoadPolicy
+  release_after_batch : Bool
+  seed : UInt64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn LoaderConfig::resolve(config? : Self, batch_size? : Int32, drop_last? : Bool, prefetch? : Int32, workers? : Int32, load_policy? : @dataset.LoadPolicy, release_after_batch? : Bool, seed? : UInt64, wins? : @moonknob.Wins) -&gt; Self</pre>
+            <p class="decl-doc">Resolve `LoaderConfig` merging `default_loader_config &lt; config &lt; flat overrides`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct LoaderState {
+  epoch : Int32
+  batch_index : Int32
+  cursor : Int32
+  seed : UInt64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">trait</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(open) trait FrameTransform {
+  fn transform_frame(Self, @col.DataFrame) -&gt; @col.DataFrame raise @col.Refused
+}</pre>
             </div>
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata" id="pkg-root">
-          <div class="subschedule-head"><h2>moondata</h2><span class="count">Sub-schedule 06 · 34 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata</h2><span class="count">Sub-schedule 08 · 80 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -1431,6 +2681,36 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn collect_plan(@expr.LogicalPlan, optimize? : Bool) -&gt; @col.DataFrame raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">let</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub let default_loader_config : @pipe.LoaderConfig</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn group_k_fold(ArrayView[Int32], n_splits~ : Int32) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] identity_collate() -&gt; @pipe.Collate[T, Array[T]]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn k_fold(Int32, n_splits~ : Int32, shuffle? : Bool, seed? : UInt64) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn leave_one_out(Int32) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
             </div>
           </div>
           <div class="decl">
@@ -1490,6 +2770,36 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn repeated_stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, n_repeats~ : Int32, seed? : UInt64) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn stratified_group_k_fold(ArrayView[Int32], ArrayView[Int32], n_splits~ : Int32, seed? : UInt64) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, shuffle? : Bool, seed? : UInt64) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn time_series_split(Int32, n_splits~ : Int32, gap? : Int32, max_train_size? : Int32) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn train_val_test_split(Int32, val_ratio? : Double, test_ratio? : Double, seed? : UInt64, stratify? : ArrayView[Int32], groups? : ArrayView[Int32]) -&gt; (Array[Int32], Array[Int32], Array[Int32]) raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn when(@expr.Expr, then_expr~ : @expr.Expr, otherwise_expr~ : @expr.Expr) -&gt; @expr.Expr</pre>
             </div>
           </div>
@@ -1526,6 +2836,48 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type ArrayDataset}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {type BucketByLengthSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type CaseDataset}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @pipe {type Collate}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type ColumnRoles}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type CowDataset}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type CowFrame}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @io {type CsvOptions}</pre>
             </div>
           </div>
@@ -1544,6 +2896,48 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @pipe {type DataLoader}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @pipe {type DataPipe}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type Dataset}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {type DistributedSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {type EpisodicSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {type EpisodicTask}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type EvalCase}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @expr {type Expr}</pre>
             </div>
           </div>
@@ -1551,6 +2945,18 @@
             <span class="decl-kind">use</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub using @col {type Field}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @split {type FoldSplit}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type IterDataset}</pre>
             </div>
           </div>
           <div class="decl">
@@ -1568,13 +2974,55 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type LoadPolicy}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @pipe {type LoaderConfig}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @pipe {type LoaderState}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @expr {type LogicalPlan}</pre>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type PreferencePair}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {type RandomSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @col {type Refused}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type RelationEdge}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type RelationalDataset}</pre>
             </div>
           </div>
           <div class="decl">
@@ -1598,7 +3046,25 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {type SequentialSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @col {type Series}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type ShardEntry}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type ShardedDataset}</pre>
             </div>
           </div>
           <div class="decl">
@@ -1610,12 +3076,342 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type StorageDataset}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {type StratifiedBatchSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type SubsetDataset}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type TabularDataset}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type TrajectoryDataset}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type Transition}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {type WeightedRandomSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {trait BatchSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @exec {trait BlockExecutor}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @pipe {trait FrameTransform}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {trait Sampler}</pre>
+            </div>
+          </div>
+        </section>
+        <section class="subschedule" data-pkg="moonbitstack/moondata/sample" id="pkg-sample">
+          <div class="subschedule-head"><h2>moondata/sample</h2><span class="count">Sub-schedule 09 · 25 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct BucketByLengthSampler {
+  lengths : Array[Int32]
+  batch_size : Int32
+  bucket_mult : Int32
+  seed : UInt64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn BucketByLengthSampler::new(ArrayView[Int32], batch_size~ : Int32, bucket_mult? : Int32, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl BatchSampler for BucketByLengthSampler</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct DistributedSampler {
+  n : Int32
+  num_replicas : Int32
+  rank : Int32
+  shuffle : Bool
+  seed : UInt64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn DistributedSampler::new(Int32, num_replicas~ : Int32, rank~ : Int32, shuffle? : Bool, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl Sampler for DistributedSampler</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct EpisodicSampler {
+  by_class : Map[Int32, Array[Int32]]
+  classes : Array[Int32]
+  n_way : Int32
+  k_shot : Int32
+  q_query : Int32
+  episodes : Int32
+  seed : UInt64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn EpisodicSampler::new(ArrayView[Int32], n_way~ : Int32, k_shot~ : Int32, q_query~ : Int32, episodes~ : Int32, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn EpisodicSampler::sample_episodes(Self, Int32) -&gt; Array[EpisodicTask]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct EpisodicTask {
+  support : Array[Int32]
+  query : Array[Int32]
+  classes : Array[Int32]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct RandomSampler {
+  n : Int32
+  seed : UInt64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RandomSampler::new(Int32, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl Sampler for RandomSampler</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct SequentialSampler {
+  n : Int32
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn SequentialSampler::new(Int32) -&gt; Self raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl Sampler for SequentialSampler</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct StratifiedBatchSampler {
+  labels : Array[Int32]
+  batch_size : Int32
+  seed : UInt64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn StratifiedBatchSampler::new(ArrayView[Int32], batch_size~ : Int32, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl BatchSampler for StratifiedBatchSampler</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct WeightedRandomSampler {
+  probs : Array[Double]
+  cdf : Array[Double]
+  num_samples : Int32
+  seed : UInt64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn WeightedRandomSampler::importance_weights(Self, ArrayView[Int32]) -&gt; Array[Double]</pre>
+            <p class="decl-doc">Normalized inverse-probability importance weights `1 / (N * p_i)` for sampled indices.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn WeightedRandomSampler::new(ArrayView[Double], num_samples~ : Int32, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl Sampler for WeightedRandomSampler</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">trait</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(open) trait BatchSampler {
+  fn sample_batches(Self, Int32) -&gt; Array[Array[Int32]] raise @col.Refused
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">trait</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(open) trait Sampler {
+  fn sample_indices(Self, Int32) -&gt; Array[Int32] raise @col.Refused
+}</pre>
+            </div>
+          </div>
+        </section>
+        <section class="subschedule" data-pkg="moonbitstack/moondata/split" id="pkg-split">
+          <div class="subschedule-head"><h2>moondata/split</h2><span class="count">Sub-schedule 10 · 10 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn group_k_fold(ArrayView[Int32], n_splits~ : Int32) -&gt; Array[FoldSplit] raise @col.Refused</pre>
+            <p class="decl-doc">Group K-Fold ensuring no group appears in both train and validation of any fold.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn k_fold(Int32, n_splits~ : Int32, shuffle? : Bool, seed? : UInt64) -&gt; Array[FoldSplit] raise @col.Refused</pre>
+            <p class="decl-doc">Standard K-Fold split with zero overlap and full index conservation.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn leave_one_out(Int32) -&gt; Array[FoldSplit] raise @col.Refused</pre>
+            <p class="decl-doc">Leave-one-out cross-validation splits.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn repeated_stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, n_repeats~ : Int32, seed? : UInt64) -&gt; Array[FoldSplit] raise @col.Refused</pre>
+            <p class="decl-doc">Repeated Stratified K-Fold with independent deterministic seeds per repeat.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn stratified_group_k_fold(ArrayView[Int32], ArrayView[Int32], n_splits~ : Int32, seed? : UInt64) -&gt; Array[FoldSplit] raise @col.Refused</pre>
+            <p class="decl-doc">Stratified Group K-Fold balancing both class proportions and group sizes without group leakage.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, shuffle? : Bool, seed? : UInt64) -&gt; Array[FoldSplit] raise @col.Refused</pre>
+            <p class="decl-doc">Stratified K-Fold preserving class label proportions in every fold.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn time_series_split(Int32, n_splits~ : Int32, gap? : Int32, max_train_size? : Int32) -&gt; Array[FoldSplit] raise @col.Refused</pre>
+            <p class="decl-doc">Forward-chaining time-series split guaranteeing `max(train) + gap &lt; min(val)`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn train_val_test_split(Int32, val_ratio? : Double, test_ratio? : Double, seed? : UInt64, stratify? : ArrayView[Int32], groups? : ArrayView[Int32]) -&gt; (Array[Int32], Array[Int32], Array[Int32]) raise @col.Refused</pre>
+            <p class="decl-doc">Three-way `(train, val, test)` split supporting optional stratification or group isolation.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct FoldSplit {
+  train : Array[Int32]
+  val : Array[Int32]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] FoldSplit::subset_pair(Self, @dataset.Dataset[T]) -&gt; (@dataset.SubsetDataset[T], @dataset.SubsetDataset[T]) raise @col.Refused</pre>
+            <p class="decl-doc">Project a fold split onto zero-copy `SubsetDataset` train/validation views.</p>
             </div>
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/sql" id="pkg-sql">
-          <div class="subschedule-head"><h2>moondata/sql</h2><span class="count">Sub-schedule 07 · 4 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/sql</h2><span class="count">Sub-schedule 11 · 4 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -1650,7 +3446,7 @@
 
   <footer class="colophon">
     <div>
-      <span>moondata · v0.2.2 · Apache-2.0</span><br />
+      <span>moondata · v0.3.0 · Apache-2.0</span><br />
       <span class="set" data-en="Set in Bodoni Moda, Newsreader and IBM Plex Mono" data-zh="字体：Bodoni Moda、Newsreader、IBM Plex Mono">Set in Bodoni Moda, Newsreader and IBM Plex Mono</span>
     </div>
     <div class="colophon-links">

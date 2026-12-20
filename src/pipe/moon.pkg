@@ -1,0 +1,12 @@
+// Spec: https://pytorch.org/docs/stable/data.html#torch.utils.data.DataLoader
+import {
+  "moonbitstack/moondata/col",
+  "moonbitstack/moondata/dataset",
+  "moonbitstack/moondata/sample",
+  "moonbitstack/moonrand/key",
+  "moonbitstack/moonknob",
+}
+
+import {
+  "moonbitlang/core/json",
+} for "test"

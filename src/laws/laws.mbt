@@ -53,3 +53,63 @@ pub fn ipc_budget_valid(
 } {
   size <= limit
 }
+
+///|
+pub fn kfold_partition_conserved(
+  n : Int32,
+  val_len : Int32,
+) -> Int32 where {
+  proof_require: n >= 2 && val_len >= 0 && val_len <= n,
+  proof_ensure: train_len => train_len >= 0 && train_len + val_len == n,
+} {
+  n - val_len
+}
+
+///|
+pub fn timeseries_gap_no_leak(
+  val_start : Int32,
+  gap : Int32,
+) -> Int32 where {
+  proof_require: val_start >= 1 && gap >= 0 && val_start > gap,
+  proof_ensure: train_end => train_end >= 1 && train_end + gap == val_start,
+} {
+  val_start - gap
+}
+
+///|
+pub fn distributed_shard_bounds(
+  n : Int32,
+  replicas : Int32,
+  rank : Int32,
+) -> Bool where {
+  proof_require: n >= 0 && replicas >= 1 && rank >= 0 && rank < replicas,
+  proof_ensure: result => result,
+} {
+  rank >= 0 && rank < replicas && n >= 0
+}
+
+///|
+pub fn lazy_cache_bounded(
+  cached : Int32,
+  limit : Int32,
+) -> Int32 where {
+  proof_require: cached >= 0 && limit >= 1,
+  proof_ensure: kept => kept >= 0 && kept <= limit && kept <= cached,
+} {
+  if cached > limit {
+    limit
+  } else {
+    cached
+  }
+}
+
+///|
+pub fn cow_index_in_bounds(
+  idx : Int32,
+  len : Int32,
+) -> Bool where {
+  proof_require: len >= 0,
+  proof_ensure: result => !result || (idx >= 0 && idx < len),
+} {
+  idx >= 0 && idx < len
+}

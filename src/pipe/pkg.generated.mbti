@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moondata/pipe"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moondata/col",
+  "moonbitstack/moondata/dataset",
+  "moonbitstack/moondata/sample",
+  "moonbitstack/moonknob",
+}
+
+// Values
+pub let default_loader_config : LoaderConfig
+
+pub fn[T] identity_collate() -> Collate[T, Array[T]]
+
+// Errors
+
+// Types and methods
+pub struct Collate[T, B] {
+  collate_fn : (Array[T]) -> B raise @col.Refused
+}
+pub fn[T, B] Collate::collate(Self[T, B], Array[T]) -> B raise @col.Refused
+pub fn[T, B] Collate::new((Array[T]) -> B raise @col.Refused) -> Self[T, B]
+
+pub struct DataLoader[T, B] {
+  ds : @dataset.Dataset[T]
+  sampler : &@sample.Sampler
+  collate : Collate[T, B]
+  config : LoaderConfig
+  mut epoch : Int32
+  mut batch_index : Int32
+  mut cursor : Int32
+  mut order : Array[Int32]
+}
+pub fn[T, B] DataLoader::collect_epoch(Self[T, B]) -> Array[B] raise @col.Refused
+pub fn[T, B] DataLoader::config(Self[T, B]) -> LoaderConfig
+pub fn[T, B] DataLoader::new(@dataset.Dataset[T], &@sample.Sampler, Collate[T, B], config? : LoaderConfig, epoch? : Int32) -> Self[T, B] raise @col.Refused
+pub fn[T, B] DataLoader::next_batch(Self[T, B]) -> B? raise @col.Refused
+pub fn[T, B] DataLoader::reset_epoch(Self[T, B], Int32) -> Unit raise @col.Refused
+pub fn[T, B] DataLoader::resume_from(Self[T, B], LoaderState) -> Unit raise @col.Refused
+pub fn[T, B] DataLoader::state(Self[T, B]) -> LoaderState
+pub fn[T, B, R] DataLoader::with_next_batch(Self[T, B], (B) -> R raise @col.Refused) -> R? raise @col.Refused
+
+pub struct DataPipe[T] {
+  pull : () -> Array[T] raise @col.Refused
+  mut cached : Array[T]?
+  cache_limit : Int32
+  is_ephemeral : Bool
+}
+pub fn[T] DataPipe::cache(Self[T], limit? : Int32) -> Self[T]
+pub fn[T] DataPipe::collect(Self[T]) -> Array[T] raise @col.Refused
+pub fn[T] DataPipe::ephemeral(Self[T]) -> Self[T]
+pub fn[T] DataPipe::evict(Self[T]) -> Unit
+pub fn[T] DataPipe::filter(Self[T], (T) -> Bool raise @col.Refused) -> Self[T]
+pub fn[T, U] DataPipe::flat_map(Self[T], (T) -> Array[U] raise @col.Refused) -> Self[U]
+pub fn[T] DataPipe::for_each_releasing(Self[T], (T) -> Unit raise @col.Refused) -> Unit raise @col.Refused
+pub fn[T] DataPipe::from_array(Array[T]) -> Self[T]
+pub fn[T] DataPipe::from_dataset(@dataset.Dataset[T]) -> Self[T]
+pub fn[T] DataPipe::from_iter(Iter[T]) -> Self[T]
+pub fn[T, U] DataPipe::map(Self[T], (T) -> U raise @col.Refused) -> Self[U]
+pub fn[T] DataPipe::shuffle_buffer(Self[T], window~ : Int32, seed? : UInt64) -> Self[T]
+pub fn[T] DataPipe::skip(Self[T], Int32) -> Self[T]
+pub fn[T] DataPipe::take(Self[T], Int32) -> Self[T]
+pub fn[T] DataPipe::window(Self[T], size~ : Int32, stride? : Int32) -> Self[Array[T]]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LoaderConfig {
+  batch_size : Int32
+  drop_last : Bool
+  prefetch : Int32
+  workers : Int32
+  load_policy : @dataset.LoadPolicy
+  release_after_batch : Bool
+  seed : UInt64
+}
+pub fn LoaderConfig::resolve(config? : Self, batch_size? : Int32, drop_last? : Bool, prefetch? : Int32, workers? : Int32, load_policy? : @dataset.LoadPolicy, release_after_batch? : Bool, seed? : UInt64, wins? : @moonknob.Wins) -> Self
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct LoaderState {
+  epoch : Int32
+  batch_index : Int32
+  cursor : Int32
+  seed : UInt64
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait FrameTransform {
+  fn transform_frame(Self, @col.DataFrame) -> @col.DataFrame raise @col.Refused
+}
