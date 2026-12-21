@@ -222,7 +222,7 @@ pub fn read_ipc(
   let payload_view = bytes[9:bytes.length()]
   let raw_body : Bytes = if (flags.to_int() & 1) != 0 {
     @zstd.unzstd(payload_view, limit~) catch {
-      @moonzip.TooBig(limit~) => raise @col.Exceeded(limit~, got=limit + 1)
+      @moonzip.Exceeded(limit~) => raise @col.Exceeded(limit~, got=limit + 1)
       _ => raise @col.Malformed("zstd decompression failed")
     }
   } else {
