@@ -519,6 +519,46 @@ pub fn Series::to_ndarray(self : Series) -> @moonvec.NDArray raise Refused {
 }
 
 ///|
+/// Return a contiguous 1D `@moonvec.NDArray` view preserving `Float64`/`Float32` dtype.
+/// Rejects columns containing nulls or non-floating dtypes with `Refused`.
+pub fn Series::as_ndarray_view(self : Series) -> @moonvec.NDArray raise Refused {
+  if self.null_count() > 0 {
+    raise TypeMismatch(
+      "cannot view series \"\{self.name}\" with nulls as contiguous NDArray",
+    )
+  }
+  match self.data {
+    F64(a) =>
+      @moonvec.from_doubles(a, [a.length()], dtype=@moonvec.F64) catch {
+        _ => raise Broken("moonvec f64 view failed")
+      }
+    F32(a) => {
+      let n = a.length()
+      let raw = FixedArray::make(n * 4, b'\x00')
+      for i = 0; i < n; i = i + 1 {
+        let bits = a[i].reinterpret_as_uint()
+        let base = i * 4
+        raw[base] = (bits & 0xffU).to_byte()
+        raw[base + 1] = ((bits >> 8) & 0xffU).to_byte()
+        raw[base + 2] = ((bits >> 16) & 0xffU).to_byte()
+        raw[base + 3] = ((bits >> 24) & 0xffU).to_byte()
+      }
+      @moonvec.from_bytes_view(
+        Bytes::from_array(raw[:])[:],
+        [n],
+        dtype=@moonvec.F32,
+      ) catch {
+        _ => raise Broken("moonvec f32 view failed")
+      }
+    }
+    _ =>
+      raise TypeMismatch(
+        "as_ndarray_view requires non-null Float64 or Float32 series, got \{self.dtype.label()}",
+      )
+  }
+}
+
+///|
 pub fn Series::name(self : Series) -> String {
   self.name
 }

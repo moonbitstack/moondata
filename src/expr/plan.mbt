@@ -7,6 +7,16 @@ pub(all) enum JoinHow {
   Full
   Semi
   Anti
+  Cross
+}
+
+///|
+/// Temporal matching strategy for `join_asof`.
+#derive(Eq, Debug)
+pub(all) enum AsofStrategy {
+  Backward
+  Forward
+  Nearest
 }
 
 ///|
@@ -44,6 +54,16 @@ pub(all) enum LogicalPlan {
     left_on~ : Array[String],
     right_on~ : Array[String],
     how~ : JoinHow,
+    suffix~ : String,
+  )
+  JoinAsof(
+    left~ : LogicalPlan,
+    right~ : LogicalPlan,
+    left_on~ : String,
+    right_on~ : String,
+    by~ : Array[String],
+    strategy~ : AsofStrategy,
+    tolerance~ : Int64?,
     suffix~ : String,
   )
   PivotWider(
@@ -167,6 +187,32 @@ pub fn LazyFrame::join(
       left_on~,
       right_on~,
       how~,
+      suffix~,
+    ),
+  }
+}
+
+///|
+/// Temporal nearest-key join matching each left row to the closest right row under `strategy`.
+pub fn LazyFrame::join_asof(
+  self : LazyFrame,
+  other : LazyFrame,
+  left_on~ : String,
+  right_on~ : String,
+  by~ : Array[String] = [],
+  strategy~ : AsofStrategy = Backward,
+  tolerance? : Int64,
+  suffix~ : String = "_right",
+) -> LazyFrame {
+  {
+    plan: JoinAsof(
+      left=self.plan,
+      right=other.plan,
+      left_on~,
+      right_on~,
+      by~,
+      strategy~,
+      tolerance~,
       suffix~,
     ),
   }

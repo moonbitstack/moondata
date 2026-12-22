@@ -1,6 +1,6 @@
 name = "moonbitstack/moondata"
 
-version = "0.3.1"
+version = "0.3.2"
 
 readme = "README.md"
 
@@ -20,6 +20,9 @@ keywords = [
   "ndjson",
   "ipc",
   "arrow",
+  "parquet",
+  "asof",
+  "streaming",
   "zstd",
   "analytics",
 ]
@@ -29,7 +32,7 @@ description = "Columnar DataFrames, lazy expressions, query optimizer, and CSV/J
 source = "src"
 
 import {
-  "moonbitstack/moonvec@0.2.4",
+  "moonbitstack/moonvec@0.2.5",
   "moonbitstack/mooncsv@0.1.2",
   "moonbitstack/moondb@0.4.6",
   "moonbitstack/moonvar@0.3.5",
@@ -40,5 +43,5 @@ import {
   "moonbitstack/moonzip@0.6.0",
   "moonbitstack/moonrand@0.2.3",
   "moonbitstack/moongraph@0.3.6",
-  "moonbitstack/moondask@0.1.5",
+  "moonbitstack/moondask@0.1.6",
 }

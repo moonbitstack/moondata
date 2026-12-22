@@ -2,12 +2,17 @@
 package "moonbitstack/moondata/io"
 
 import {
+  "moonbitlang/core/buffer",
   "moonbitlang/core/debug",
   "moonbitstack/moondata/col",
+  "moonbitstack/moondata/expr",
   "moonbitstack/moonknob",
+  "moonbitstack/moonvar/slice",
 }
 
 // Values
+pub let default_parquet_options : ParquetOptions
+
 pub fn read_csv(StringView, options? : CsvOptions) -> @col.DataFrame raise @col.Refused
 
 pub fn read_ipc(BytesView, limit? : Int32) -> @col.DataFrame raise @col.Refused
@@ -15,6 +20,20 @@ pub fn read_ipc(BytesView, limit? : Int32) -> @col.DataFrame raise @col.Refused
 pub fn read_json(StringView) -> @col.DataFrame raise @col.Refused
 
 pub fn read_ndjson(StringView) -> @col.DataFrame raise @col.Refused
+
+pub fn read_parquet(BytesView, columns? : Array[String], predicate? : ParquetPredicate, limit? : Int32) -> @col.DataFrame raise @col.Refused
+
+pub fn read_parquet_meta(BytesView) -> ParquetMeta raise @col.Refused
+
+pub fn scan_csv(&@slice.ByteSource, chunk_rows? : Int32, options? : CsvOptions) -> StreamFrame
+
+pub fn scan_parquet(&@slice.ByteSource, columns? : Array[String], predicate? : ParquetPredicate, limit? : Int32) -> StreamFrame
+
+pub fn sink_ipc(StreamFrame, &ByteSink, compress? : Bool) -> Int64 raise @col.Refused
+
+pub fn sink_ndjson(StreamFrame, &ByteSink) -> Int64 raise @col.Refused
+
+pub fn sink_parquet(StreamFrame, &ByteSink, options? : ParquetOptions) -> Int64 raise @col.Refused
 
 pub fn write_csv(@col.DataFrame, options? : CsvOptions) -> String
 
@@ -24,9 +43,19 @@ pub fn write_json(@col.DataFrame) -> String
 
 pub fn write_ndjson(@col.DataFrame) -> String
 
+pub fn write_parquet(@col.DataFrame, options? : ParquetOptions) -> Bytes
+
 // Errors
 
 // Types and methods
+pub struct BufferSink {
+  buf : @buffer.Buffer
+}
+pub fn BufferSink::len(Self) -> Int32
+pub fn BufferSink::new() -> Self
+pub fn BufferSink::to_bytes(Self) -> Bytes
+pub impl ByteSink for BufferSink
+
 #derive(Eq, @debug.Debug)
 pub(all) struct CsvOptions {
   delimiter : Char
@@ -37,6 +66,77 @@ pub fn CsvOptions::default() -> Self
 #callsite(autofill(loc))
 pub fn CsvOptions::resolve(config? : Self, delimiter? : Char, has_header? : Bool, null_values? : Array[String], wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
+#derive(Eq, @debug.Debug)
+pub(all) struct ParquetColumnStats {
+  name : String
+  dtype : @col.DType
+  num_values : Int64
+  null_count : Int64
+  min : @col.Scalar?
+  max : @col.Scalar?
+  file_offset : Int64
+  data_page_offset : Int64
+  dictionary_page_offset : Int64?
+  total_compressed_size : Int64
+  total_uncompressed_size : Int64
+  codec : ParquetCompression
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ParquetCompression {
+  Uncompressed
+  Snappy
+  Gzip
+  Zstd
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParquetMeta {
+  version : Int32
+  num_rows : Int64
+  schema : @col.Schema
+  row_groups : Array[ParquetRowGroupMeta]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParquetOptions {
+  compression : ParquetCompression
+  row_group_size : Int32
+  dictionary : Bool
+}
+pub fn ParquetOptions::new(compression? : ParquetCompression, row_group_size? : Int32, dictionary? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ParquetPredicate {
+  Gt(String, @col.Scalar)
+  Ge(String, @col.Scalar)
+  Lt(String, @col.Scalar)
+  Le(String, @col.Scalar)
+  Eq(String, @col.Scalar)
+  And(ParquetPredicate, ParquetPredicate)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParquetRowGroupMeta {
+  num_rows : Int64
+  total_byte_size : Int64
+  columns : Array[ParquetColumnStats]
+}
+
+pub struct StreamFrame {
+  pull_chunks : () -> Array[@col.DataFrame] raise @col.Refused
+  ops : Array[(@col.DataFrame) -> @col.DataFrame raise @col.Refused]
+}
+pub fn StreamFrame::collect(Self) -> @col.DataFrame raise @col.Refused
+pub fn StreamFrame::filter(Self, @expr.Expr) -> Self
+pub fn StreamFrame::for_each_chunk(Self, (@col.DataFrame) -> Unit raise @col.Refused) -> Unit raise @col.Refused
+pub fn StreamFrame::from_df(@col.DataFrame, chunk_rows? : Int32) -> Self
+pub fn StreamFrame::select(Self, Array[@expr.Expr]) -> Self
+pub fn StreamFrame::with_columns(Self, Array[@expr.Expr]) -> Self
+
 // Type aliases
 
 // Traits
+pub(open) trait ByteSink {
+  fn write(Self, BytesView) -> Unit raise @col.Refused
+}

@@ -67,7 +67,7 @@
 
   <main class="plate">
     <div class="filed">
-      <span>v0.3.1 · 11 packages · 489 declarations</span>
+      <span>v0.3.2 · 11 packages · 571 declarations</span>
       <span data-en="Extracted from pkg.generated.mbti" data-zh="由 pkg.generated.mbti 抽取">Extracted from pkg.generated.mbti</span>
     </div>
 
@@ -87,27 +87,27 @@
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
           <input id="reg-search" type="search" placeholder="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-en="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-zh="筛选 Series、LazyFrame、连接、透视、IPC…" aria-label="Filter declarations" />
         </label>
-        <span class="reg-count"><b id="reg-shown">489</b> / 489</span>
+        <span class="reg-count"><b id="reg-shown">571</b> / 571</span>
       </div>
 
       <div class="reg-body">
         <aside class="index">
           <h4 data-en="Packages" data-zh="子包">Packages</h4>
-          <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>93</b></a>
+          <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>95</b></a>
           <a href="#pkg-dataset"><i>02</i><span>moondata/dataset</span><b>140</b></a>
-          <a href="#pkg-exec"><i>03</i><span>moondata/exec</span><b>9</b></a>
-          <a href="#pkg-expr"><i>04</i><span>moondata/expr</span><b>74</b></a>
-          <a href="#pkg-io"><i>05</i><span>moondata/io</span><b>11</b></a>
+          <a href="#pkg-exec"><i>03</i><span>moondata/exec</span><b>13</b></a>
+          <a href="#pkg-expr"><i>04</i><span>moondata/expr</span><b>92</b></a>
+          <a href="#pkg-io"><i>05</i><span>moondata/io</span><b>40</b></a>
           <a href="#pkg-laws"><i>06</i><span>moondata/laws</span><b>9</b></a>
-          <a href="#pkg-pipe"><i>07</i><span>moondata/pipe</span><b>34</b></a>
-          <a href="#pkg-root"><i>08</i><span>moondata</span><b>80</b></a>
+          <a href="#pkg-pipe"><i>07</i><span>moondata/pipe</span><b>39</b></a>
+          <a href="#pkg-root"><i>08</i><span>moondata</span><b>104</b></a>
           <a href="#pkg-sample"><i>09</i><span>moondata/sample</span><b>25</b></a>
           <a href="#pkg-split"><i>10</i><span>moondata/split</span><b>10</b></a>
           <a href="#pkg-sql"><i>11</i><span>moondata/sql</span><b>4</b></a>
         </aside>
         <div>
                   <section class="subschedule" data-pkg="moonbitstack/moondata/col" id="pkg-col">
-          <div class="subschedule-head"><h2>moondata/col</h2><span class="count">Sub-schedule 01 · 93 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/col</h2><span class="count">Sub-schedule 01 · 95 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">error</span>
             <div>
@@ -173,6 +173,13 @@
   cols : Array[Series]
   rows : Int32
 }</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn DataFrame::as_ndarray_view(Self, cols? : Array[String]) -&gt; @moonvec.NDArray raise Refused</pre>
+            <p class="decl-doc">Return a contiguous `@moonvec.NDArray` view of non-null floating columns. For a single column delegates to `Series::as_ndarray_view` (1D); for multiple non-null numeric columns returns a 2D `[rows, cols]` array.</p>
             </div>
           </div>
           <div class="decl">
@@ -451,6 +458,13 @@
   valid : Array[Bool]
   // private fields
 }</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Series::as_ndarray_view(Self) -&gt; @moonvec.NDArray raise Refused</pre>
+            <p class="decl-doc">Return a contiguous 1D `@moonvec.NDArray` view preserving `Float64`/`Float32` dtype. Rejects columns containing nulls or non-floating dtypes with `Refused`.</p>
             </div>
           </div>
           <div class="decl">
@@ -1691,7 +1705,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/exec" id="pkg-exec">
-          <div class="subschedule-head"><h2>moondata/exec</h2><span class="count">Sub-schedule 03 · 9 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/exec</h2><span class="count">Sub-schedule 03 · 13 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -1704,6 +1718,13 @@
             <div>
               <pre class="decl-sig" data-nocheck>pub fn collect_chunked(@expr.LazyFrame, chunk_size~ : Int32, executor? : &amp;BlockExecutor) -&gt; @col.DataFrame raise @col.Refused</pre>
             <p class="decl-doc">Execute a `LazyFrame` in row chunks via `BlockExecutor`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn collect_dask(@expr.LazyFrame, chunk_size? : Int32, threads? : Int32, optimize? : Bool) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Execute a `LazyFrame` in parallel morsels via `DaskExecutor`.</p>
             </div>
           </div>
           <div class="decl">
@@ -1725,6 +1746,27 @@
             <div>
               <pre class="decl-sig" data-nocheck>pub fn eval_expr(@col.DataFrame, @expr.Expr) -&gt; @col.Series raise @col.Refused</pre>
             <p class="decl-doc">Vectorized expression evaluation over `df`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct DaskExecutor {
+  chunk_size : Int32
+  threads : Int32
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn DaskExecutor::new(chunk_size? : Int32, threads? : Int32) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl BlockExecutor for DaskExecutor</pre>
             </div>
           </div>
           <div class="decl">
@@ -1756,7 +1798,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/expr" id="pkg-expr">
-          <div class="subschedule-head"><h2>moondata/expr</h2><span class="count">Sub-schedule 04 · 74 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/expr</h2><span class="count">Sub-schedule 04 · 92 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -1850,6 +1892,16 @@
           <div class="decl">
             <span class="decl-kind">enum</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum AsofStrategy {
+  Backward
+  Forward
+  Nearest
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub(all) enum BinOp {
   Add
   Sub
@@ -1863,6 +1915,33 @@
   Ge
   And
   Or
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum DtOp {
+  Year
+  Month
+  Day
+  Hour
+  Weekday
+  Truncate(DtUnit)
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum DtUnit {
+  Year
+  Month
+  Day
+  Hour
+  Minute
+  Second
+  Millisecond
 }</pre>
             </div>
           </div>
@@ -1884,6 +1963,9 @@
   Shift(Expr, Int32)
   Rank(Expr)
   Over(Expr, Array[String])
+  StrApply(StrOp, Expr)
+  DtApply(DtOp, Expr)
+  DtDiff(Expr, Expr, DtUnit)
 }</pre>
             </div>
           </div>
@@ -1927,6 +2009,55 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Expr::div(Self, Self) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::dt_day(Self) -&gt; Self</pre>
+            <p class="decl-doc">Extract day of month (`1..=31`) from `Date` or UTC `Timestamp`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::dt_diff(Self, Self, unit? : DtUnit) -&gt; Self</pre>
+            <p class="decl-doc">Signed difference `self - other` expressed in `unit`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::dt_hour(Self) -&gt; Self</pre>
+            <p class="decl-doc">Extract UTC hour (`0..=23`) from `Timestamp` (or `0` for `Date`).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::dt_month(Self) -&gt; Self</pre>
+            <p class="decl-doc">Extract calendar month (`1..=12`) from `Date` or UTC `Timestamp`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::dt_truncate(Self, DtUnit) -&gt; Self</pre>
+            <p class="decl-doc">Truncate `Date` or UTC `Timestamp` down to `unit` boundary.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::dt_weekday(Self) -&gt; Self</pre>
+            <p class="decl-doc">Extract ISO weekday (`1 = Monday .. 7 = Sunday`) from `Date` or UTC `Timestamp`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::dt_year(Self) -&gt; Self</pre>
+            <p class="decl-doc">Extract proleptic Gregorian year from `Date` or UTC `Timestamp`.</p>
             </div>
           </div>
           <div class="decl">
@@ -2082,6 +2213,48 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::str_contains(Self, String) -&gt; Self</pre>
+            <p class="decl-doc">True for elements containing `pattern`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::str_ends_with(Self, String) -&gt; Self</pre>
+            <p class="decl-doc">True for elements ending with `suffix`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::str_len(Self) -&gt; Self</pre>
+            <p class="decl-doc">Unicode codepoint length of each string element.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::str_replace(Self, String, String) -&gt; Self</pre>
+            <p class="decl-doc">Replace all non-overlapping occurrences of `from` with `to`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::str_slice(Self, Int32, end? : Int32) -&gt; Self</pre>
+            <p class="decl-doc">Slice each string by Unicode codepoint offsets `[start, end)`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Expr::str_starts_with(Self, String) -&gt; Self</pre>
+            <p class="decl-doc">True for elements beginning with `prefix`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn Expr::sub(Self, Self) -&gt; Self</pre>
             </div>
           </div>
@@ -2101,6 +2274,7 @@
   Full
   Semi
   Anti
+  Cross
 }</pre>
             </div>
           </div>
@@ -2158,6 +2332,13 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn LazyFrame::join(Self, Self, left_on~ : Array[String], right_on~ : Array[String], how? : JoinHow, suffix? : String) -&gt; Self</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn LazyFrame::join_asof(Self, Self, left_on~ : String, right_on~ : String, by? : Array[String], strategy? : AsofStrategy, tolerance? : Int64, suffix? : String) -&gt; Self</pre>
+            <p class="decl-doc">Temporal nearest-key join matching each left row to the closest right row under `strategy`.</p>
             </div>
           </div>
           <div class="decl">
@@ -2234,6 +2415,7 @@
   DropNulls(input~ : LogicalPlan, subset~ : Array[String]?)
   GroupBy(input~ : LogicalPlan, keys~ : Array[String], aggs~ : Array[Expr])
   Join(left~ : LogicalPlan, right~ : LogicalPlan, left_on~ : Array[String], right_on~ : Array[String], how~ : JoinHow, suffix~ : String)
+  JoinAsof(left~ : LogicalPlan, right~ : LogicalPlan, left_on~ : String, right_on~ : String, by~ : Array[String], strategy~ : AsofStrategy, tolerance~ : Int64?, suffix~ : String)
   PivotWider(input~ : LogicalPlan, index~ : Array[String], columns~ : String, values~ : String, agg~ : AggOp)
   PivotLonger(input~ : LogicalPlan, id_cols~ : Array[String], value_cols~ : Array[String], var_name~ : String, val_name~ : String)
 }</pre>
@@ -2263,6 +2445,19 @@
           <div class="decl">
             <span class="decl-kind">enum</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum StrOp {
+  Contains(String)
+  StartsWith(String)
+  EndsWith(String)
+  Replace(String, String)
+  Len
+  Slice(Int32, Int32?)
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub(all) enum UnaryOp {
   Neg
   Not
@@ -2274,7 +2469,13 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/io" id="pkg-io">
-          <div class="subschedule-head"><h2>moondata/io</h2><span class="count">Sub-schedule 05 · 11 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/io</h2><span class="count">Sub-schedule 05 · 40 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">let</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub let default_parquet_options : ParquetOptions</pre>
+            </div>
+          </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -2303,6 +2504,55 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn read_parquet(BytesView, columns? : Array[String], predicate? : ParquetPredicate, limit? : Int32) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Decode Apache Parquet bytes (`PAR1`) into a `DataFrame` with optional column projection and row-group statistics predicate pruning.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn read_parquet_meta(BytesView) -&gt; ParquetMeta raise @col.Refused</pre>
+            <p class="decl-doc">Inspect Parquet footer schema, row counts, and per-row-group column statistics without decoding pages.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn scan_csv(&amp;@slice.ByteSource, chunk_rows? : Int32, options? : CsvOptions) -&gt; StreamFrame</pre>
+            <p class="decl-doc">Lazily scan CSV data from a 64-bit `&amp;@slice.ByteSource` into fixed-row chunks.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn scan_parquet(&amp;@slice.ByteSource, columns? : Array[String], predicate? : ParquetPredicate, limit? : Int32) -&gt; StreamFrame</pre>
+            <p class="decl-doc">Lazily scan an Apache Parquet `&amp;@slice.ByteSource`, reading only the footer and requested projected column chunks for row groups surviving `predicate`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn sink_ipc(StreamFrame, &amp;ByteSink, compress? : Bool) -&gt; Int64 raise @col.Refused</pre>
+            <p class="decl-doc">Stream a `StreamFrame` into framed IPC batches (`u32 LE len` + `MDAT0001` frame). Returns total bytes written.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn sink_ndjson(StreamFrame, &amp;ByteSink) -&gt; Int64 raise @col.Refused</pre>
+            <p class="decl-doc">Stream a `StreamFrame` into NDJSON lines written directly to `sink`. Returns total bytes written.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn sink_parquet(StreamFrame, &amp;ByteSink, options? : ParquetOptions) -&gt; Int64 raise @col.Refused</pre>
+            <p class="decl-doc">Stream a `StreamFrame` into a single Parquet byte stream written to `sink`. Each chunk becomes one or more row groups; returns total bytes written.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn write_csv(@col.DataFrame, options? : CsvOptions) -&gt; String</pre>
             </div>
           </div>
@@ -2326,6 +2576,48 @@
             </div>
           </div>
           <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn write_parquet(@col.DataFrame, options? : ParquetOptions) -&gt; Bytes</pre>
+            <p class="decl-doc">Serialize a `DataFrame` into spec-compliant Apache Parquet bytes (`PAR1`).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct BufferSink {
+  buf : @buffer.Buffer
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn BufferSink::len(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Total number of bytes written so far.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn BufferSink::new() -&gt; Self</pre>
+            <p class="decl-doc">Create an empty `BufferSink`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn BufferSink::to_bytes(Self) -&gt; Bytes</pre>
+            <p class="decl-doc">Return the accumulated bytes.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl ByteSink for BufferSink</pre>
+            </div>
+          </div>
+          <div class="decl">
             <span class="decl-kind">struct</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub(all) struct CsvOptions {
@@ -2346,6 +2638,146 @@
             <div>
               <pre class="decl-sig" data-nocheck>pub fn CsvOptions::resolve(config? : Self, delimiter? : Char, has_header? : Bool, null_values? : Array[String], wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</pre>
             <p class="decl-doc">Resolve a base `CsvOptions` against flat overrides using `@moonknob` precedence.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct ParquetColumnStats {
+  name : String
+  dtype : @col.DType
+  num_values : Int64
+  null_count : Int64
+  min : @col.Scalar?
+  max : @col.Scalar?
+  file_offset : Int64
+  data_page_offset : Int64
+  dictionary_page_offset : Int64?
+  total_compressed_size : Int64
+  total_uncompressed_size : Int64
+  codec : ParquetCompression
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum ParquetCompression {
+  Uncompressed
+  Snappy
+  Gzip
+  Zstd
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct ParquetMeta {
+  version : Int32
+  num_rows : Int64
+  schema : @col.Schema
+  row_groups : Array[ParquetRowGroupMeta]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct ParquetOptions {
+  compression : ParquetCompression
+  row_group_size : Int32
+  dictionary : Bool
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ParquetOptions::new(compression? : ParquetCompression, row_group_size? : Int32, dictionary? : Bool) -&gt; Self</pre>
+            <p class="decl-doc">Create Parquet writer options with sensible defaults.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum ParquetPredicate {
+  Gt(String, @col.Scalar)
+  Ge(String, @col.Scalar)
+  Lt(String, @col.Scalar)
+  Le(String, @col.Scalar)
+  Eq(String, @col.Scalar)
+  And(ParquetPredicate, ParquetPredicate)
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct ParquetRowGroupMeta {
+  num_rows : Int64
+  total_byte_size : Int64
+  columns : Array[ParquetColumnStats]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct StreamFrame {
+  pull_chunks : () -&gt; Array[@col.DataFrame] raise @col.Refused
+  ops : Array[(@col.DataFrame) -&gt; @col.DataFrame raise @col.Refused]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn StreamFrame::collect(Self) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Materialize all transformed chunks into a single `DataFrame`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn StreamFrame::filter(Self, @expr.Expr) -&gt; Self</pre>
+            <p class="decl-doc">Append a chunk-level predicate filter stage.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn StreamFrame::for_each_chunk(Self, (@col.DataFrame) -&gt; Unit raise @col.Refused) -&gt; Unit raise @col.Refused</pre>
+            <p class="decl-doc">Process each transformed chunk with `f`, clearing the transient slot via `defer`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn StreamFrame::from_df(@col.DataFrame, chunk_rows? : Int32) -&gt; Self</pre>
+            <p class="decl-doc">Create a `StreamFrame` over an in-memory `DataFrame` sliced into `chunk_rows` chunks.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn StreamFrame::select(Self, Array[@expr.Expr]) -&gt; Self</pre>
+            <p class="decl-doc">Append a chunk-level column projection stage.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn StreamFrame::with_columns(Self, Array[@expr.Expr]) -&gt; Self</pre>
+            <p class="decl-doc">Append a chunk-level derived-column stage.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">trait</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(open) trait ByteSink {
+  fn write(Self, BytesView) -&gt; Unit raise @col.Refused
+}</pre>
             </div>
           </div>
         </section>
@@ -2407,7 +2839,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/pipe" id="pkg-pipe">
-          <div class="subschedule-head"><h2>moondata/pipe</h2><span class="count">Sub-schedule 07 · 34 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/pipe</h2><span class="count">Sub-schedule 07 · 39 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">let</span>
             <div>
@@ -2452,6 +2884,9 @@
   mut epoch : Int32
   mut batch_index : Int32
   mut cursor : Int32
+  mut fetched_cursor : Int32
+  prefetch_buf : Array[(Int32, B)]
+  mut prefetch_head : Int32
   mut order : Array[Int32]
 }</pre>
             </div>
@@ -2493,7 +2928,7 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T, B] DataLoader::resume_from(Self[T, B], LoaderState) -&gt; Unit raise @col.Refused</pre>
-            <p class="decl-doc">Restore loader to an exact saved mid-epoch `LoaderState`.</p>
+            <p class="decl-doc">Restore loader to an exact saved mid-epoch `LoaderState`. Any unconsumed prefetched batches are discarded so resumed output matches uninterrupted runs.</p>
             </div>
           </div>
           <div class="decl">
@@ -2523,6 +2958,13 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn DataPipe::apply_transform(Self[@col.DataFrame], &amp;FrameTransform) -&gt; Self[@col.DataFrame]</pre>
+            <p class="decl-doc">Apply a `&amp;FrameTransform` to each `DataFrame` flowing through this pipe.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::cache(Self[T], limit? : Int32) -&gt; Self[T]</pre>
             <p class="decl-doc">Enable lazy memoization of pipeline output up to `limit` items (`0` = unbounded).</p>
             </div>
@@ -2531,6 +2973,13 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::collect(Self[T]) -&gt; Array[T] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::concat(Self[T], Self[T]) -&gt; Self[T]</pre>
+            <p class="decl-doc">Concatenate all elements of `self` followed by all elements of `other`.</p>
             </div>
           </div>
           <div class="decl">
@@ -2587,7 +3036,21 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::interleave(Self[T], Self[T]) -&gt; Self[T]</pre>
+            <p class="decl-doc">Alternate elements from `self` and `other`, appending any remaining tail.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn[T, U] DataPipe::map(Self[T], (T) -&gt; U raise @col.Refused) -&gt; Self[U]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T, U] DataPipe::map_batch(Self[T], Int32, (Array[T]) -&gt; Array[U] raise @col.Refused) -&gt; Self[U]</pre>
+            <p class="decl-doc">Transform items in fixed-size batches of `batch_size`.</p>
             </div>
           </div>
           <div class="decl">
@@ -2614,6 +3077,13 @@
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::window(Self[T], size~ : Int32, stride? : Int32) -&gt; Self[Array[T]]</pre>
             <p class="decl-doc">Sliding window over pipe items with configurable `size` and `stride`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[A, B] DataPipe::zip(Self[A], Self[B]) -&gt; Self[(A, B)]</pre>
+            <p class="decl-doc">Pair elements positionally from `self` and `other`, stopping at the shorter pipe.</p>
             </div>
           </div>
           <div class="decl">
@@ -2658,7 +3128,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata" id="pkg-root">
-          <div class="subschedule-head"><h2>moondata</h2><span class="count">Sub-schedule 08 · 80 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata</h2><span class="count">Sub-schedule 08 · 104 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -2680,6 +3150,12 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn collect_dask(@expr.LazyFrame, chunk_size? : Int32, threads? : Int32, optimize? : Bool) -&gt; @col.DataFrame raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn collect_plan(@expr.LogicalPlan, optimize? : Bool) -&gt; @col.DataFrame raise @col.Refused</pre>
             </div>
           </div>
@@ -2687,6 +3163,12 @@
             <span class="decl-kind">let</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub let default_loader_config : @pipe.LoaderConfig</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">let</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub let default_parquet_options : @io.ParquetOptions</pre>
             </div>
           </div>
           <div class="decl">
@@ -2770,7 +3252,49 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn read_parquet(BytesView, columns? : Array[String], predicate? : @io.ParquetPredicate, limit? : Int32) -&gt; @col.DataFrame raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn read_parquet_meta(BytesView) -&gt; @io.ParquetMeta raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn repeated_stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, n_repeats~ : Int32, seed? : UInt64) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn scan_csv(&amp;@slice.ByteSource, chunk_rows? : Int32, options? : @io.CsvOptions) -&gt; @io.StreamFrame</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn scan_parquet(&amp;@slice.ByteSource, columns? : Array[String], predicate? : @io.ParquetPredicate, limit? : Int32) -&gt; @io.StreamFrame</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn sink_ipc(@io.StreamFrame, &amp;@io.ByteSink, compress? : Bool) -&gt; Int64 raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn sink_ndjson(@io.StreamFrame, &amp;@io.ByteSink) -&gt; Int64 raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn sink_parquet(@io.StreamFrame, &amp;@io.ByteSink, options? : @io.ParquetOptions) -&gt; Int64 raise @col.Refused</pre>
             </div>
           </div>
           <div class="decl">
@@ -2828,6 +3352,12 @@
             </div>
           </div>
           <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn write_parquet(@col.DataFrame, options? : @io.ParquetOptions) -&gt; Bytes</pre>
+            </div>
+          </div>
+          <div class="decl">
             <span class="decl-kind">use</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub using @expr {type AggOp}</pre>
@@ -2842,7 +3372,19 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @expr {type AsofStrategy}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @sample {type BucketByLengthSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type BufferSink}</pre>
             </div>
           </div>
           <div class="decl">
@@ -2890,6 +3432,12 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @exec {type DaskExecutor}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @col {type DataFrame}</pre>
             </div>
           </div>
@@ -2915,6 +3463,18 @@
             <span class="decl-kind">use</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub using @sample {type DistributedSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @expr {type DtOp}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @expr {type DtUnit}</pre>
             </div>
           </div>
           <div class="decl">
@@ -2993,6 +3553,42 @@
             <span class="decl-kind">use</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub using @expr {type LogicalPlan}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type ParquetColumnStats}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type ParquetCompression}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type ParquetMeta}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type ParquetOptions}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type ParquetPredicate}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type ParquetRowGroupMeta}</pre>
             </div>
           </div>
           <div class="decl">
@@ -3082,7 +3678,19 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @expr {type StrOp}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @sample {type StratifiedBatchSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type StreamFrame}</pre>
             </div>
           </div>
           <div class="decl">
@@ -3125,6 +3733,12 @@
             <span class="decl-kind">use</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub using @exec {trait BlockExecutor}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {trait ByteSink}</pre>
             </div>
           </div>
           <div class="decl">
@@ -3446,7 +4060,7 @@
 
   <footer class="colophon">
     <div>
-      <span>moondata · v0.3.1 · Apache-2.0</span><br />
+      <span>moondata · v0.3.2 · Apache-2.0</span><br />
       <span class="set" data-en="Set in Bodoni Moda, Newsreader and IBM Plex Mono" data-zh="字体：Bodoni Moda、Newsreader、IBM Plex Mono">Set in Bodoni Moda, Newsreader and IBM Plex Mono</span>
     </div>
     <div class="colophon-links">

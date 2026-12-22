@@ -31,6 +31,75 @@ pub impl BlockExecutor for SequentialExecutor with fn run_blocks(
 }
 
 ///|
+/// Morsel-driven parallel block executor backed by `@moondask/tbb`.
+pub struct DaskExecutor {
+  chunk_size : Int32
+  threads : Int32
+}
+
+///|
+pub fn DaskExecutor::new(
+  chunk_size~ : Int32 = 4096,
+  threads~ : Int32 = 4,
+) -> DaskExecutor {
+  {
+    chunk_size: if chunk_size < 1 {
+      1
+    } else {
+      chunk_size
+    },
+    threads: if threads < 1 {
+      1
+    } else {
+      threads
+    },
+  }
+}
+
+///|
+pub impl BlockExecutor for DaskExecutor with fn run_blocks(
+  self,
+  blocks : Array[@col.DataFrame],
+  op : (@col.DataFrame) -> @col.DataFrame raise @col.Refused,
+) -> Array[@col.DataFrame] raise @col.Refused {
+  let n = blocks.length()
+  if n == 0 {
+    return []
+  }
+  let slots : Array[@col.DataFrame?] = Array::make(n, None)
+  let errs : Array[@col.Refused?] = Array::make(n, None)
+  let grain = {
+    let g = (n + self.threads - 1) / self.threads
+    if g < 1 {
+      1
+    } else {
+      g
+    }
+  }
+  @tbb.parallel_for(0, n, grain~, fn(lo, hi) {
+    for i = lo; i < hi; i = i + 1 {
+      try {
+        slots[i] = Some(op(blocks[i]))
+      } catch {
+        err => errs[i] = Some(err)
+      }
+    }
+  })
+  let out : Array[@col.DataFrame] = Array(capacity=n)
+  for i = 0; i < n; i = i + 1 {
+    match errs[i] {
+      Some(err) => raise err
+      None => ()
+    }
+    match slots[i] {
+      Some(df) => out.push(df)
+      None => raise @col.Broken("dask executor slot missing at block \{i}")
+    }
+  }
+  out
+}
+
+///|
 fn composite_key(
   df : @col.DataFrame,
   cols : Array[String],
@@ -306,6 +375,9 @@ fn exec_join(
   how : @expr.JoinHow,
   suffix : String,
 ) -> @col.DataFrame raise @col.Refused {
+  if how == Cross {
+    return exec_cross_join(left, right, suffix)
+  }
   if left_on.length() != right_on.length() || left_on.is_empty() {
     raise @col.ShapeMismatch(
       "join key column counts must match and be non-empty",
@@ -379,6 +451,7 @@ fn exec_join(
             }
           None => ()
         }
+      Cross => ()
     }
   }
 
@@ -581,6 +654,26 @@ pub fn collect_plan(
         how,
         suffix,
       )
+    JoinAsof(
+      left~,
+      right~,
+      left_on~,
+      right_on~,
+      by~,
+      strategy~,
+      tolerance~,
+      suffix~,
+    ) =>
+      exec_join_asof(
+        collect_plan(left, optimize=false),
+        collect_plan(right, optimize=false),
+        left_on,
+        right_on,
+        by,
+        strategy,
+        tolerance,
+        suffix,
+      )
     PivotWider(input~, index~, columns~, values~, agg~) =>
       exec_pivot_wider(
         collect_plan(input, optimize=false),
@@ -670,4 +763,184 @@ pub fn collect_chunked(
 ) -> @col.DataFrame raise @col.Refused {
   let opt = @expr.optimize(lf.plan())
   collect_chunked_plan(opt, chunk_size, executor)
+}
+
+///|
+fn vstack_all(
+  blocks : Array[@col.DataFrame],
+) -> @col.DataFrame raise @col.Refused {
+  let mut acc = @col.DataFrame::empty()
+  for b in blocks {
+    acc = acc.vstack(b)
+  }
+  acc
+}
+
+///|
+fn exec_group_by_dask(
+  df : @col.DataFrame,
+  keys : Array[String],
+  aggs : Array[@expr.Expr],
+  executor : DaskExecutor,
+) -> @col.DataFrame raise @col.Refused {
+  if df.height() <= executor.chunk_size || keys.is_empty() {
+    return exec_group_by(df, keys, aggs)
+  }
+  // Partition rows preserving first-seen key order, then aggregate each group in parallel.
+  for k in keys {
+    ignore(df.column(k))
+  }
+  let groups : Map[String, Array[Int32]] = Map([])
+  let order : Array[String] = []
+  for r in 0..<df.height() {
+    let (key, _) = composite_key(df, keys, r)
+    match groups.get(key) {
+      Some(rows) => rows.push(r)
+      None => {
+        groups[key] = [r]
+        order.push(key)
+      }
+    }
+  }
+  let sub_frames : Array[@col.DataFrame] = Array(capacity=order.length())
+  for key in order {
+    sub_frames.push(df.take(groups.get(key).unwrap()))
+  }
+  let parts = BlockExecutor::run_blocks(executor, sub_frames, sub => {
+    exec_group_by(sub, keys, aggs)
+  })
+  vstack_all(parts)
+}
+
+///|
+fn collect_dask_plan(
+  plan : @expr.LogicalPlan,
+  executor : DaskExecutor,
+) -> @col.DataFrame raise @col.Refused {
+  match plan {
+    Scan(df~, projection~) =>
+      match projection {
+        Some(cols) => df.select_cols(cols)
+        None => df
+      }
+    Filter(input~, predicate~) => {
+      let base = collect_dask_plan(input, executor)
+      if base.height() == 0 {
+        return base
+      }
+      let blocks = split_blocks(base, executor.chunk_size)
+      vstack_all(
+        BlockExecutor::run_blocks(executor, blocks, b => {
+          exec_filter(b, predicate)
+        }),
+      )
+    }
+    Project(input~, exprs~) => {
+      let base = collect_dask_plan(input, executor)
+      if base.height() == 0 {
+        return exec_project(base, exprs)
+      }
+      let blocks = split_blocks(base, executor.chunk_size)
+      vstack_all(
+        BlockExecutor::run_blocks(executor, blocks, b => exec_project(b, exprs)),
+      )
+    }
+    WithColumns(input~, exprs~) => {
+      let base = collect_dask_plan(input, executor)
+      if base.height() == 0 {
+        return exec_with_columns(base, exprs)
+      }
+      let has_window = exprs.any(fn(e) {
+        match e {
+          @expr.RollingMean(_, _)
+          | @expr.RollingSum(_, _)
+          | @expr.Shift(_, _)
+          | @expr.Rank(_)
+          | @expr.Over(_, _)
+          | @expr.Agg(_, _) => true
+          _ => false
+        }
+      })
+      if has_window {
+        exec_with_columns(base, exprs)
+      } else {
+        let blocks = split_blocks(base, executor.chunk_size)
+        vstack_all(
+          BlockExecutor::run_blocks(executor, blocks, b => {
+            exec_with_columns(b, exprs)
+          }),
+        )
+      }
+    }
+    GroupBy(input~, keys~, aggs~) =>
+      exec_group_by_dask(
+        collect_dask_plan(input, executor),
+        keys,
+        aggs,
+        executor,
+      )
+    Join(left~, right~, left_on~, right_on~, how~, suffix~) =>
+      exec_join(
+        collect_dask_plan(left, executor),
+        collect_dask_plan(right, executor),
+        left_on,
+        right_on,
+        how,
+        suffix,
+      )
+    JoinAsof(
+      left~,
+      right~,
+      left_on~,
+      right_on~,
+      by~,
+      strategy~,
+      tolerance~,
+      suffix~,
+    ) =>
+      exec_join_asof(
+        collect_dask_plan(left, executor),
+        collect_dask_plan(right, executor),
+        left_on,
+        right_on,
+        by,
+        strategy,
+        tolerance,
+        suffix,
+      )
+    Sort(input~, keys~) => exec_sort(collect_dask_plan(input, executor), keys)
+    Limit(input~, count~) => collect_dask_plan(input, executor).head(count)
+    Distinct(input~, subset~) =>
+      exec_distinct(collect_dask_plan(input, executor), subset)
+    DropNulls(input~, subset~) =>
+      exec_drop_nulls(collect_dask_plan(input, executor), subset)
+    PivotWider(input~, index~, columns~, values~, agg~) =>
+      exec_pivot_wider(
+        collect_dask_plan(input, executor),
+        index,
+        columns,
+        values,
+        agg,
+      )
+    PivotLonger(input~, id_cols~, value_cols~, var_name~, val_name~) =>
+      exec_pivot_longer(
+        collect_dask_plan(input, executor),
+        id_cols,
+        value_cols,
+        var_name,
+        val_name,
+      )
+  }
+}
+
+///|
+/// Execute a `LazyFrame` in parallel morsels via `DaskExecutor`.
+pub fn collect_dask(
+  lf : @expr.LazyFrame,
+  chunk_size~ : Int32 = 4096,
+  threads~ : Int32 = 4,
+  optimize~ : Bool = true,
+) -> @col.DataFrame raise @col.Refused {
+  let target = if optimize { @expr.optimize(lf.plan()) } else { lf.plan() }
+  collect_dask_plan(target, DaskExecutor::new(chunk_size~, threads~))
 }

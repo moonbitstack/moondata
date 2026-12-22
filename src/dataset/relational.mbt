@@ -95,6 +95,7 @@ pub fn RelationalDataset::new(
 }
 
 ///|
+#alias("_[_]")
 pub fn RelationalDataset::table(
   self : RelationalDataset,
   name : String,

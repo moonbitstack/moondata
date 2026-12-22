@@ -270,6 +270,33 @@ pub fn DataFrame::to_pretty_string(self : DataFrame) -> String {
 }
 
 ///|
+/// Return a contiguous `@moonvec.NDArray` view of non-null floating columns.
+/// For a single column delegates to `Series::as_ndarray_view` (1D); for multiple
+/// non-null numeric columns returns a 2D `[rows, cols]` array.
+pub fn DataFrame::as_ndarray_view(
+  self : DataFrame,
+  cols? : Array[String],
+) -> @moonvec.NDArray raise Refused {
+  let picked : Array[Series] = match cols {
+    Some(names) => {
+      let arr : Array[Series] = []
+      for n in names {
+        arr.push(self.column(n))
+      }
+      arr
+    }
+    None => self.cols
+  }
+  if picked.is_empty() {
+    raise ShapeMismatch("cannot view empty DataFrame columns as NDArray")
+  }
+  if picked.length() == 1 {
+    return picked[0].as_ndarray_view()
+  }
+  self.to_ndarray(cols?)
+}
+
+///|
 /// Convert numeric columns of this `DataFrame` into a 2D `@moonvec.NDArray` of shape `[rows, cols]`.
 pub fn DataFrame::to_ndarray(
   self : DataFrame,

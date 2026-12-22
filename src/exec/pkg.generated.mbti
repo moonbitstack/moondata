@@ -11,6 +11,8 @@ pub fn collect(@expr.LazyFrame, optimize? : Bool) -> @col.DataFrame raise @col.R
 
 pub fn collect_chunked(@expr.LazyFrame, chunk_size~ : Int32, executor? : &BlockExecutor) -> @col.DataFrame raise @col.Refused
 
+pub fn collect_dask(@expr.LazyFrame, chunk_size? : Int32, threads? : Int32, optimize? : Bool) -> @col.DataFrame raise @col.Refused
+
 pub fn collect_plan(@expr.LogicalPlan, optimize? : Bool) -> @col.DataFrame raise @col.Refused
 
 pub fn eval_agg(@col.DataFrame, @expr.Expr) -> @col.Scalar raise @col.Refused
@@ -20,6 +22,13 @@ pub fn eval_expr(@col.DataFrame, @expr.Expr) -> @col.Series raise @col.Refused
 // Errors
 
 // Types and methods
+pub struct DaskExecutor {
+  chunk_size : Int32
+  threads : Int32
+}
+pub fn DaskExecutor::new(chunk_size? : Int32, threads? : Int32) -> Self
+pub impl BlockExecutor for DaskExecutor
+
 pub struct SequentialExecutor {
 }
 pub fn SequentialExecutor::new() -> Self

@@ -10,6 +10,7 @@ import {
   "moonbitstack/moondata/pipe",
   "moonbitstack/moondata/sample",
   "moonbitstack/moondata/split",
+  "moonbitstack/moonvar/slice",
 }
 
 // Values
@@ -19,9 +20,13 @@ pub fn collect(@expr.LazyFrame, optimize? : Bool) -> @col.DataFrame raise @col.R
 
 pub fn collect_chunked(@expr.LazyFrame, chunk_size~ : Int32, executor? : &@exec.BlockExecutor) -> @col.DataFrame raise @col.Refused
 
+pub fn collect_dask(@expr.LazyFrame, chunk_size? : Int32, threads? : Int32, optimize? : Bool) -> @col.DataFrame raise @col.Refused
+
 pub fn collect_plan(@expr.LogicalPlan, optimize? : Bool) -> @col.DataFrame raise @col.Refused
 
 pub let default_loader_config : @pipe.LoaderConfig
+
+pub let default_parquet_options : @io.ParquetOptions
 
 pub fn group_k_fold(ArrayView[Int32], n_splits~ : Int32) -> Array[@split.FoldSplit] raise @col.Refused
 
@@ -49,7 +54,21 @@ pub fn read_json(StringView) -> @col.DataFrame raise @col.Refused
 
 pub fn read_ndjson(StringView) -> @col.DataFrame raise @col.Refused
 
+pub fn read_parquet(BytesView, columns? : Array[String], predicate? : @io.ParquetPredicate, limit? : Int32) -> @col.DataFrame raise @col.Refused
+
+pub fn read_parquet_meta(BytesView) -> @io.ParquetMeta raise @col.Refused
+
 pub fn repeated_stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, n_repeats~ : Int32, seed? : UInt64) -> Array[@split.FoldSplit] raise @col.Refused
+
+pub fn scan_csv(&@slice.ByteSource, chunk_rows? : Int32, options? : @io.CsvOptions) -> @io.StreamFrame
+
+pub fn scan_parquet(&@slice.ByteSource, columns? : Array[String], predicate? : @io.ParquetPredicate, limit? : Int32) -> @io.StreamFrame
+
+pub fn sink_ipc(@io.StreamFrame, &@io.ByteSink, compress? : Bool) -> Int64 raise @col.Refused
+
+pub fn sink_ndjson(@io.StreamFrame, &@io.ByteSink) -> Int64 raise @col.Refused
+
+pub fn sink_parquet(@io.StreamFrame, &@io.ByteSink, options? : @io.ParquetOptions) -> Int64 raise @col.Refused
 
 pub fn stratified_group_k_fold(ArrayView[Int32], ArrayView[Int32], n_splits~ : Int32, seed? : UInt64) -> Array[@split.FoldSplit] raise @col.Refused
 
@@ -69,6 +88,8 @@ pub fn write_json(@col.DataFrame) -> String
 
 pub fn write_ndjson(@col.DataFrame) -> String
 
+pub fn write_parquet(@col.DataFrame, options? : @io.ParquetOptions) -> Bytes
+
 // Errors
 
 // Types and methods
@@ -78,7 +99,11 @@ pub using @expr {type AggOp}
 
 pub using @dataset {type ArrayDataset}
 
+pub using @expr {type AsofStrategy}
+
 pub using @sample {type BucketByLengthSampler}
+
+pub using @io {type BufferSink}
 
 pub using @dataset {type CaseDataset}
 
@@ -94,6 +119,8 @@ pub using @io {type CsvOptions}
 
 pub using @col {type DType}
 
+pub using @exec {type DaskExecutor}
+
 pub using @col {type DataFrame}
 
 pub using @pipe {type DataLoader}
@@ -103,6 +130,10 @@ pub using @pipe {type DataPipe}
 pub using @dataset {type Dataset}
 
 pub using @sample {type DistributedSampler}
+
+pub using @expr {type DtOp}
+
+pub using @expr {type DtUnit}
 
 pub using @sample {type EpisodicSampler}
 
@@ -129,6 +160,18 @@ pub using @pipe {type LoaderConfig}
 pub using @pipe {type LoaderState}
 
 pub using @expr {type LogicalPlan}
+
+pub using @io {type ParquetColumnStats}
+
+pub using @io {type ParquetCompression}
+
+pub using @io {type ParquetMeta}
+
+pub using @io {type ParquetOptions}
+
+pub using @io {type ParquetPredicate}
+
+pub using @io {type ParquetRowGroupMeta}
 
 pub using @dataset {type PreferencePair}
 
@@ -158,7 +201,11 @@ pub using @expr {type SortKey}
 
 pub using @dataset {type StorageDataset}
 
+pub using @expr {type StrOp}
+
 pub using @sample {type StratifiedBatchSampler}
+
+pub using @io {type StreamFrame}
 
 pub using @dataset {type SubsetDataset}
 
@@ -173,6 +220,8 @@ pub using @sample {type WeightedRandomSampler}
 pub using @sample {trait BatchSampler}
 
 pub using @exec {trait BlockExecutor}
+
+pub using @io {trait ByteSink}
 
 pub using @pipe {trait FrameTransform}
 

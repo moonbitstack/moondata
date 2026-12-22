@@ -60,6 +60,9 @@ pub fn fold_expr(expr : Expr) -> Expr {
     Shift(inner, off) => Shift(fold_expr(inner), off)
     Rank(inner) => Rank(fold_expr(inner))
     Over(inner, part) => Over(fold_expr(inner), part)
+    StrApply(op, inner) => StrApply(op, fold_expr(inner))
+    DtApply(op, inner) => DtApply(op, fold_expr(inner))
+    DtDiff(l, r, unit) => DtDiff(fold_expr(l), fold_expr(r), unit)
   }
 }
 
@@ -69,9 +72,13 @@ fn expr_contains_window(expr : Expr) -> Bool {
     Col(_) | Lit(_) => false
     RollingMean(_, _) | RollingSum(_, _) | Shift(_, _) | Rank(_) | Over(_, _) =>
       true
-    Unary(_, inner) | Cast(inner, _) | Alias(inner, _) | Agg(_, inner) =>
-      expr_contains_window(inner)
-    Binary(_, l, r) | FillNull(l, r) =>
+    Unary(_, inner)
+    | Cast(inner, _)
+    | Alias(inner, _)
+    | Agg(_, inner)
+    | StrApply(_, inner)
+    | DtApply(_, inner) => expr_contains_window(inner)
+    Binary(_, l, r) | FillNull(l, r) | DtDiff(l, r, _) =>
       expr_contains_window(l) || expr_contains_window(r)
     When(cond~, then_expr~, otherwise_expr~) =>
       expr_contains_window(cond) ||
@@ -166,6 +173,26 @@ fn push_filters(plan : LogicalPlan) -> LogicalPlan {
         left_on~,
         right_on~,
         how~,
+        suffix~,
+      )
+    JoinAsof(
+      left~,
+      right~,
+      left_on~,
+      right_on~,
+      by~,
+      strategy~,
+      tolerance~,
+      suffix~,
+    ) =>
+      JoinAsof(
+        left=push_filters(left),
+        right=push_filters(right),
+        left_on~,
+        right_on~,
+        by~,
+        strategy~,
+        tolerance~,
         suffix~,
       )
     PivotWider(input~, index~, columns~, values~, agg~) =>
@@ -308,6 +335,26 @@ fn prune_scan(plan : LogicalPlan, needed : Array[String]?) -> LogicalPlan {
         how~,
         suffix~,
       )
+    JoinAsof(
+      left~,
+      right~,
+      left_on~,
+      right_on~,
+      by~,
+      strategy~,
+      tolerance~,
+      suffix~,
+    ) =>
+      JoinAsof(
+        left=prune_scan(left, None),
+        right=prune_scan(right, None),
+        left_on~,
+        right_on~,
+        by~,
+        strategy~,
+        tolerance~,
+        suffix~,
+      )
     PivotWider(input~, index~, columns~, values~, agg~) => {
       let req = index.copy()
       add_unique(req, columns)
@@ -401,6 +448,20 @@ fn explain_into(plan : LogicalPlan, depth : Int32, sb : StringBuilder) -> Unit {
       sb
       ..write_string(
         "Join[left=(\{left_on.join(", ")}), right=(\{right_on.join(", ")})]",
+      )
+      .write_char('\n')
+      explain_into(left, depth + 1, sb)
+      explain_into(right, depth + 1, sb)
+    }
+    JoinAsof(left~, right~, left_on~, right_on~, by~, strategy~, ..) => {
+      let stag = match strategy {
+        Backward => "Backward"
+        Forward => "Forward"
+        Nearest => "Nearest"
+      }
+      sb
+      ..write_string(
+        "JoinAsof[left=\{left_on}, right=\{right_on}, by=(\{by.join(", ")}), strategy=\{stag}]",
       )
       .write_char('\n')
       explain_into(left, depth + 1, sb)

@@ -170,6 +170,7 @@ pub fn RelationalDataset::fingerprint(Self) -> String
 pub fn RelationalDataset::fork(Self) -> Self
 pub fn RelationalDataset::new(Map[String, @col.DataFrame], Array[RelationEdge]) -> Self raise @col.Refused
 pub fn RelationalDataset::relations(Self) -> Array[RelationEdge]
+#alias("_[_]")
 pub fn RelationalDataset::table(Self, String) -> @col.DataFrame raise @col.Refused
 pub fn RelationalDataset::table_names(Self) -> Array[String]
 pub fn RelationalDataset::topo_order(Self) -> Array[String]

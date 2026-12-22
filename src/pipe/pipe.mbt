@@ -287,6 +287,132 @@ pub fn[T] DataPipe::collect(self : DataPipe[T]) -> Array[T] raise @col.Refused {
 }
 
 ///|
+/// Transform items in fixed-size batches of `batch_size`.
+pub fn[T, U] DataPipe::map_batch(
+  self : DataPipe[T],
+  batch_size : Int32,
+  f : (Array[T]) -> Array[U] raise @col.Refused,
+) -> DataPipe[U] {
+  let pull = fn() -> Array[U] raise @col.Refused {
+    if batch_size <= 0 {
+      raise @col.Malformed(
+        "map_batch batch_size must be positive, got \{batch_size}",
+      )
+    }
+    let xs = self.materialize_raw()
+    let out : Array[U] = []
+    let mut off = 0
+    while off < xs.length() {
+      let end = if off + batch_size < xs.length() {
+        off + batch_size
+      } else {
+        xs.length()
+      }
+      let batch : Array[T] = Array(capacity=end - off)
+      for i = off; i < end; i = i + 1 {
+        batch.push(xs[i])
+      }
+      for y in f(batch) {
+        out.push(y)
+      }
+      off = end
+    }
+    out
+  }
+  { pull, cached: None, cache_limit: -1, is_ephemeral: self.is_ephemeral, }
+}
+
+///|
+/// Apply a `&FrameTransform` to each `DataFrame` flowing through this pipe.
+pub fn DataPipe::apply_transform(
+  self : DataPipe[@col.DataFrame],
+  transform : &FrameTransform,
+) -> DataPipe[@col.DataFrame] {
+  self.map(df => transform.transform_frame(df))
+}
+
+///|
+/// Pair elements positionally from `self` and `other`, stopping at the shorter pipe.
+pub fn[A, B] DataPipe::zip(
+  self : DataPipe[A],
+  other : DataPipe[B],
+) -> DataPipe[(A, B)] {
+  let pull = fn() -> Array[(A, B)] raise @col.Refused {
+    let xs = self.materialize_raw()
+    let ys = other.materialize_raw()
+    let n = if xs.length() < ys.length() { xs.length() } else { ys.length() }
+    let out : Array[(A, B)] = Array(capacity=n)
+    for i = 0; i < n; i = i + 1 {
+      out.push((xs[i], ys[i]))
+    }
+    out
+  }
+  {
+    pull,
+    cached: None,
+    cache_limit: -1,
+    is_ephemeral: self.is_ephemeral || other.is_ephemeral,
+  }
+}
+
+///|
+/// Concatenate all elements of `self` followed by all elements of `other`.
+pub fn[T] DataPipe::concat(
+  self : DataPipe[T],
+  other : DataPipe[T],
+) -> DataPipe[T] {
+  let pull = fn() -> Array[T] raise @col.Refused {
+    let xs = self.materialize_raw()
+    let ys = other.materialize_raw()
+    let out : Array[T] = Array(capacity=xs.length() + ys.length())
+    for x in xs {
+      out.push(x)
+    }
+    for y in ys {
+      out.push(y)
+    }
+    out
+  }
+  {
+    pull,
+    cached: None,
+    cache_limit: -1,
+    is_ephemeral: self.is_ephemeral || other.is_ephemeral,
+  }
+}
+
+///|
+/// Alternate elements from `self` and `other`, appending any remaining tail.
+pub fn[T] DataPipe::interleave(
+  self : DataPipe[T],
+  other : DataPipe[T],
+) -> DataPipe[T] {
+  let pull = fn() -> Array[T] raise @col.Refused {
+    let xs = self.materialize_raw()
+    let ys = other.materialize_raw()
+    let nx = xs.length()
+    let ny = ys.length()
+    let out : Array[T] = Array(capacity=nx + ny)
+    let limit = if nx > ny { nx } else { ny }
+    for i = 0; i < limit; i = i + 1 {
+      if i < nx {
+        out.push(xs[i])
+      }
+      if i < ny {
+        out.push(ys[i])
+      }
+    }
+    out
+  }
+  {
+    pull,
+    cached: None,
+    cache_limit: -1,
+    is_ephemeral: self.is_ephemeral || other.is_ephemeral,
+  }
+}
+
+///|
 /// Consume items one by one while clearing each transient slot via `defer`.
 pub fn[T] DataPipe::for_each_releasing(
   self : DataPipe[T],

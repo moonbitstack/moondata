@@ -12,11 +12,15 @@ pub using @col {
 ///|
 pub using @expr {
   type AggOp,
+  type AsofStrategy,
+  type DtOp,
+  type DtUnit,
   type Expr,
   type JoinHow,
   type LazyFrame,
   type LogicalPlan,
   type SortKey,
+  type StrOp,
   col,
   lit_bool,
   lit_f64,
@@ -29,23 +33,43 @@ pub using @expr {
 ///|
 pub using @exec {
   trait BlockExecutor,
+  type DaskExecutor,
   type SequentialExecutor,
   collect,
   collect_chunked,
+  collect_dask,
   collect_plan,
 }
 
 ///|
 pub using @io {
+  trait ByteSink,
+  type BufferSink,
   type CsvOptions,
+  type ParquetColumnStats,
+  type ParquetCompression,
+  type ParquetMeta,
+  type ParquetOptions,
+  type ParquetPredicate,
+  type ParquetRowGroupMeta,
+  type StreamFrame,
+  default_parquet_options,
   read_csv,
   read_ipc,
   read_json,
   read_ndjson,
+  read_parquet,
+  read_parquet_meta,
+  scan_csv,
+  scan_parquet,
+  sink_ipc,
+  sink_ndjson,
+  sink_parquet,
   write_csv,
   write_ipc,
   write_json,
   write_ndjson,
+  write_parquet,
 }
 
 ///|

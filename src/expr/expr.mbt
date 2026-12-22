@@ -57,6 +57,9 @@ pub(all) enum Expr {
   Shift(Expr, Int32)
   Rank(Expr)
   Over(Expr, Array[String])
+  StrApply(StrOp, Expr)
+  DtApply(DtOp, Expr)
+  DtDiff(Expr, Expr, DtUnit)
 }
 
 ///|
@@ -281,6 +284,9 @@ pub fn output_name(expr : Expr) -> String {
     Shift(inner, _) => output_name(inner)
     Rank(inner) => output_name(inner)
     Over(inner, _) => output_name(inner)
+    StrApply(_, inner) => output_name(inner)
+    DtApply(_, inner) => output_name(inner)
+    DtDiff(left, _, _) => output_name(left)
   }
 }
 
@@ -304,8 +310,10 @@ fn collect_cols(
     | RollingMean(inner, _)
     | RollingSum(inner, _)
     | Shift(inner, _)
-    | Rank(inner) => collect_cols(inner, seen, out)
-    Binary(_, left, right) | FillNull(left, right) => {
+    | Rank(inner)
+    | StrApply(_, inner)
+    | DtApply(_, inner) => collect_cols(inner, seen, out)
+    Binary(_, left, right) | FillNull(left, right) | DtDiff(left, right, _) => {
       collect_cols(left, seen, out)
       collect_cols(right, seen, out)
     }

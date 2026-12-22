@@ -48,6 +48,13 @@ pub(all) enum AggOp {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) enum AsofStrategy {
+  Backward
+  Forward
+  Nearest
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum BinOp {
   Add
   Sub
@@ -61,6 +68,27 @@ pub(all) enum BinOp {
   Ge
   And
   Or
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DtOp {
+  Year
+  Month
+  Day
+  Hour
+  Weekday
+  Truncate(DtUnit)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DtUnit {
+  Year
+  Month
+  Day
+  Hour
+  Minute
+  Second
+  Millisecond
 }
 
 #derive(Eq, @debug.Debug)
@@ -79,6 +107,9 @@ pub(all) enum Expr {
   Shift(Expr, Int32)
   Rank(Expr)
   Over(Expr, Array[String])
+  StrApply(StrOp, Expr)
+  DtApply(DtOp, Expr)
+  DtDiff(Expr, Expr, DtUnit)
 }
 pub fn Expr::abs(Self) -> Self
 pub fn Expr::add(Self, Self) -> Self
@@ -87,6 +118,13 @@ pub fn Expr::and_(Self, Self) -> Self
 pub fn Expr::cast(Self, @col.DType) -> Self
 pub fn Expr::count(Self) -> Self
 pub fn Expr::div(Self, Self) -> Self
+pub fn Expr::dt_day(Self) -> Self
+pub fn Expr::dt_diff(Self, Self, unit? : DtUnit) -> Self
+pub fn Expr::dt_hour(Self) -> Self
+pub fn Expr::dt_month(Self) -> Self
+pub fn Expr::dt_truncate(Self, DtUnit) -> Self
+pub fn Expr::dt_weekday(Self) -> Self
+pub fn Expr::dt_year(Self) -> Self
 pub fn Expr::eq(Self, Self) -> Self
 pub fn Expr::fill_null(Self, Self) -> Self
 pub fn Expr::first(Self) -> Self
@@ -112,6 +150,12 @@ pub fn Expr::rolling_mean(Self, Int32) -> Self
 pub fn Expr::rolling_sum(Self, Int32) -> Self
 pub fn Expr::shift(Self, Int32) -> Self
 pub fn Expr::std(Self) -> Self
+pub fn Expr::str_contains(Self, String) -> Self
+pub fn Expr::str_ends_with(Self, String) -> Self
+pub fn Expr::str_len(Self) -> Self
+pub fn Expr::str_replace(Self, String, String) -> Self
+pub fn Expr::str_slice(Self, Int32, end? : Int32) -> Self
+pub fn Expr::str_starts_with(Self, String) -> Self
 pub fn Expr::sub(Self, Self) -> Self
 pub fn Expr::sum(Self) -> Self
 
@@ -123,6 +167,7 @@ pub(all) enum JoinHow {
   Full
   Semi
   Anti
+  Cross
 }
 
 #derive(Eq, @debug.Debug)
@@ -137,6 +182,7 @@ pub fn LazyFrame::filter(Self, Expr) -> Self
 pub fn LazyFrame::from_df(@col.DataFrame) -> Self
 pub fn LazyFrame::group_by_agg(Self, Array[String], Array[Expr]) -> Self
 pub fn LazyFrame::join(Self, Self, left_on~ : Array[String], right_on~ : Array[String], how? : JoinHow, suffix? : String) -> Self
+pub fn LazyFrame::join_asof(Self, Self, left_on~ : String, right_on~ : String, by? : Array[String], strategy? : AsofStrategy, tolerance? : Int64, suffix? : String) -> Self
 pub fn LazyFrame::limit(Self, Int32) -> Self
 pub fn LazyFrame::melt(Self, id_cols~ : Array[String], value_cols~ : Array[String], var_name? : String, val_name? : String) -> Self
 pub fn LazyFrame::mutate(Self, Array[Expr]) -> Self
@@ -160,6 +206,7 @@ pub(all) enum LogicalPlan {
   DropNulls(input~ : LogicalPlan, subset~ : Array[String]?)
   GroupBy(input~ : LogicalPlan, keys~ : Array[String], aggs~ : Array[Expr])
   Join(left~ : LogicalPlan, right~ : LogicalPlan, left_on~ : Array[String], right_on~ : Array[String], how~ : JoinHow, suffix~ : String)
+  JoinAsof(left~ : LogicalPlan, right~ : LogicalPlan, left_on~ : String, right_on~ : String, by~ : Array[String], strategy~ : AsofStrategy, tolerance~ : Int64?, suffix~ : String)
   PivotWider(input~ : LogicalPlan, index~ : Array[String], columns~ : String, values~ : String, agg~ : AggOp)
   PivotLonger(input~ : LogicalPlan, id_cols~ : Array[String], value_cols~ : Array[String], var_name~ : String, val_name~ : String)
 }
@@ -171,6 +218,16 @@ pub(all) struct SortKey {
 }
 pub fn SortKey::asc(String) -> Self
 pub fn SortKey::desc(String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum StrOp {
+  Contains(String)
+  StartsWith(String)
+  EndsWith(String)
+  Replace(String, String)
+  Len
+  Slice(Int32, Int32?)
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum UnaryOp {

@@ -46,6 +46,7 @@ pub struct DataFrame {
   cols : Array[Series]
   rows : Int32
 }
+pub fn DataFrame::as_ndarray_view(Self, cols? : Array[String]) -> @moonvec.NDArray raise Refused
 #alias("_[_]")
 pub fn DataFrame::column(Self, String) -> Series raise Refused
 pub fn DataFrame::column_names(Self) -> Array[String]
@@ -121,6 +122,7 @@ pub struct Series {
   valid : Array[Bool]
   // private fields
 }
+pub fn Series::as_ndarray_view(Self) -> @moonvec.NDArray raise Refused
 pub fn Series::cast(Self, DType) -> Self raise Refused
 pub fn Series::count(Self) -> Int32
 pub fn Series::drop_nulls(Self) -> Self

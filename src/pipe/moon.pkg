@@ -3,6 +3,7 @@ import {
   "moonbitstack/moondata/col",
   "moonbitstack/moondata/dataset",
   "moonbitstack/moondata/sample",
+  "moonbitstack/moondask/tbb",
   "moonbitstack/moonrand/key",
   "moonbitstack/moonknob",
 }

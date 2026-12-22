@@ -32,6 +32,9 @@ pub struct DataLoader[T, B] {
   mut epoch : Int32
   mut batch_index : Int32
   mut cursor : Int32
+  mut fetched_cursor : Int32
+  prefetch_buf : Array[(Int32, B)]
+  mut prefetch_head : Int32
   mut order : Array[Int32]
 }
 pub fn[T, B] DataLoader::collect_epoch(Self[T, B]) -> Array[B] raise @col.Refused
@@ -49,8 +52,10 @@ pub struct DataPipe[T] {
   cache_limit : Int32
   is_ephemeral : Bool
 }
+pub fn DataPipe::apply_transform(Self[@col.DataFrame], &FrameTransform) -> Self[@col.DataFrame]
 pub fn[T] DataPipe::cache(Self[T], limit? : Int32) -> Self[T]
 pub fn[T] DataPipe::collect(Self[T]) -> Array[T] raise @col.Refused
+pub fn[T] DataPipe::concat(Self[T], Self[T]) -> Self[T]
 pub fn[T] DataPipe::ephemeral(Self[T]) -> Self[T]
 pub fn[T] DataPipe::evict(Self[T]) -> Unit
 pub fn[T] DataPipe::filter(Self[T], (T) -> Bool raise @col.Refused) -> Self[T]
@@ -59,11 +64,14 @@ pub fn[T] DataPipe::for_each_releasing(Self[T], (T) -> Unit raise @col.Refused) 
 pub fn[T] DataPipe::from_array(Array[T]) -> Self[T]
 pub fn[T] DataPipe::from_dataset(@dataset.Dataset[T]) -> Self[T]
 pub fn[T] DataPipe::from_iter(Iter[T]) -> Self[T]
+pub fn[T] DataPipe::interleave(Self[T], Self[T]) -> Self[T]
 pub fn[T, U] DataPipe::map(Self[T], (T) -> U raise @col.Refused) -> Self[U]
+pub fn[T, U] DataPipe::map_batch(Self[T], Int32, (Array[T]) -> Array[U] raise @col.Refused) -> Self[U]
 pub fn[T] DataPipe::shuffle_buffer(Self[T], window~ : Int32, seed? : UInt64) -> Self[T]
 pub fn[T] DataPipe::skip(Self[T], Int32) -> Self[T]
 pub fn[T] DataPipe::take(Self[T], Int32) -> Self[T]
 pub fn[T] DataPipe::window(Self[T], size~ : Int32, stride? : Int32) -> Self[Array[T]]
+pub fn[A, B] DataPipe::zip(Self[A], Self[B]) -> Self[(A, B)]
 
 #derive(Eq, @debug.Debug)
 pub(all) struct LoaderConfig {
