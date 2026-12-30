@@ -11,21 +11,43 @@ import {
 }
 
 // Values
+pub fn align64(Int32) -> Int32
+
+pub fn decode_byte_stream_split(BytesView, Int32, Int32) -> Bytes raise @col.Refused
+
+pub fn decode_delta_binary_packed(BytesView, at? : Int32) -> Array[Int64] raise @col.Refused
+
+pub let default_arrow_options : ArrowOptions
+
+pub let default_json_options : JsonOptions
+
 pub let default_parquet_options : ParquetOptions
 
+pub fn encode_byte_stream_split(BytesView, Int32) -> Bytes
+
+pub fn encode_delta_binary_packed(Array[Int64]) -> Bytes
+
+pub fn page_may_match(@col.Scalar?, @col.Scalar?, String, ParquetPredicate) -> Bool
+
+pub fn read_arrow_stream(BytesView, limit? : Int32) -> @col.DataFrame raise @col.Refused
+
 pub fn read_csv(StringView, options? : CsvOptions) -> @col.DataFrame raise @col.Refused
+
+pub fn read_feather(BytesView, limit? : Int32) -> @col.DataFrame raise @col.Refused
 
 pub fn read_ipc(BytesView, limit? : Int32) -> @col.DataFrame raise @col.Refused
 
 pub fn read_json(StringView) -> @col.DataFrame raise @col.Refused
 
-pub fn read_ndjson(StringView) -> @col.DataFrame raise @col.Refused
+pub fn read_ndjson(StringView, options? : JsonOptions) -> @col.DataFrame raise @col.Refused
 
 pub fn read_parquet(BytesView, columns? : Array[String], predicate? : ParquetPredicate, limit? : Int32) -> @col.DataFrame raise @col.Refused
 
 pub fn read_parquet_meta(BytesView) -> ParquetMeta raise @col.Refused
 
 pub fn scan_csv(&@slice.ByteSource, chunk_rows? : Int32, options? : CsvOptions) -> StreamFrame
+
+pub fn scan_ndjson(&@slice.ByteSource, chunk_rows? : Int32, options? : JsonOptions) -> StreamFrame
 
 pub fn scan_parquet(&@slice.ByteSource, columns? : Array[String], predicate? : ParquetPredicate, limit? : Int32) -> StreamFrame
 
@@ -35,7 +57,11 @@ pub fn sink_ndjson(StreamFrame, &ByteSink) -> Int64 raise @col.Refused
 
 pub fn sink_parquet(StreamFrame, &ByteSink, options? : ParquetOptions) -> Int64 raise @col.Refused
 
+pub fn write_arrow_stream(@col.DataFrame, compress? : Bool) -> Bytes
+
 pub fn write_csv(@col.DataFrame, options? : CsvOptions) -> String
+
+pub fn write_feather(@col.DataFrame, options? : ArrowOptions) -> Bytes
 
 pub fn write_ipc(@col.DataFrame, compress? : Bool) -> Bytes
 
@@ -48,6 +74,14 @@ pub fn write_parquet(@col.DataFrame, options? : ParquetOptions) -> Bytes
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ArrowOptions {
+  compress : Bool
+  alignment : Int32
+}
+#callsite(autofill(loc))
+pub fn ArrowOptions::resolve(config? : Self, compress? : Bool, alignment? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
 pub struct BufferSink {
   buf : @buffer.Buffer
 }
@@ -65,6 +99,14 @@ pub(all) struct CsvOptions {
 pub fn CsvOptions::default() -> Self
 #callsite(autofill(loc))
 pub fn CsvOptions::resolve(config? : Self, delimiter? : Char, has_header? : Bool, null_values? : Array[String], wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct JsonOptions {
+  max_line_bytes : Int32
+  infer_rows : Int32
+}
+#callsite(autofill(loc))
+pub fn JsonOptions::resolve(config? : Self, max_line_bytes? : Int32, infer_rows? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ParquetColumnStats {
@@ -103,8 +145,21 @@ pub(all) struct ParquetOptions {
   compression : ParquetCompression
   row_group_size : Int32
   dictionary : Bool
+  data_page_v2 : Bool
+  byte_stream_split : Bool
 }
-pub fn ParquetOptions::new(compression? : ParquetCompression, row_group_size? : Int32, dictionary? : Bool) -> Self
+pub fn ParquetOptions::new(compression? : ParquetCompression, row_group_size? : Int32, dictionary? : Bool, data_page_v2? : Bool, byte_stream_split? : Bool) -> Self
+#callsite(autofill(loc))
+pub fn ParquetOptions::resolve(config? : Self, compression? : ParquetCompression, row_group_size? : Int32, dictionary? : Bool, data_page_v2? : Bool, byte_stream_split? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParquetPageIndex {
+  offset : Int64
+  compressed_size : Int32
+  first_row_index : Int64
+  min : @col.Scalar?
+  max : @col.Scalar?
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum ParquetPredicate {

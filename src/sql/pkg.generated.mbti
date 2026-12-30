@@ -3,17 +3,23 @@ package "moonbitstack/moondata/sql"
 
 import {
   "moonbitstack/moondata/col",
-  "moonbitstack/moondb",
+  "moonbitstack/moondb/spec",
 }
 
 // Values
-pub fn from_rows(Array[String], Array[@moondb.Row]) -> @col.DataFrame raise @col.Refused
+pub fn from_rows(Array[String], Array[@spec.Row]) -> @col.DataFrame raise @col.Refused
 
-pub async fn read_sql(&@moondb.AsyncDriver, String, Array[String], params? : Array[@moondb.Value]) -> @col.DataFrame
+pub async fn ingest_sql(&@spec.AsyncBulkIngest, @col.DataFrame) -> Int64
 
-pub fn to_value_rows(@col.DataFrame) -> Array[Array[@moondb.Value]]
+pub async fn read_sql(&@spec.AsyncDriver, String, Array[String], params? : Array[@spec.Value]) -> @col.DataFrame
 
-pub async fn write_sql(&@moondb.AsyncDriver, String, @col.DataFrame) -> Int64
+pub async fn scan_sql(&@spec.AsyncDriver, String, Array[String], batch_size? : Int32, params? : Array[@spec.Value], (@col.DataFrame) -> Unit raise @col.Refused) -> Int64
+
+pub async fn scan_sql_arrow(&@spec.AsyncArrowSource, String, params? : Array[@spec.Value], limit? : Int32) -> @col.DataFrame
+
+pub fn to_value_rows(@col.DataFrame) -> Array[Array[@spec.Value]]
+
+pub async fn write_sql(&@spec.AsyncDriver, String, @col.DataFrame) -> Int64
 
 // Errors
 

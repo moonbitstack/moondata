@@ -5,6 +5,7 @@ import {
   "moonbitlang/core/debug",
   "moonbitstack/moonmodel",
   "moonbitstack/moonvec",
+  "moonbitstack/moonward",
 }
 
 // Values
@@ -20,9 +21,16 @@ pub(all) suberror Refused {
   Exceeded(limit~ : Int32, got~ : Int32)
   Broken(String)
 }
+pub fn Refused::error_class(Self) -> @moonward.ErrorClass
 pub fn Refused::message(Self) -> String
+pub impl @moonward.ErrorClassified for Refused
 
 // Types and methods
+pub struct ColumnRule {
+  field : Field
+  checks : Array[&ColumnCheck]
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum DType {
   Int64
@@ -73,6 +81,14 @@ pub fn DataFrame::vstack(Self, Self) -> Self raise Refused
 pub fn DataFrame::width(Self) -> Int32
 pub fn DataFrame::with_column(Self, Series) -> Self raise Refused
 
+pub struct DataSchema {
+  rules : Array[ColumnRule]
+}
+pub fn DataSchema::from_model(@moonmodel.Model) -> Self raise Refused
+pub fn DataSchema::from_schema(Schema) -> Self
+pub fn DataSchema::validate(Self, DataFrame, collect_all? : Bool) -> ValidationReport
+pub fn DataSchema::with_check(Self, String, &ColumnCheck) -> Self
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Field {
   name : String
@@ -82,6 +98,36 @@ pub(all) struct Field {
 pub fn Field::from_model_field(@moonmodel.Field) -> Self raise Refused
 pub fn Field::new(String, DType, nullable? : Bool) -> Self
 pub fn Field::to_model_field(Self, doc? : String) -> @moonmodel.Field
+
+pub struct InSetCheck {
+  allowed : Array[String]
+}
+pub fn InSetCheck::new(Array[String]) -> Self
+pub impl ColumnCheck for InSetCheck
+
+pub struct MonotonicCheck {
+  ascending : Bool
+}
+pub fn MonotonicCheck::new(ascending? : Bool) -> Self
+pub impl ColumnCheck for MonotonicCheck
+
+pub struct NotNullCheck {
+}
+pub fn NotNullCheck::new() -> Self
+pub impl ColumnCheck for NotNullCheck
+
+pub struct NullRatioCheck {
+  max_ratio : Double
+}
+pub fn NullRatioCheck::new(Double) -> Self
+pub impl ColumnCheck for NullRatioCheck
+
+pub struct RangeCheck {
+  min : Double
+  max : Double
+}
+pub fn RangeCheck::new(Double, Double) -> Self
+pub impl ColumnCheck for RangeCheck
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Scalar {
@@ -150,6 +196,7 @@ pub fn Series::from_timestamps(String, Array[Int64]) -> Self
 pub fn Series::get(Self, Int32) -> Scalar
 pub fn Series::is_empty(Self) -> Bool
 pub fn Series::is_null(Self, Int32) -> Bool
+pub fn Series::iter(Self) -> Iter[Scalar]
 pub fn Series::len(Self) -> Int32
 pub fn Series::max(Self) -> Scalar
 pub fn Series::mean(Self) -> Scalar
@@ -171,6 +218,31 @@ pub fn Series::take(Self, Array[Int32]) -> Self
 pub fn Series::to_ndarray(Self) -> @moonvec.NDArray raise Refused
 pub fn Series::unique(Self) -> Self
 
+pub struct UniqueCheck {
+}
+pub fn UniqueCheck::new() -> Self
+pub impl ColumnCheck for UniqueCheck
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ValidationIssue {
+  column : String
+  check : String
+  row : Int32?
+  value : String
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ValidationReport {
+  issues : Array[ValidationIssue]
+}
+pub fn ValidationReport::is_ok(Self) -> Bool
+pub fn ValidationReport::len(Self) -> Int32
+
 // Type aliases
 
 // Traits
+pub(open) trait ColumnCheck {
+  fn name(Self) -> String
+  fn check(Self, Series) -> Array[ValidationIssue]
+}

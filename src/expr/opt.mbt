@@ -88,299 +88,134 @@ fn expr_contains_window(expr : Expr) -> Bool {
 }
 
 ///|
-fn exprs_define_any(exprs : Array[Expr], cols : Array[String]) -> Bool {
+fn unary_tag(op : UnaryOp) -> String {
+  match op {
+    Neg => "neg"
+    Not => "not"
+    IsNull => "isnull"
+    IsNotNull => "isnotnull"
+    Abs => "abs"
+  }
+}
+
+///|
+fn bin_tag(op : BinOp) -> String {
+  match op {
+    Add => "+"
+    Sub => "-"
+    Mul => "*"
+    Div => "/"
+    Eq => "=="
+    Ne => "!="
+    Lt => "<"
+    Le => "<="
+    Gt => ">"
+    Ge => ">="
+    And => "&&"
+    Or => "||"
+  }
+}
+
+///|
+fn agg_tag(op : AggOp) -> String {
+  match op {
+    Sum => "sum"
+    Mean => "mean"
+    Min => "min"
+    Max => "max"
+    Count => "count"
+    NUnique => "nunique"
+    Std => "std"
+    First => "first"
+    Last => "last"
+  }
+}
+
+///|
+fn str_tag(op : StrOp) -> String {
+  match op {
+    Contains(p) => "contains(\{p})"
+    StartsWith(p) => "starts(\{p})"
+    EndsWith(s) => "ends(\{s})"
+    Replace(a, b) => "replace(\{a},\{b})"
+    Len => "len"
+    Slice(a, b) =>
+      match b {
+        Some(e) => "slice(\{a},\{e})"
+        None => "slice(\{a},)"
+      }
+  }
+}
+
+///|
+fn unit_tag(u : DtUnit) -> String {
+  match u {
+    Year => "y"
+    Month => "mo"
+    Day => "d"
+    Hour => "h"
+    Minute => "mi"
+    Second => "s"
+    Millisecond => "ms"
+  }
+}
+
+///|
+fn dt_tag(op : DtOp) -> String {
+  match op {
+    Year => "y"
+    Month => "mo"
+    Day => "d"
+    Hour => "h"
+    Weekday => "wd"
+    Truncate(u) => "trunc(\{unit_tag(u)})"
+  }
+}
+
+///|
+/// Structural key for common-subexpression elimination (CSE).
+pub fn expr_key(expr : Expr) -> String {
+  match expr {
+    Col(n) => "c:\{n}"
+    Lit(s) => "l:\{s.to_display()}"
+    Unary(op, i) => "u:\{unary_tag(op)}(\{expr_key(i)})"
+    Binary(op, l, r) => "b:\{bin_tag(op)}(\{expr_key(l)},\{expr_key(r)})"
+    Cast(i, dt) => "cast:\{dt.label()}(\{expr_key(i)})"
+    Alias(i, n) => "alias:\{n}(\{expr_key(i)})"
+    FillNull(i, v) => "fn(\{expr_key(i)},\{expr_key(v)})"
+    When(cond~, then_expr~, otherwise_expr~) =>
+      "w(\{expr_key(cond)},\{expr_key(then_expr)},\{expr_key(otherwise_expr)})"
+    Agg(op, i) => "agg:\{agg_tag(op)}(\{expr_key(i)})"
+    RollingMean(i, w) => "rm:\{w}(\{expr_key(i)})"
+    RollingSum(i, w) => "rs:\{w}(\{expr_key(i)})"
+    Shift(i, o) => "sh:\{o}(\{expr_key(i)})"
+    Rank(i) => "rk(\{expr_key(i)})"
+    Over(i, ps) => "ov:\{ps.join(",")}(\{expr_key(i)})"
+    StrApply(op, i) => "str:\{str_tag(op)}(\{expr_key(i)})"
+    DtApply(op, i) => "dt:\{dt_tag(op)}(\{expr_key(i)})"
+    DtDiff(l, r, u) => "dtd:\{unit_tag(u)}(\{expr_key(l)},\{expr_key(r)})"
+  }
+}
+
+///|
+/// Deduplicate structurally identical sub-expressions inside a projection list.
+/// Returns `(unique_exprs, aliases_count)`.
+pub fn count_common_exprs(exprs : Array[Expr]) -> Int32 {
+  let seen : Map[String, Bool] = Map([])
+  let mut dups = 0
   for e in exprs {
-    let out = output_name(e)
-    for c in cols {
-      if out == c {
-        return true
-      }
+    let inner = match e {
+      Alias(x, _) => x
+      other => other
+    }
+    let k = expr_key(inner)
+    if seen.contains(k) {
+      dups = dups + 1
+    } else {
+      seen[k] = true
     }
   }
-  false
-}
-
-///|
-fn push_filters(plan : LogicalPlan) -> LogicalPlan {
-  match plan {
-    Scan(..) => plan
-    Filter(input~, predicate~) => {
-      let pred = fold_expr(predicate)
-      let opt_in = push_filters(input)
-      match opt_in {
-        Filter(input=inner, predicate=p1) =>
-          Filter(input=inner, predicate=p1.and_(pred))
-        WithColumns(input=inner, exprs~) => {
-          let refs = referenced_columns(pred)
-          if !exprs_define_any(exprs, refs) {
-            WithColumns(
-              input=push_filters(Filter(input=inner, predicate=pred)),
-              exprs~,
-            )
-          } else {
-            Filter(input=opt_in, predicate=pred)
-          }
-        }
-        Project(input=inner, exprs~) => {
-          // Push filter below Project when every referenced column is a pass-through.
-          let refs = referenced_columns(pred)
-          let mut passthrough = true
-          for r in refs {
-            let mut found = false
-            for e in exprs {
-              match e {
-                Col(name) =>
-                  if name == r {
-                    found = true
-                    break
-                  }
-                _ => ()
-              }
-            }
-            if !found {
-              passthrough = false
-              break
-            }
-          }
-          if passthrough {
-            Project(
-              input=push_filters(Filter(input=inner, predicate=pred)),
-              exprs~,
-            )
-          } else {
-            Filter(input=opt_in, predicate=pred)
-          }
-        }
-        Sort(input=inner, keys~) =>
-          Sort(input=push_filters(Filter(input=inner, predicate=pred)), keys~)
-        _ => Filter(input=opt_in, predicate=pred)
-      }
-    }
-    Project(input~, exprs~) =>
-      Project(input=push_filters(input), exprs=exprs.map(fold_expr))
-    WithColumns(input~, exprs~) =>
-      WithColumns(input=push_filters(input), exprs=exprs.map(fold_expr))
-    Sort(input~, keys~) => Sort(input=push_filters(input), keys~)
-    Limit(input~, count~) => Limit(input=push_filters(input), count~)
-    Distinct(input~, subset~) => Distinct(input=push_filters(input), subset~)
-    DropNulls(input~, subset~) => DropNulls(input=push_filters(input), subset~)
-    GroupBy(input~, keys~, aggs~) =>
-      GroupBy(input=push_filters(input), keys~, aggs=aggs.map(fold_expr))
-    Join(left~, right~, left_on~, right_on~, how~, suffix~) =>
-      Join(
-        left=push_filters(left),
-        right=push_filters(right),
-        left_on~,
-        right_on~,
-        how~,
-        suffix~,
-      )
-    JoinAsof(
-      left~,
-      right~,
-      left_on~,
-      right_on~,
-      by~,
-      strategy~,
-      tolerance~,
-      suffix~,
-    ) =>
-      JoinAsof(
-        left=push_filters(left),
-        right=push_filters(right),
-        left_on~,
-        right_on~,
-        by~,
-        strategy~,
-        tolerance~,
-        suffix~,
-      )
-    PivotWider(input~, index~, columns~, values~, agg~) =>
-      PivotWider(input=push_filters(input), index~, columns~, values~, agg~)
-    PivotLonger(input~, id_cols~, value_cols~, var_name~, val_name~) =>
-      PivotLonger(
-        input=push_filters(input),
-        id_cols~,
-        value_cols~,
-        var_name~,
-        val_name~,
-      )
-  }
-}
-
-///|
-fn add_unique(cols : Array[String], name : String) -> Unit {
-  for c in cols {
-    if c == name {
-      return
-    }
-  }
-  cols.push(name)
-}
-
-///|
-fn prune_scan(plan : LogicalPlan, needed : Array[String]?) -> LogicalPlan {
-  match plan {
-    Scan(df~, ..) =>
-      match needed {
-        None => Scan(df~, projection=None)
-        Some(req) => {
-          let valid : Array[String] = []
-          for name in df.column_names() {
-            for r in req {
-              if name == r {
-                valid.push(name)
-                break
-              }
-            }
-          }
-          Scan(df~, projection=Some(valid))
-        }
-      }
-    Filter(input~, predicate~) => {
-      let next_needed = match needed {
-        None => None
-        Some(req) => {
-          let merged = req.copy()
-          for c in referenced_columns(predicate) {
-            add_unique(merged, c)
-          }
-          Some(merged)
-        }
-      }
-      Filter(input=prune_scan(input, next_needed), predicate~)
-    }
-    Project(input~, exprs~) => {
-      let req : Array[String] = []
-      for e in exprs {
-        for c in referenced_columns(e) {
-          add_unique(req, c)
-        }
-      }
-      Project(input=prune_scan(input, Some(req)), exprs~)
-    }
-    WithColumns(input~, exprs~) => {
-      let next_needed = match needed {
-        None => None
-        Some(req) => {
-          let merged = req.copy()
-          for e in exprs {
-            for c in referenced_columns(e) {
-              add_unique(merged, c)
-            }
-          }
-          Some(merged)
-        }
-      }
-      WithColumns(input=prune_scan(input, next_needed), exprs~)
-    }
-    Sort(input~, keys~) => {
-      let next_needed = match needed {
-        None => None
-        Some(req) => {
-          let merged = req.copy()
-          for k in keys {
-            add_unique(merged, k.column)
-          }
-          Some(merged)
-        }
-      }
-      Sort(input=prune_scan(input, next_needed), keys~)
-    }
-    Limit(input~, count~) => Limit(input=prune_scan(input, needed), count~)
-    Distinct(input~, subset~) => {
-      let next_needed = match (needed, subset) {
-        (None, _) => None
-        (Some(req), None) => Some(req)
-        (Some(req), Some(sub)) => {
-          let merged = req.copy()
-          for c in sub {
-            add_unique(merged, c)
-          }
-          Some(merged)
-        }
-      }
-      Distinct(input=prune_scan(input, next_needed), subset~)
-    }
-    DropNulls(input~, subset~) => {
-      let next_needed = match (needed, subset) {
-        (None, _) => None
-        (Some(req), None) => Some(req)
-        (Some(req), Some(sub)) => {
-          let merged = req.copy()
-          for c in sub {
-            add_unique(merged, c)
-          }
-          Some(merged)
-        }
-      }
-      DropNulls(input=prune_scan(input, next_needed), subset~)
-    }
-    GroupBy(input~, keys~, aggs~) => {
-      let req : Array[String] = keys.copy()
-      for a in aggs {
-        for c in referenced_columns(a) {
-          add_unique(req, c)
-        }
-      }
-      GroupBy(input=prune_scan(input, Some(req)), keys~, aggs~)
-    }
-    Join(left~, right~, left_on~, right_on~, how~, suffix~) =>
-      // Keep full child projections on joins so suffix disambiguation stays exact.
-      Join(
-        left=prune_scan(left, None),
-        right=prune_scan(right, None),
-        left_on~,
-        right_on~,
-        how~,
-        suffix~,
-      )
-    JoinAsof(
-      left~,
-      right~,
-      left_on~,
-      right_on~,
-      by~,
-      strategy~,
-      tolerance~,
-      suffix~,
-    ) =>
-      JoinAsof(
-        left=prune_scan(left, None),
-        right=prune_scan(right, None),
-        left_on~,
-        right_on~,
-        by~,
-        strategy~,
-        tolerance~,
-        suffix~,
-      )
-    PivotWider(input~, index~, columns~, values~, agg~) => {
-      let req = index.copy()
-      add_unique(req, columns)
-      add_unique(req, values)
-      PivotWider(
-        input=prune_scan(input, Some(req)),
-        index~,
-        columns~,
-        values~,
-        agg~,
-      )
-    }
-    PivotLonger(input~, id_cols~, value_cols~, var_name~, val_name~) => {
-      let req = id_cols.copy()
-      for c in value_cols {
-        add_unique(req, c)
-      }
-      PivotLonger(
-        input=prune_scan(input, Some(req)),
-        id_cols~,
-        value_cols~,
-        var_name~,
-        val_name~,
-      )
-    }
-  }
+  dups
 }
 
 ///|
@@ -487,6 +322,7 @@ fn explain_into(plan : LogicalPlan, depth : Int32, sb : StringBuilder) -> Unit {
 }
 
 ///|
+/// Format a human-readable indented tree for a logical query plan.
 pub fn explain_plan(plan : LogicalPlan) -> String {
   let sb = StringBuilder()
   explain_into(plan, 0, sb)

@@ -67,7 +67,7 @@
 
   <main class="plate">
     <div class="filed">
-      <span>v0.3.4 · 11 packages · 571 declarations</span>
+      <span>v0.4.0 · 11 packages · 692 declarations</span>
       <span data-en="Extracted from pkg.generated.mbti" data-zh="由 pkg.generated.mbti 抽取">Extracted from pkg.generated.mbti</span>
     </div>
 
@@ -87,27 +87,27 @@
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
           <input id="reg-search" type="search" placeholder="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-en="Filter Series, LazyFrame, join, pivot, ipc…" data-placeholder-zh="筛选 Series、LazyFrame、连接、透视、IPC…" aria-label="Filter declarations" />
         </label>
-        <span class="reg-count"><b id="reg-shown">571</b> / 571</span>
+        <span class="reg-count"><b id="reg-shown">692</b> / 692</span>
       </div>
 
       <div class="reg-body">
         <aside class="index">
           <h4 data-en="Packages" data-zh="子包">Packages</h4>
-          <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>95</b></a>
-          <a href="#pkg-dataset"><i>02</i><span>moondata/dataset</span><b>140</b></a>
-          <a href="#pkg-exec"><i>03</i><span>moondata/exec</span><b>13</b></a>
-          <a href="#pkg-expr"><i>04</i><span>moondata/expr</span><b>92</b></a>
-          <a href="#pkg-io"><i>05</i><span>moondata/io</span><b>40</b></a>
-          <a href="#pkg-laws"><i>06</i><span>moondata/laws</span><b>9</b></a>
-          <a href="#pkg-pipe"><i>07</i><span>moondata/pipe</span><b>39</b></a>
-          <a href="#pkg-root"><i>08</i><span>moondata</span><b>104</b></a>
-          <a href="#pkg-sample"><i>09</i><span>moondata/sample</span><b>25</b></a>
-          <a href="#pkg-split"><i>10</i><span>moondata/split</span><b>10</b></a>
-          <a href="#pkg-sql"><i>11</i><span>moondata/sql</span><b>4</b></a>
+          <a href="#pkg-col"><i>01</i><span>moondata/col</span><b>127</b></a>
+          <a href="#pkg-dataset"><i>02</i><span>moondata/dataset</span><b>143</b></a>
+          <a href="#pkg-exec"><i>03</i><span>moondata/exec</span><b>16</b></a>
+          <a href="#pkg-expr"><i>04</i><span>moondata/expr</span><b>97</b></a>
+          <a href="#pkg-io"><i>05</i><span>moondata/io</span><b>59</b></a>
+          <a href="#pkg-laws"><i>06</i><span>moondata/laws</span><b>16</b></a>
+          <a href="#pkg-pipe"><i>07</i><span>moondata/pipe</span><b>44</b></a>
+          <a href="#pkg-root"><i>08</i><span>moondata</span><b>140</b></a>
+          <a href="#pkg-sample"><i>09</i><span>moondata/sample</span><b>31</b></a>
+          <a href="#pkg-split"><i>10</i><span>moondata/split</span><b>12</b></a>
+          <a href="#pkg-sql"><i>11</i><span>moondata/sql</span><b>7</b></a>
         </aside>
         <div>
                   <section class="subschedule" data-pkg="moonbitstack/moondata/col" id="pkg-col">
-          <div class="subschedule-head"><h2>moondata/col</h2><span class="count">Sub-schedule 01 · 95 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/col</h2><span class="count">Sub-schedule 01 · 127 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">error</span>
             <div>
@@ -125,7 +125,30 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn Refused::error_class(Self) -&gt; @moonward.ErrorClass</pre>
+            <p class="decl-doc">Map a `Refused` error to the cross-stack `@moonward.ErrorClass`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn Refused::message(Self) -&gt; String</pre>
+            <p class="decl-doc">Human-readable error message describing the refusal or limit failure.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl @moonward.ErrorClassified for Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct ColumnRule {
+  field : Field
+  checks : Array[&amp;ColumnCheck]
+}</pre>
             </div>
           </div>
           <div class="decl">
@@ -333,6 +356,42 @@
           <div class="decl">
             <span class="decl-kind">struct</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub struct DataSchema {
+  rules : Array[ColumnRule]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn DataSchema::from_model(@moonmodel.Model) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Construct a `DataSchema` from a `@moonmodel.Model`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn DataSchema::from_schema(Schema) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `DataSchema` from a base `Schema` with no extra checks.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn DataSchema::validate(Self, DataFrame, collect_all? : Bool) -&gt; ValidationReport</pre>
+            <p class="decl-doc">Validate `df` against all field and column checks. When `lazy=true`, collects every violation; when `lazy=false`, returns after the first violation.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn DataSchema::with_check(Self, String, &amp;ColumnCheck) -&gt; Self</pre>
+            <p class="decl-doc">Attach a `&amp;ColumnCheck` rule to a named column (creating an optional rule if absent).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub(all) struct Field {
   name : String
   dtype : DType
@@ -358,6 +417,111 @@
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Field::to_model_field(Self, doc? : String) -&gt; @moonmodel.Field</pre>
             <p class="decl-doc">Project a `Field` into a `@moonmodel.Field`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct InSetCheck {
+  allowed : Array[String]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn InSetCheck::new(Array[String]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a membership check allowing only string representations in `allowed`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl ColumnCheck for InSetCheck</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct MonotonicCheck {
+  ascending : Bool
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn MonotonicCheck::new(ascending? : Bool) -&gt; Self</pre>
+            <p class="decl-doc">Construct a monotonicity check.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl ColumnCheck for MonotonicCheck</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct NotNullCheck {
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn NotNullCheck::new() -&gt; Self</pre>
+            <p class="decl-doc">Construct a non-null check.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl ColumnCheck for NotNullCheck</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct NullRatioCheck {
+  max_ratio : Double
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn NullRatioCheck::new(Double) -&gt; Self</pre>
+            <p class="decl-doc">Construct a null-ratio check enforcing `null_count / len &lt;= max_ratio`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl ColumnCheck for NullRatioCheck</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct RangeCheck {
+  min : Double
+  max : Double
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn RangeCheck::new(Double, Double) -&gt; Self</pre>
+            <p class="decl-doc">Construct a numeric range check `[min, max]`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl ColumnCheck for RangeCheck</pre>
             </div>
           </div>
           <div class="decl">
@@ -471,234 +635,280 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::cast(Self, DType) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Cast this series to `target` dtype, preserving null positions.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::count(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Number of non-null elements in this series.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::drop_nulls(Self) -&gt; Self</pre>
+            <p class="decl-doc">Return a new series containing only non-null rows.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::dtype(Self) -&gt; DType</pre>
+            <p class="decl-doc">Column logical data type.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::fill_null(Self, Scalar) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Replace every null element with `value`.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::filter_mask(Self, Array[Bool]) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Filter rows using a boolean mask of equal length.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_binary(String, Array[Bytes]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `Binary` series from byte buffers.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_bool(String, Array[Bool]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `Bool` series without nulls.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_bool_opt(String, Array[Bool?]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a nullable `Bool` series.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_categorical(String, Array[String]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a dictionary-encoded `Categorical` series from string labels.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_dates(String, Array[Int32]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `Date` series from epoch day counts.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_f32(String, Array[Float]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `Float32` series without nulls.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_f64(String, Array[Double]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `Float64` series without nulls.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_f64_opt(String, Array[Double?]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a nullable `Float64` series.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_fixed_list(String, Int32, Array[Array[Float]]) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Construct a fixed-dimension `Float32` embedding vector series.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_i32(String, Array[Int32]) -&gt; Self</pre>
+            <p class="decl-doc">Construct an `Int32` series without nulls.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_i64(String, Array[Int64]) -&gt; Self</pre>
+            <p class="decl-doc">Construct an `Int64` series without nulls.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_i64_opt(String, Array[Int64?]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a nullable `Int64` series.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_ndarray(String, @moonvec.NDArray) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Construct a `Float64` series from a `@moonvec.NDArray`.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_scalars(String, DType, Array[Scalar]) -&gt; Self raise Refused</pre>
+            <p class="decl-doc">Construct a typed `Series` by coercing an array of `Scalar` values.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_str(String, Array[String]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a UTF-8 `Str` series without nulls.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_str_opt(String, Array[String?]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a nullable UTF-8 `Str` series.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::from_timestamps(String, Array[Int64]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `Timestamp` series from Unix epoch milliseconds.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::get(Self, Int32) -&gt; Scalar</pre>
+            <p class="decl-doc">Read the scalar value at `index`, returning `Null` for missing or out-of-bounds slots.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::is_empty(Self) -&gt; Bool</pre>
+            <p class="decl-doc">True when the series has zero rows.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::is_null(Self, Int32) -&gt; Bool</pre>
+            <p class="decl-doc">True when the element at `index` is null or out of bounds.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn Series::iter(Self) -&gt; Iter[Scalar]</pre>
+            <p class="decl-doc">Iterate over all scalars in row order.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::len(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Number of rows in the series.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::max(Self) -&gt; Scalar</pre>
+            <p class="decl-doc">Maximum non-null element.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::mean(Self) -&gt; Scalar</pre>
+            <p class="decl-doc">Arithmetic mean of non-null numeric elements.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::min(Self) -&gt; Scalar</pre>
+            <p class="decl-doc">Minimum non-null element.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::n_unique(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Number of distinct values in this series.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::name(Self) -&gt; String</pre>
+            <p class="decl-doc">Column name.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::null_count(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Count of null elements in the series.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::rank(Self) -&gt; Self</pre>
+            <p class="decl-doc">Ordinal ascending rank (`1..=N`) of non-null elements.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::rename(Self, String) -&gt; Self</pre>
+            <p class="decl-doc">Return a shallow copy of this series under a new column name.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::rolling_mean(Self, Int32) -&gt; Self</pre>
+            <p class="decl-doc">Fixed-width trailing rolling mean; yields null until `window` non-null rows exist.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::rolling_sum(Self, Int32) -&gt; Self</pre>
+            <p class="decl-doc">Fixed-width trailing rolling sum; yields null until `window` non-null rows exist.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::shift(Self, Int32) -&gt; Self</pre>
+            <p class="decl-doc">Shift values by `offset` rows, filling vacated positions with nulls.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::slice(Self, Int32, Int32) -&gt; Self</pre>
+            <p class="decl-doc">Slice `len` rows starting at `offset`, clamped to series bounds.</p>
             </div>
           </div>
           <div class="decl">
@@ -712,35 +922,103 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::std(Self) -&gt; Scalar</pre>
+            <p class="decl-doc">Sample standard deviation (`ddof=1`) of non-null numeric elements.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::sum(Self) -&gt; Scalar</pre>
+            <p class="decl-doc">Sum of non-null elements, preserving `Int64` for `Int64` columns.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::take(Self, Array[Int32]) -&gt; Self</pre>
+            <p class="decl-doc">Gather rows at `indices`; negative or out-of-range indices produce nulls.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::to_ndarray(Self) -&gt; @moonvec.NDArray raise Refused</pre>
+            <p class="decl-doc">Copy a non-null numeric series into a 1D `Float64` `@moonvec.NDArray`.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn Series::unique(Self) -&gt; Self</pre>
+            <p class="decl-doc">Keep the first occurrence of each distinct value (including null).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct UniqueCheck {
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn UniqueCheck::new() -&gt; Self</pre>
+            <p class="decl-doc">Construct a uniqueness check.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl ColumnCheck for UniqueCheck</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct ValidationIssue {
+  column : String
+  check : String
+  row : Int32?
+  value : String
+  message : String
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct ValidationReport {
+  issues : Array[ValidationIssue]
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ValidationReport::is_ok(Self) -&gt; Bool</pre>
+            <p class="decl-doc">True when no validation violations were found.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ValidationReport::len(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Total number of violations collected.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">trait</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(open) trait ColumnCheck {
+  fn name(Self) -&gt; String
+  fn check(Self, Series) -&gt; Array[ValidationIssue]
+}</pre>
             </div>
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/dataset" id="pkg-dataset">
-          <div class="subschedule-head"><h2>moondata/dataset</h2><span class="count">Sub-schedule 02 · 140 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/dataset</h2><span class="count">Sub-schedule 02 · 143 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">struct</span>
             <div>
@@ -1078,6 +1356,24 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] Dataset::new(Int32, (Int32) -&gt; T raise @col.Refused, fingerprint? : String) -&gt; Self[T] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum DatasetMode {
+  Eager
+  Lazy(cache_limit~ : Int32)
+  Ephemeral
+  Cow
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn DatasetMode::to_policy(Self) -&gt; LoadPolicy</pre>
+            <p class="decl-doc">Convert a 4-state `DatasetMode` to its backing `LoadPolicy`.</p>
             </div>
           </div>
           <div class="decl">
@@ -1483,6 +1779,12 @@
             </div>
           </div>
           <div class="decl">
+            <span class="decl-kind">impl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub impl[T] @moonsync.Closable for StorageDataset[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
             <span class="decl-kind">struct</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub struct SubsetDataset[T] {
@@ -1705,7 +2007,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/exec" id="pkg-exec">
-          <div class="subschedule-head"><h2>moondata/exec</h2><span class="count">Sub-schedule 03 · 13 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/exec</h2><span class="count">Sub-schedule 03 · 16 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -1749,6 +2051,27 @@
             </div>
           </div>
           <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn eval_window_frame(@col.Series, @col.Series, @expr.WindowFrame, @expr.AggOp) -&gt; @col.Series raise @col.Refused</pre>
+            <p class="decl-doc">Compute an aggregate over an explicit `WindowFrame` (`RowsBetween` or `RangeBetween`).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ewm_mean(@col.Series, alpha~ : Double) -&gt; @col.Series raise @col.Refused</pre>
+            <p class="decl-doc">Exponentially weighted moving mean over a numeric `Series`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn group_by_dynamic(@col.DataFrame, String, every_ms~ : Int64, period_ms? : Int64, offset_ms? : Int64, closed? : @expr.ClosedSide, aggs~ : Array[@expr.Expr]) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Dynamic temporal window aggregation over an irregular timestamp column (`Polars` `group_by_dynamic`).</p>
+            </div>
+          </div>
+          <div class="decl">
             <span class="decl-kind">struct</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub struct DaskExecutor {
@@ -1761,6 +2084,7 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn DaskExecutor::new(chunk_size? : Int32, threads? : Int32) -&gt; Self</pre>
+            <p class="decl-doc">Create a new `DaskExecutor` with morsel `chunk_size` and target worker `threads`.</p>
             </div>
           </div>
           <div class="decl">
@@ -1780,6 +2104,7 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn SequentialExecutor::new() -&gt; Self</pre>
+            <p class="decl-doc">Create a new `SequentialExecutor`.</p>
             </div>
           </div>
           <div class="decl">
@@ -1798,7 +2123,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/expr" id="pkg-expr">
-          <div class="subschedule-head"><h2>moondata/expr</h2><span class="count">Sub-schedule 04 · 92 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/expr</h2><span class="count">Sub-schedule 04 · 97 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -1808,7 +2133,22 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn count_common_exprs(Array[Expr]) -&gt; Int32</pre>
+            <p class="decl-doc">Deduplicate structurally identical sub-expressions inside a projection list. Returns `(unique_exprs, aliases_count)`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn explain_plan(LogicalPlan) -&gt; String</pre>
+            <p class="decl-doc">Format a human-readable indented tree for a logical query plan.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn expr_key(Expr) -&gt; String</pre>
+            <p class="decl-doc">Structural key for common-subexpression elimination (CSE).</p>
             </div>
           </div>
           <div class="decl">
@@ -1915,6 +2255,17 @@
   Ge
   And
   Or
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum ClosedSide {
+  Left
+  Right
+  Both
+  Neither
 }</pre>
             </div>
           </div>
@@ -2467,13 +2818,95 @@
 }</pre>
             </div>
           </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum WindowBound {
+  UnboundedPreceding
+  Preceding(Int64)
+  CurrentRow
+  Following(Int64)
+  UnboundedFollowing
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">enum</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) enum WindowFrame {
+  RowsBetween(WindowBound, WindowBound)
+  RangeBetween(WindowBound, WindowBound)
+}</pre>
+            </div>
+          </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/io" id="pkg-io">
-          <div class="subschedule-head"><h2>moondata/io</h2><span class="count">Sub-schedule 05 · 40 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/io</h2><span class="count">Sub-schedule 05 · 59 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn align64(Int32) -&gt; Int32</pre>
+            <p class="decl-doc">64-byte alignment helper required by the Apache Arrow columnar IPC specification.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn decode_byte_stream_split(BytesView, Int32, Int32) -&gt; Bytes raise @col.Refused</pre>
+            <p class="decl-doc">Decode Parquet v2 `BYTE_STREAM_SPLIT` back into interleaved little-endian elements.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn decode_delta_binary_packed(BytesView, at? : Int32) -&gt; Array[Int64] raise @col.Refused</pre>
+            <p class="decl-doc">Decode `DELTA_BINARY_PACKED` integers emitted by `encode_delta_binary_packed`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">let</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub let default_arrow_options : ArrowOptions</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">let</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub let default_json_options : JsonOptions</pre>
+            </div>
+          </div>
           <div class="decl">
             <span class="decl-kind">let</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub let default_parquet_options : ParquetOptions</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn encode_byte_stream_split(BytesView, Int32) -&gt; Bytes</pre>
+            <p class="decl-doc">Encode fixed-width (`4` or `8` byte) values using Parquet v2 `BYTE_STREAM_SPLIT`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn encode_delta_binary_packed(Array[Int64]) -&gt; Bytes</pre>
+            <p class="decl-doc">Encode signed 64-bit integers using simplified Parquet `DELTA_BINARY_PACKED` (single block).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn page_may_match(@col.Scalar?, @col.Scalar?, String, ParquetPredicate) -&gt; Bool</pre>
+            <p class="decl-doc">Return `true` when a `[min, max]` stats range may contain rows satisfying `pred`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn read_arrow_stream(BytesView, limit? : Int32) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Deserialize a 64-byte aligned Apache Arrow IPC Stream into a `DataFrame`.</p>
             </div>
           </div>
           <div class="decl">
@@ -2485,20 +2918,29 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn read_feather(BytesView, limit? : Int32) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Deserialize an Apache Arrow IPC File / Feather v2 container (`ARROW1`).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn read_ipc(BytesView, limit? : Int32) -&gt; @col.DataFrame raise @col.Refused</pre>
-            <p class="decl-doc">Deserialize columnar binary IPC (`MDAT0001`), enforcing `limit` against decompression bombs.</p>
+            <p class="decl-doc">Deserialize 64-byte aligned Apache Arrow IPC Stream bytes enforcing `limit`.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn read_json(StringView) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Parse a JSON array of objects into a `DataFrame`.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
-              <pre class="decl-sig" data-nocheck>pub fn read_ndjson(StringView) -&gt; @col.DataFrame raise @col.Refused</pre>
+              <pre class="decl-sig" data-nocheck>pub fn read_ndjson(StringView, options? : JsonOptions) -&gt; @col.DataFrame raise @col.Refused</pre>
+            <p class="decl-doc">Parse newline-delimited JSON (NDJSON/JSONL) enforcing per-line `max_line_bytes`.</p>
             </div>
           </div>
           <div class="decl">
@@ -2520,6 +2962,13 @@
             <div>
               <pre class="decl-sig" data-nocheck>pub fn scan_csv(&amp;@slice.ByteSource, chunk_rows? : Int32, options? : CsvOptions) -&gt; StreamFrame</pre>
             <p class="decl-doc">Lazily scan CSV data from a 64-bit `&amp;@slice.ByteSource` into fixed-row chunks.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn scan_ndjson(&amp;@slice.ByteSource, chunk_rows? : Int32, options? : JsonOptions) -&gt; StreamFrame</pre>
+            <p class="decl-doc">Lazily scan NDJSON/JSONL from a 64-bit `&amp;@slice.ByteSource` into bounded-row chunks.</p>
             </div>
           </div>
           <div class="decl">
@@ -2553,26 +3002,42 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn write_arrow_stream(@col.DataFrame, compress? : Bool) -&gt; Bytes</pre>
+            <p class="decl-doc">Serialize a `DataFrame` into a 64-byte aligned Apache Arrow IPC Stream (`0xFFFFFFFF` framing).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn write_csv(@col.DataFrame, options? : CsvOptions) -&gt; String</pre>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn write_feather(@col.DataFrame, options? : ArrowOptions) -&gt; Bytes</pre>
+            <p class="decl-doc">Serialize a `DataFrame` into an Apache Arrow IPC File / Feather v2 container (`ARROW1`).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn write_ipc(@col.DataFrame, compress? : Bool) -&gt; Bytes</pre>
-            <p class="decl-doc">Serialize a `DataFrame` into columnar binary IPC (`MDAT0001`), optionally Zstd-compressed.</p>
+            <p class="decl-doc">Serialize a `DataFrame` into 64-byte aligned Apache Arrow IPC Stream bytes.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn write_json(@col.DataFrame) -&gt; String</pre>
+            <p class="decl-doc">Serialize a `DataFrame` as a JSON array of row objects.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn write_ndjson(@col.DataFrame) -&gt; String</pre>
+            <p class="decl-doc">Serialize a `DataFrame` as newline-delimited JSON (NDJSON/JSONL).</p>
             </div>
           </div>
           <div class="decl">
@@ -2580,6 +3045,22 @@
             <div>
               <pre class="decl-sig" data-nocheck>pub fn write_parquet(@col.DataFrame, options? : ParquetOptions) -&gt; Bytes</pre>
             <p class="decl-doc">Serialize a `DataFrame` into spec-compliant Apache Parquet bytes (`PAR1`).</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct ArrowOptions {
+  compress : Bool
+  alignment : Int32
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ArrowOptions::resolve(config? : Self, compress? : Bool, alignment? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</pre>
+            <p class="decl-doc">Resolve a base `ArrowOptions` against flat overrides using `@moonknob` precedence.</p>
             </div>
           </div>
           <div class="decl">
@@ -2643,6 +3124,22 @@
           <div class="decl">
             <span class="decl-kind">struct</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct JsonOptions {
+  max_line_bytes : Int32
+  infer_rows : Int32
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn JsonOptions::resolve(config? : Self, max_line_bytes? : Int32, infer_rows? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</pre>
+            <p class="decl-doc">Resolve a base `JsonOptions` against flat overrides using `@moonknob` precedence.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub(all) struct ParquetColumnStats {
   name : String
   dtype : @col.DType
@@ -2688,14 +3185,35 @@
   compression : ParquetCompression
   row_group_size : Int32
   dictionary : Bool
+  data_page_v2 : Bool
+  byte_stream_split : Bool
 }</pre>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
-              <pre class="decl-sig" data-nocheck>pub fn ParquetOptions::new(compression? : ParquetCompression, row_group_size? : Int32, dictionary? : Bool) -&gt; Self</pre>
+              <pre class="decl-sig" data-nocheck>pub fn ParquetOptions::new(compression? : ParquetCompression, row_group_size? : Int32, dictionary? : Bool, data_page_v2? : Bool, byte_stream_split? : Bool) -&gt; Self</pre>
             <p class="decl-doc">Create Parquet writer options with sensible defaults.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ParquetOptions::resolve(config? : Self, compression? : ParquetCompression, row_group_size? : Int32, dictionary? : Bool, data_page_v2? : Bool, byte_stream_split? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</pre>
+            <p class="decl-doc">Resolve a base `ParquetOptions` against flat overrides using `@moonknob` precedence.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct ParquetPageIndex {
+  offset : Int64
+  compressed_size : Int32
+  first_row_index : Int64
+  min : @col.Scalar?
+  max : @col.Scalar?
+}</pre>
             </div>
           </div>
           <div class="decl">
@@ -2782,7 +3300,13 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/laws" id="pkg-laws">
-          <div class="subschedule-head"><h2>moondata/laws</h2><span class="count">Sub-schedule 06 · 9 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/laws</h2><span class="count">Sub-schedule 06 · 16 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn arrow_align64_bound(Int32) -&gt; Int32</pre>
+            </div>
+          </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -2799,6 +3323,12 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn distributed_shard_bounds(Int32, Int32, Int32) -&gt; Bool</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ephemeral_retention_zero(Int32) -&gt; Int32</pre>
             </div>
           </div>
           <div class="decl">
@@ -2822,7 +3352,37 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn knob_clamp_idempotent(Int32, Int32, Int32) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn lazy_cache_bounded(Int32, Int32) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn parquet_range_skip_sound(Int32, Int32) -&gt; Bool</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn pipe_budget_safe(Int32, Int32, Int32) -&gt; Bool</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn purged_embargo_disjoint(Int32, Int32, Int32) -&gt; Int32</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn reservoir_cap_bound(Int32, Int32) -&gt; Int32</pre>
             </div>
           </div>
           <div class="decl">
@@ -2839,7 +3399,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/pipe" id="pkg-pipe">
-          <div class="subschedule-head"><h2>moondata/pipe</h2><span class="count">Sub-schedule 07 · 39 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/pipe</h2><span class="count">Sub-schedule 07 · 44 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">let</span>
             <div>
@@ -2854,6 +3414,13 @@
             </div>
           </div>
           <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] sample_mux(Array[DataPipe[T]], Array[Double], seed? : UInt64) -&gt; DataPipe[T]</pre>
+            <p class="decl-doc">Deterministically multiplex multiple pipes according to non-negative sampling `weights`.</p>
+            </div>
+          </div>
+          <div class="decl">
             <span class="decl-kind">struct</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub struct Collate[T, B] {
@@ -2865,12 +3432,14 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T, B] Collate::collate(Self[T, B], Array[T]) -&gt; B raise @col.Refused</pre>
+            <p class="decl-doc">Invoke the collator on a batch of items.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T, B] Collate::new((Array[T]) -&gt; B raise @col.Refused) -&gt; Self[T, B]</pre>
+            <p class="decl-doc">Construct a `Collate` carrier from a batching function.</p>
             </div>
           </div>
           <div class="decl">
@@ -2973,6 +3542,7 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::collect(Self[T]) -&gt; Array[T] raise @col.Refused</pre>
+            <p class="decl-doc">Materialize all items produced by the pipeline.</p>
             </div>
           </div>
           <div class="decl">
@@ -3000,12 +3570,14 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::filter(Self[T], (T) -&gt; Bool raise @col.Refused) -&gt; Self[T]</pre>
+            <p class="decl-doc">Keep only items satisfying `pred`.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T, U] DataPipe::flat_map(Self[T], (T) -&gt; Array[U] raise @col.Refused) -&gt; Self[U]</pre>
+            <p class="decl-doc">Expand each item into zero or more output items.</p>
             </div>
           </div>
           <div class="decl">
@@ -3019,18 +3591,21 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::from_array(Array[T]) -&gt; Self[T]</pre>
+            <p class="decl-doc">Construct a `DataPipe` from an in-memory array snapshot.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::from_dataset(@dataset.Dataset[T]) -&gt; Self[T]</pre>
+            <p class="decl-doc">Construct a `DataPipe` pulling from a random-access `Dataset`.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::from_iter(Iter[T]) -&gt; Self[T]</pre>
+            <p class="decl-doc">Construct a `DataPipe` from an iterator.</p>
             </div>
           </div>
           <div class="decl">
@@ -3044,6 +3619,7 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T, U] DataPipe::map(Self[T], (T) -&gt; U raise @col.Refused) -&gt; Self[U]</pre>
+            <p class="decl-doc">Map each item through `f`.</p>
             </div>
           </div>
           <div class="decl">
@@ -3064,12 +3640,14 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::skip(Self[T], Int32) -&gt; Self[T]</pre>
+            <p class="decl-doc">Skip the first `count` items.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn[T] DataPipe::take(Self[T], Int32) -&gt; Self[T]</pre>
+            <p class="decl-doc">Keep at most the first `count` items.</p>
             </div>
           </div>
           <div class="decl">
@@ -3119,6 +3697,36 @@
             </div>
           </div>
           <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub(all) struct PipeBudget {
+  max_bytes : Int64
+  mut used_bytes : Int64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn PipeBudget::new(Int64) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Construct a `PipeBudget` allowing at most `max_bytes` buffered bytes.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn PipeBudget::release(Self, Int64) -&gt; Unit</pre>
+            <p class="decl-doc">Release `bytes` back to the budget, clamping at zero.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn PipeBudget::try_reserve(Self, Int64) -&gt; Bool</pre>
+            <p class="decl-doc">Reserve `bytes` if within budget, returning `true` when granted.</p>
+            </div>
+          </div>
+          <div class="decl">
             <span class="decl-kind">trait</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub(open) trait FrameTransform {
@@ -3128,7 +3736,13 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata" id="pkg-root">
-          <div class="subschedule-head"><h2>moondata</h2><span class="count">Sub-schedule 08 · 104 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata</h2><span class="count">Sub-schedule 08 · 140 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn align64(Int32) -&gt; Int32</pre>
+            </div>
+          </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -3162,6 +3776,18 @@
           <div class="decl">
             <span class="decl-kind">let</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub let default_arrow_options : @io.ArrowOptions</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">let</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub let default_json_options : @io.JsonOptions</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">let</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub let default_loader_config : @pipe.LoaderConfig</pre>
             </div>
           </div>
@@ -3169,6 +3795,24 @@
             <span class="decl-kind">let</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub let default_parquet_options : @io.ParquetOptions</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn eval_window_frame(@col.Series, @col.Series, @expr.WindowFrame, @expr.AggOp) -&gt; @col.Series raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn ewm_mean(@col.Series, alpha~ : Double) -&gt; @col.Series raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn group_by_dynamic(@col.DataFrame, String, every_ms~ : Int64, period_ms? : Int64, offset_ms? : Int64, closed? : @expr.ClosedSide, aggs~ : Array[@expr.Expr]) -&gt; @col.DataFrame raise @col.Refused</pre>
             </div>
           </div>
           <div class="decl">
@@ -3228,7 +3872,25 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn purged_k_fold(Int32, n_splits~ : Int32, purge_gap? : Int32, embargo_pct? : Double) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn read_arrow_stream(BytesView, limit? : Int32) -&gt; @col.DataFrame raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn read_csv(StringView, options? : @io.CsvOptions) -&gt; @col.DataFrame raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn read_feather(BytesView, limit? : Int32) -&gt; @col.DataFrame raise @col.Refused</pre>
             </div>
           </div>
           <div class="decl">
@@ -3246,7 +3908,7 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
-              <pre class="decl-sig" data-nocheck>pub fn read_ndjson(StringView) -&gt; @col.DataFrame raise @col.Refused</pre>
+              <pre class="decl-sig" data-nocheck>pub fn read_ndjson(StringView, options? : @io.JsonOptions) -&gt; @col.DataFrame raise @col.Refused</pre>
             </div>
           </div>
           <div class="decl">
@@ -3270,7 +3932,25 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] reservoir_sample(ArrayView[T], Int32, seed? : UInt64) -&gt; Array[T] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] sample_mux(Array[@pipe.DataPipe[T]], Array[Double], seed? : UInt64) -&gt; @pipe.DataPipe[T]</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn scan_csv(&amp;@slice.ByteSource, chunk_rows? : Int32, options? : @io.CsvOptions) -&gt; @io.StreamFrame</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn scan_ndjson(&amp;@slice.ByteSource, chunk_rows? : Int32, options? : @io.JsonOptions) -&gt; @io.StreamFrame</pre>
             </div>
           </div>
           <div class="decl">
@@ -3300,6 +3980,12 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn sliding_window_split(Int32, train_size~ : Int32, val_size~ : Int32, step? : Int32, gap? : Int32) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn stratified_group_k_fold(ArrayView[Int32], ArrayView[Int32], n_splits~ : Int32, seed? : UInt64) -&gt; Array[@split.FoldSplit] raise @col.Refused</pre>
             </div>
           </div>
@@ -3324,13 +4010,31 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] weighted_reservoir_sample(ArrayView[T], ArrayView[Double], Int32, seed? : UInt64) -&gt; Array[T] raise @col.Refused</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn when(@expr.Expr, then_expr~ : @expr.Expr, otherwise_expr~ : @expr.Expr) -&gt; @expr.Expr</pre>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn write_arrow_stream(@col.DataFrame, compress? : Bool) -&gt; Bytes</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn write_csv(@col.DataFrame, options? : @io.CsvOptions) -&gt; String</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn write_feather(@col.DataFrame, options? : @io.ArrowOptions) -&gt; Bytes</pre>
             </div>
           </div>
           <div class="decl">
@@ -3372,6 +4076,12 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type ArrowOptions}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @expr {type AsofStrategy}</pre>
             </div>
           </div>
@@ -3396,6 +4106,12 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @expr {type ClosedSide}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @pipe {type Collate}</pre>
             </div>
           </div>
@@ -3403,6 +4119,12 @@
             <span class="decl-kind">use</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub using @dataset {type ColumnRoles}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {type ColumnRule}</pre>
             </div>
           </div>
           <div class="decl">
@@ -3456,7 +4178,19 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {type DataSchema}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @dataset {type Dataset}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @dataset {type DatasetMode}</pre>
             </div>
           </div>
           <div class="decl">
@@ -3516,6 +4250,12 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {type InSetCheck}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @dataset {type IterDataset}</pre>
             </div>
           </div>
@@ -3523,6 +4263,12 @@
             <span class="decl-kind">use</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub using @expr {type JoinHow}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type JsonOptions}</pre>
             </div>
           </div>
           <div class="decl">
@@ -3558,6 +4304,24 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {type MonotonicCheck}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {type NotNullCheck}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {type NullRatioCheck}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @io {type ParquetColumnStats}</pre>
             </div>
           </div>
@@ -3582,6 +4346,12 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @io {type ParquetPageIndex}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @io {type ParquetPredicate}</pre>
             </div>
           </div>
@@ -3594,6 +4364,12 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @pipe {type PipeBudget}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @dataset {type PreferencePair}</pre>
             </div>
           </div>
@@ -3601,6 +4377,12 @@
             <span class="decl-kind">use</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub using @sample {type RandomSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {type RangeCheck}</pre>
             </div>
           </div>
           <div class="decl">
@@ -3690,6 +4472,12 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @sample {type StratifiedReservoir}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @io {type StreamFrame}</pre>
             </div>
           </div>
@@ -3720,7 +4508,37 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {type UniqueCheck}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {type ValidationIssue}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {type ValidationReport}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @sample {type WeightedRandomSampler}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @expr {type WindowBound}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub using @expr {type WindowFrame}</pre>
             </div>
           </div>
           <div class="decl">
@@ -3744,6 +4562,12 @@
           <div class="decl">
             <span class="decl-kind">use</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub using @col {trait ColumnCheck}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">use</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub using @pipe {trait FrameTransform}</pre>
             </div>
           </div>
@@ -3755,7 +4579,21 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/sample" id="pkg-sample">
-          <div class="subschedule-head"><h2>moondata/sample</h2><span class="count">Sub-schedule 09 · 25 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/sample</h2><span class="count">Sub-schedule 09 · 31 declarations</span></div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] reservoir_sample(ArrayView[T], Int32, seed? : UInt64) -&gt; Array[T] raise @col.Refused</pre>
+            <p class="decl-doc">Vitter `Algorithm L` uniform reservoir sampling in `O(k log(N / k))` time and constant `O(k)` memory over an arbitrary-length stream.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] weighted_reservoir_sample(ArrayView[T], ArrayView[Double], Int32, seed? : UInt64) -&gt; Array[T] raise @col.Refused</pre>
+            <p class="decl-doc">Efraimidis-Spirakis weighted reservoir sampling without replacement (`A-Res` / `A-ExpJ` keys) assigning each item key `u^(1/w_i)` and keeping the top `k` keys.</p>
+            </div>
+          </div>
           <div class="decl">
             <span class="decl-kind">struct</span>
             <div>
@@ -3771,6 +4609,7 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn BucketByLengthSampler::new(ArrayView[Int32], batch_size~ : Int32, bucket_mult? : Int32, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Construct a length-bucketing batch sampler.</p>
             </div>
           </div>
           <div class="decl">
@@ -3795,6 +4634,7 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn DistributedSampler::new(Int32, num_replicas~ : Int32, rank~ : Int32, shuffle? : Bool, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Construct a distributed shard sampler for worker `rank` of `num_replicas`.</p>
             </div>
           </div>
           <div class="decl">
@@ -3821,12 +4661,14 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn EpisodicSampler::new(ArrayView[Int32], n_way~ : Int32, k_shot~ : Int32, q_query~ : Int32, episodes~ : Int32, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Construct an N-way K-shot episodic sampler.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn EpisodicSampler::sample_episodes(Self, Int32) -&gt; Array[EpisodicTask]</pre>
+            <p class="decl-doc">Sample `episodes` deterministic few-shot tasks for `epoch`.</p>
             </div>
           </div>
           <div class="decl">
@@ -3852,6 +4694,7 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn RandomSampler::new(Int32, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Construct a random permutation sampler over `0..&lt;n`.</p>
             </div>
           </div>
           <div class="decl">
@@ -3872,6 +4715,7 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn SequentialSampler::new(Int32) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Construct a sequential sampler over `0..&lt;n`.</p>
             </div>
           </div>
           <div class="decl">
@@ -3894,12 +4738,46 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn StratifiedBatchSampler::new(ArrayView[Int32], batch_size~ : Int32, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Construct a stratified batch sampler preserving class balance across batches.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">impl</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub impl BatchSampler for StratifiedBatchSampler</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">struct</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub struct StratifiedReservoir[T] {
+  cap : Int32
+  seed : UInt64
+  buckets : Map[String, Array[T]]
+  seen : Map[String, Int32]
+  mut step : UInt64
+}</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StratifiedReservoir::get(Self[T], String) -&gt; Array[T]</pre>
+            <p class="decl-doc">Snapshot retained items for a given `stratum`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StratifiedReservoir::new(Int32, seed? : UInt64) -&gt; Self[T] raise @col.Refused</pre>
+            <p class="decl-doc">Construct a new empty `StratifiedReservoir` with per-stratum capacity `cap`.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn[T] StratifiedReservoir::push(Self[T], String, T) -&gt; Unit</pre>
+            <p class="decl-doc">Feed one `(stratum, item)` observation into the reservoir in `O(1)` time.</p>
             </div>
           </div>
           <div class="decl">
@@ -3924,6 +4802,7 @@
             <span class="decl-kind">fn</span>
             <div>
               <pre class="decl-sig" data-nocheck>pub fn WeightedRandomSampler::new(ArrayView[Double], num_samples~ : Int32, seed? : UInt64) -&gt; Self raise @col.Refused</pre>
+            <p class="decl-doc">Construct a weighted random sampler with replacement.</p>
             </div>
           </div>
           <div class="decl">
@@ -3950,7 +4829,7 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/split" id="pkg-split">
-          <div class="subschedule-head"><h2>moondata/split</h2><span class="count">Sub-schedule 10 · 10 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/split</h2><span class="count">Sub-schedule 10 · 12 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
@@ -3975,8 +4854,22 @@
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
+              <pre class="decl-sig" data-nocheck>pub fn purged_k_fold(Int32, n_splits~ : Int32, purge_gap? : Int32, embargo_pct? : Double) -&gt; Array[FoldSplit] raise @col.Refused</pre>
+            <p class="decl-doc">Purged K-Fold cross-validation with symmetric `purge_gap` and post-validation `embargo_pct` to prevent label overlap and temporal leakage in financial/panel datasets.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
               <pre class="decl-sig" data-nocheck>pub fn repeated_stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, n_repeats~ : Int32, seed? : UInt64) -&gt; Array[FoldSplit] raise @col.Refused</pre>
             <p class="decl-doc">Repeated Stratified K-Fold with independent deterministic seeds per repeat.</p>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">fn</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub fn sliding_window_split(Int32, train_size~ : Int32, val_size~ : Int32, step? : Int32, gap? : Int32) -&gt; Array[FoldSplit] raise @col.Refused</pre>
+            <p class="decl-doc">Rolling sliding-window temporal split with fixed `train_size`, `val_size`, `step`, and `gap`.</p>
             </div>
           </div>
           <div class="decl">
@@ -4025,31 +4918,49 @@
           </div>
         </section>
         <section class="subschedule" data-pkg="moonbitstack/moondata/sql" id="pkg-sql">
-          <div class="subschedule-head"><h2>moondata/sql</h2><span class="count">Sub-schedule 11 · 4 declarations</span></div>
+          <div class="subschedule-head"><h2>moondata/sql</h2><span class="count">Sub-schedule 11 · 7 declarations</span></div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
-              <pre class="decl-sig" data-nocheck>pub fn from_rows(Array[String], Array[@moondb.Row]) -&gt; @col.DataFrame raise @col.Refused</pre>
+              <pre class="decl-sig" data-nocheck>pub fn from_rows(Array[String], Array[@spec.Row]) -&gt; @col.DataFrame raise @col.Refused</pre>
             <p class="decl-doc">Convert `moondb.Row` results into a `DataFrame`.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">decl</span>
             <div>
-              <pre class="decl-sig" data-nocheck>pub async fn read_sql(&amp;@moondb.AsyncDriver, String, Array[String], params? : Array[@moondb.Value]) -&gt; @col.DataFrame</pre>
+              <pre class="decl-sig" data-nocheck>pub async fn ingest_sql(&amp;@spec.AsyncBulkIngest, @col.DataFrame) -&gt; Int64</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">decl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub async fn read_sql(&amp;@spec.AsyncDriver, String, Array[String], params? : Array[@spec.Value]) -&gt; @col.DataFrame</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">decl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub async fn scan_sql(&amp;@spec.AsyncDriver, String, Array[String], batch_size? : Int32, params? : Array[@spec.Value], (@col.DataFrame) -&gt; Unit raise @col.Refused) -&gt; Int64</pre>
+            </div>
+          </div>
+          <div class="decl">
+            <span class="decl-kind">decl</span>
+            <div>
+              <pre class="decl-sig" data-nocheck>pub async fn scan_sql_arrow(&amp;@spec.AsyncArrowSource, String, params? : Array[@spec.Value], limit? : Int32) -&gt; @col.DataFrame</pre>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">fn</span>
             <div>
-              <pre class="decl-sig" data-nocheck>pub fn to_value_rows(@col.DataFrame) -&gt; Array[Array[@moondb.Value]]</pre>
+              <pre class="decl-sig" data-nocheck>pub fn to_value_rows(@col.DataFrame) -&gt; Array[Array[@spec.Value]]</pre>
             <p class="decl-doc">Convert a `DataFrame` into parameter rows of `@moondb.Value` for batched `INSERT`.</p>
             </div>
           </div>
           <div class="decl">
             <span class="decl-kind">decl</span>
             <div>
-              <pre class="decl-sig" data-nocheck>pub async fn write_sql(&amp;@moondb.AsyncDriver, String, @col.DataFrame) -&gt; Int64</pre>
+              <pre class="decl-sig" data-nocheck>pub async fn write_sql(&amp;@spec.AsyncDriver, String, @col.DataFrame) -&gt; Int64</pre>
             </div>
           </div>
         </section>
@@ -4060,7 +4971,7 @@
 
   <footer class="colophon">
     <div>
-      <span>moondata · v0.3.4 · Apache-2.0</span><br />
+      <span>moondata · v0.4.0 · Apache-2.0</span><br />
       <span class="set" data-en="Set in Bodoni Moda, Newsreader and IBM Plex Mono" data-zh="字体：Bodoni Moda、Newsreader、IBM Plex Mono">Set in Bodoni Moda, Newsreader and IBM Plex Mono</span>
     </div>
     <div class="colophon-links">

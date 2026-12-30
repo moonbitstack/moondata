@@ -1,4 +1,5 @@
 import {
   "moonbitstack/moondata/col",
+  "moonbitstack/moondata/io",
   "moonbitstack/moondb",
 }

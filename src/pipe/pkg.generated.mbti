@@ -15,6 +15,8 @@ pub let default_loader_config : LoaderConfig
 
 pub fn[T] identity_collate() -> Collate[T, Array[T]]
 
+pub fn[T] sample_mux(Array[DataPipe[T]], Array[Double], seed? : UInt64) -> DataPipe[T]
+
 // Errors
 
 // Types and methods
@@ -92,6 +94,15 @@ pub(all) struct LoaderState {
   cursor : Int32
   seed : UInt64
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PipeBudget {
+  max_bytes : Int64
+  mut used_bytes : Int64
+}
+pub fn PipeBudget::new(Int64) -> Self raise @col.Refused
+pub fn PipeBudget::release(Self, Int64) -> Unit
+pub fn PipeBudget::try_reserve(Self, Int64) -> Bool
 
 // Type aliases
 

@@ -7,5 +7,6 @@ import {
   "moonbitstack/moongraph",
   "moonbitstack/moongraph/dag",
   "moonbitstack/moonjson",
+  "moonbitstack/moonsync",
   "moonbitlang/core/json",
 }

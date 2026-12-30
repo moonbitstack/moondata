@@ -113,3 +113,111 @@ pub fn cow_index_in_bounds(
 } {
   idx >= 0 && idx < len
 }
+
+///|
+pub fn arrow_align64_bound(
+  n : Int32,
+) -> Int32 where {
+  proof_require: n >= 0 && n <= 1_000_000_000,
+  proof_ensure: aligned => aligned >= n && aligned - n < 64 && aligned % 64 == 0,
+} {
+  if n == 0 {
+    0
+  } else {
+    let rem = n % 64
+    if rem == 0 {
+      n
+    } else {
+      n + (64 - rem)
+    }
+  }
+}
+
+///|
+pub fn parquet_range_skip_sound(
+  page_max : Int32,
+  threshold : Int32,
+) -> Bool where {
+  proof_ensure: skip => !skip || page_max <= threshold,
+} {
+  page_max <= threshold
+}
+
+///|
+pub fn purged_embargo_disjoint(
+  val_end : Int32,
+  purge_gap : Int32,
+  embargo : Int32,
+) -> Int32 where {
+  proof_require: val_end >= 0 &&
+  purge_gap >= 0 &&
+  embargo >= 0 &&
+  val_end <= 1_000_000 &&
+  purge_gap <= 1_000_000 &&
+  embargo <= 1_000_000,
+  proof_ensure: next_train => {
+    next_train >= val_end && next_train == val_end + purge_gap + embargo
+  },
+} {
+  val_end + purge_gap + embargo
+}
+
+///|
+pub fn ephemeral_retention_zero(
+  active : Int32,
+) -> Int32 where {
+  proof_require: active >= 0,
+  proof_ensure: after => after == 0,
+} {
+  let _ = active
+  0
+}
+
+///|
+pub fn pipe_budget_safe(
+  used : Int32,
+  req : Int32,
+  cap : Int32,
+) -> Bool where {
+  proof_require: used >= 0 &&
+  req >= 0 &&
+  cap >= 0 &&
+  used <= 1_000_000_000 &&
+  req <= 1_000_000_000,
+  proof_ensure: ok => !ok || used + req <= cap,
+} {
+  used + req <= cap
+}
+
+///|
+pub fn reservoir_cap_bound(
+  stream_len : Int32,
+  k : Int32,
+) -> Int32 where {
+  proof_require: stream_len >= 0 && k >= 0,
+  proof_ensure: kept => kept >= 0 && kept <= k && kept <= stream_len,
+} {
+  if stream_len < k {
+    stream_len
+  } else {
+    k
+  }
+}
+
+///|
+pub fn knob_clamp_idempotent(
+  v : Int32,
+  lo : Int32,
+  hi : Int32,
+) -> Int32 where {
+  proof_require: lo <= hi,
+  proof_ensure: r => r >= lo && r <= hi,
+} {
+  if v < lo {
+    lo
+  } else if v > hi {
+    hi
+  } else {
+    v
+  }
+}

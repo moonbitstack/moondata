@@ -12,6 +12,7 @@ pub(all) suberror Refused {
 }
 
 ///|
+/// Human-readable error message describing the refusal or limit failure.
 pub fn Refused::message(self : Refused) -> String {
   match self {
     MissingColumn(name) => "missing column: \"\{name}\""
@@ -22,4 +23,23 @@ pub fn Refused::message(self : Refused) -> String {
     Exceeded(limit~, got~) => "limit exceeded: limit=\{limit}, got=\{got}"
     Broken(msg) => "broken state: \{msg}"
   }
+}
+
+///|
+/// Map a `Refused` error to the cross-stack `@moonward.ErrorClass`.
+pub fn Refused::error_class(self : Refused) -> @moonward.ErrorClass {
+  match self {
+    Exceeded(..) => @moonward.ErrorClass::Exceeded
+    Broken(_) => @moonward.ErrorClass::Broken
+    MissingColumn(_)
+    | DuplicateColumn(_)
+    | ShapeMismatch(_)
+    | TypeMismatch(_)
+    | Malformed(_) => @moonward.ErrorClass::Refused
+  }
+}
+
+///|
+pub impl @moonward.ErrorClassified for Refused with fn error_class(self) {
+  Refused::error_class(self)
 }

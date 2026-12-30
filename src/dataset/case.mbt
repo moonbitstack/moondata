@@ -115,7 +115,7 @@ pub fn CaseDataset::to_json_string(self : CaseDataset) -> String {
 pub fn CaseDataset::from_json_string(
   text : StringView,
 ) -> CaseDataset raise @col.Refused {
-  let root = @moonjson.loads(text, @moonjson.strict) catch {
+  let root = @moonjson.loads(text, flavor=@moonjson.strict) catch {
     err => raise @col.Malformed("invalid case dataset json: \{err.message()}")
   }
   let items = match @moonjson.as_array(root) {

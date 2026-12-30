@@ -7,6 +7,9 @@ import {
 }
 
 // Values
+pub fn[T] reservoir_sample(ArrayView[T], Int32, seed? : UInt64) -> Array[T] raise @col.Refused
+
+pub fn[T] weighted_reservoir_sample(ArrayView[T], ArrayView[Double], Int32, seed? : UInt64) -> Array[T] raise @col.Refused
 
 // Errors
 
@@ -69,6 +72,17 @@ pub struct StratifiedBatchSampler {
 }
 pub fn StratifiedBatchSampler::new(ArrayView[Int32], batch_size~ : Int32, seed? : UInt64) -> Self raise @col.Refused
 pub impl BatchSampler for StratifiedBatchSampler
+
+pub struct StratifiedReservoir[T] {
+  cap : Int32
+  seed : UInt64
+  buckets : Map[String, Array[T]]
+  seen : Map[String, Int32]
+  mut step : UInt64
+}
+pub fn[T] StratifiedReservoir::get(Self[T], String) -> Array[T]
+pub fn[T] StratifiedReservoir::new(Int32, seed? : UInt64) -> Self[T] raise @col.Refused
+pub fn[T] StratifiedReservoir::push(Self[T], String, T) -> Unit
 
 pub struct WeightedRandomSampler {
   probs : Array[Double]

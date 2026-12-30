@@ -25,560 +25,31 @@ pub struct Series {
 }
 
 ///|
-pub fn Series::from_i64(name : String, values : Array[Int64]) -> Series {
-  {
-    name,
-    dtype: Int64,
-    valid: Array::make(values.length(), true),
-    data: I64(values.copy()),
-  }
-}
-
-///|
-pub fn Series::from_f64(name : String, values : Array[Double]) -> Series {
-  {
-    name,
-    dtype: Float64,
-    valid: Array::make(values.length(), true),
-    data: F64(values.copy()),
-  }
-}
-
-///|
-pub fn Series::from_bool(name : String, values : Array[Bool]) -> Series {
-  {
-    name,
-    dtype: Bool,
-    valid: Array::make(values.length(), true),
-    data: Bool(values.copy()),
-  }
-}
-
-///|
-pub fn Series::from_str(name : String, values : Array[String]) -> Series {
-  {
-    name,
-    dtype: Str,
-    valid: Array::make(values.length(), true),
-    data: Str(values.copy()),
-  }
-}
-
-///|
-pub fn Series::from_dates(name : String, days : Array[Int32]) -> Series {
-  {
-    name,
-    dtype: Date,
-    valid: Array::make(days.length(), true),
-    data: Date(days.copy()),
-  }
-}
-
-///|
-pub fn Series::from_timestamps(name : String, millis : Array[Int64]) -> Series {
-  {
-    name,
-    dtype: Timestamp,
-    valid: Array::make(millis.length(), true),
-    data: Timestamp(millis.copy()),
-  }
-}
-
-///|
-pub fn Series::from_binary(name : String, values : Array[Bytes]) -> Series {
-  {
-    name,
-    dtype: Binary,
-    valid: Array::make(values.length(), true),
-    data: Binary(values.copy()),
-  }
-}
-
-///|
-pub fn Series::from_i32(name : String, values : Array[Int32]) -> Series {
-  {
-    name,
-    dtype: Int32,
-    valid: Array::make(values.length(), true),
-    data: I32(values.copy()),
-  }
-}
-
-///|
-pub fn Series::from_f32(name : String, values : Array[Float]) -> Series {
-  {
-    name,
-    dtype: Float32,
-    valid: Array::make(values.length(), true),
-    data: F32(values.copy()),
-  }
-}
-
-///|
-pub fn Series::from_categorical(
-  name : String,
-  labels : Array[String],
-) -> Series {
-  let codes : Array[Int32] = []
-  let dict : Array[String] = []
-  let seen : Map[String, Int32] = Map([])
-  for lbl in labels {
-    let code = match seen.get(lbl) {
-      Some(c) => c
-      None => {
-        let c = dict.length()
-        dict.push(lbl)
-        seen[lbl] = c
-        c
-      }
-    }
-    codes.push(code)
-  }
-  {
-    name,
-    dtype: Categorical,
-    valid: Array::make(labels.length(), true),
-    data: Cat(codes, dict),
-  }
-}
-
-///|
-pub fn Series::from_fixed_list(
-  name : String,
-  dim : Int32,
-  rows : Array[Array[Float]],
-) -> Series raise Refused {
-  if dim <= 0 {
-    raise ShapeMismatch("FixedList dimension must be positive, got \{dim}")
-  }
-  let out : Array[Array[Float]] = []
-  for r in rows {
-    if r.length() != dim {
-      raise ShapeMismatch("expected FixedList(\{dim}), got \{r.length()}")
-    }
-    out.push(r.copy())
-  }
-  {
-    name,
-    dtype: FixedList(dim),
-    valid: Array::make(rows.length(), true),
-    data: Vec(out),
-  }
-}
-
-///|
-pub fn Series::from_i64_opt(name : String, values : Array[Int64?]) -> Series {
-  let valid : Array[Bool] = []
-  let out : Array[Int64] = []
-  for v in values {
-    match v {
-      Some(x) => {
-        valid.push(true)
-        out.push(x)
-      }
-      None => {
-        valid.push(false)
-        out.push(0L)
-      }
-    }
-  }
-  { name, dtype: Int64, valid, data: I64(out), }
-}
-
-///|
-pub fn Series::from_f64_opt(name : String, values : Array[Double?]) -> Series {
-  let valid : Array[Bool] = []
-  let out : Array[Double] = []
-  for v in values {
-    match v {
-      Some(x) => {
-        valid.push(true)
-        out.push(x)
-      }
-      None => {
-        valid.push(false)
-        out.push(0.0)
-      }
-    }
-  }
-  { name, dtype: Float64, valid, data: F64(out), }
-}
-
-///|
-pub fn Series::from_bool_opt(name : String, values : Array[Bool?]) -> Series {
-  let valid : Array[Bool] = []
-  let out : Array[Bool] = []
-  for v in values {
-    match v {
-      Some(x) => {
-        valid.push(true)
-        out.push(x)
-      }
-      None => {
-        valid.push(false)
-        out.push(false)
-      }
-    }
-  }
-  { name, dtype: Bool, valid, data: Bool(out), }
-}
-
-///|
-pub fn Series::from_str_opt(name : String, values : Array[String?]) -> Series {
-  let valid : Array[Bool] = []
-  let out : Array[String] = []
-  for v in values {
-    match v {
-      Some(x) => {
-        valid.push(true)
-        out.push(x)
-      }
-      None => {
-        valid.push(false)
-        out.push("")
-      }
-    }
-  }
-  { name, dtype: Str, valid, data: Str(out), }
-}
-
-///|
-pub fn Series::from_scalars(
-  name : String,
-  dtype : DType,
-  scalars : Array[Scalar],
-) -> Series raise Refused {
-  let valid : Array[Bool] = []
-  match dtype {
-    Int64 => {
-      let out : Array[Int64] = []
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            out.push(0L)
-          }
-          _ =>
-            match s.as_i64() {
-              Some(v) => {
-                valid.push(true)
-                out.push(v)
-              }
-              None => raise TypeMismatch("cannot coerce scalar to i64")
-            }
-        }
-      }
-      { name, dtype, valid, data: I64(out), }
-    }
-    Float64 => {
-      let out : Array[Double] = []
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            out.push(0.0)
-          }
-          _ =>
-            match s.as_f64() {
-              Some(v) => {
-                valid.push(true)
-                out.push(v)
-              }
-              None => raise TypeMismatch("cannot coerce scalar to f64")
-            }
-        }
-      }
-      { name, dtype, valid, data: F64(out), }
-    }
-    Bool => {
-      let out : Array[Bool] = []
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            out.push(false)
-          }
-          _ =>
-            match s.as_bool() {
-              Some(v) => {
-                valid.push(true)
-                out.push(v)
-              }
-              None => raise TypeMismatch("cannot coerce scalar to bool")
-            }
-        }
-      }
-      { name, dtype, valid, data: Bool(out), }
-    }
-    Str => {
-      let out : Array[String] = []
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            out.push("")
-          }
-          Str(v) => {
-            valid.push(true)
-            out.push(v)
-          }
-          other => {
-            valid.push(true)
-            out.push(other.to_display())
-          }
-        }
-      }
-      { name, dtype, valid, data: Str(out), }
-    }
-    Date => {
-      let out : Array[Int32] = []
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            out.push(0)
-          }
-          Date(d) => {
-            valid.push(true)
-            out.push(d)
-          }
-          I64(v) => {
-            valid.push(true)
-            out.push(v.to_int())
-          }
-          _ => raise TypeMismatch("cannot coerce scalar to date")
-        }
-      }
-      { name, dtype, valid, data: Date(out), }
-    }
-    Timestamp => {
-      let out : Array[Int64] = []
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            out.push(0L)
-          }
-          Timestamp(t) => {
-            valid.push(true)
-            out.push(t)
-          }
-          I64(v) => {
-            valid.push(true)
-            out.push(v)
-          }
-          _ => raise TypeMismatch("cannot coerce scalar to timestamp")
-        }
-      }
-      { name, dtype, valid, data: Timestamp(out), }
-    }
-    Binary => {
-      let out : Array[Bytes] = []
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            out.push(b"")
-          }
-          Binary(b) => {
-            valid.push(true)
-            out.push(b)
-          }
-          _ => raise TypeMismatch("cannot coerce scalar to binary")
-        }
-      }
-      { name, dtype, valid, data: Binary(out), }
-    }
-    Int32 => {
-      let out : Array[Int32] = []
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            out.push(0)
-          }
-          I32(v) => {
-            valid.push(true)
-            out.push(v)
-          }
-          I64(v) => {
-            valid.push(true)
-            out.push(v.to_int())
-          }
-          _ => raise TypeMismatch("cannot coerce scalar to i32")
-        }
-      }
-      { name, dtype, valid, data: I32(out), }
-    }
-    Float32 => {
-      let out : Array[Float] = []
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            out.push(0.0F)
-          }
-          F32(v) => {
-            valid.push(true)
-            out.push(v)
-          }
-          F64(v) => {
-            valid.push(true)
-            out.push(Float::from_double(v))
-          }
-          I64(v) => {
-            valid.push(true)
-            out.push(Float::from_int64(v))
-          }
-          _ => raise TypeMismatch("cannot coerce scalar to f32")
-        }
-      }
-      { name, dtype, valid, data: F32(out), }
-    }
-    Categorical => {
-      let codes : Array[Int32] = []
-      let dict : Array[String] = []
-      let seen : Map[String, Int32] = Map([])
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            codes.push(-1)
-          }
-          Cat(_, label) | Str(label) => {
-            valid.push(true)
-            let code = match seen.get(label) {
-              Some(c) => c
-              None => {
-                let c = dict.length()
-                dict.push(label)
-                seen[label] = c
-                c
-              }
-            }
-            codes.push(code)
-          }
-          _ => raise TypeMismatch("cannot coerce scalar to categorical")
-        }
-      }
-      { name, dtype, valid, data: Cat(codes, dict), }
-    }
-    FixedList(dim) => {
-      let out : Array[Array[Float]] = []
-      for s in scalars {
-        match s {
-          Null => {
-            valid.push(false)
-            out.push(Array::make(dim, 0.0F))
-          }
-          Vec(v) => {
-            if v.length() != dim {
-              raise ShapeMismatch(
-                "expected FixedList(\{dim}), got \{v.length()}",
-              )
-            }
-            valid.push(true)
-            out.push(v.copy())
-          }
-          _ => raise TypeMismatch("cannot coerce scalar to fixed_list")
-        }
-      }
-      { name, dtype, valid, data: Vec(out), }
-    }
-  }
-}
-
-///|
-pub fn Series::from_ndarray(
-  name : String,
-  nd : @moonvec.NDArray,
-) -> Series raise Refused {
-  let vals = nd.to_doubles() catch {
-    _ => raise Malformed("moonvec conversion failed")
-  }
-  Series::from_f64(name, vals)
-}
-
-///|
-pub fn Series::to_ndarray(self : Series) -> @moonvec.NDArray raise Refused {
-  let out : Array[Double] = []
-  for i in 0..<self.len() {
-    if !self.valid[i] {
-      raise TypeMismatch(
-        "cannot convert series \"\{self.name}\" with nulls to NDArray",
-      )
-    }
-    match self.get(i).as_f64() {
-      Some(v) => out.push(v)
-      None => raise TypeMismatch("column \"\{self.name}\" is not numeric")
-    }
-  }
-  @moonvec.array(out) catch {
-    _ => raise Broken("moonvec array error")
-  }
-}
-
-///|
-/// Return a contiguous 1D `@moonvec.NDArray` view preserving `Float64`/`Float32` dtype.
-/// Rejects columns containing nulls or non-floating dtypes with `Refused`.
-pub fn Series::as_ndarray_view(self : Series) -> @moonvec.NDArray raise Refused {
-  if self.null_count() > 0 {
-    raise TypeMismatch(
-      "cannot view series \"\{self.name}\" with nulls as contiguous NDArray",
-    )
-  }
-  match self.data {
-    F64(a) =>
-      @moonvec.from_doubles(a, [a.length()], dtype=@moonvec.F64) catch {
-        _ => raise Broken("moonvec f64 view failed")
-      }
-    F32(a) => {
-      let n = a.length()
-      let raw = FixedArray::make(n * 4, b'\x00')
-      for i = 0; i < n; i = i + 1 {
-        let bits = a[i].reinterpret_as_uint()
-        let base = i * 4
-        raw[base] = (bits & 0xffU).to_byte()
-        raw[base + 1] = ((bits >> 8) & 0xffU).to_byte()
-        raw[base + 2] = ((bits >> 16) & 0xffU).to_byte()
-        raw[base + 3] = ((bits >> 24) & 0xffU).to_byte()
-      }
-      @moonvec.from_bytes_view(
-        Bytes::from_array(raw[:])[:],
-        [n],
-        dtype=@moonvec.F32,
-      ) catch {
-        _ => raise Broken("moonvec f32 view failed")
-      }
-    }
-    _ =>
-      raise TypeMismatch(
-        "as_ndarray_view requires non-null Float64 or Float32 series, got \{self.dtype.label()}",
-      )
-  }
-}
-
-///|
+/// Column name.
 pub fn Series::name(self : Series) -> String {
   self.name
 }
 
 ///|
+/// Column logical data type.
 pub fn Series::dtype(self : Series) -> DType {
   self.dtype
 }
 
 ///|
+/// Number of rows in the series.
 pub fn Series::len(self : Series) -> Int32 {
   self.valid.length()
 }
 
 ///|
+/// True when the series has zero rows.
 pub fn Series::is_empty(self : Series) -> Bool {
   self.valid.is_empty()
 }
 
 ///|
+/// True when the element at `index` is null or out of bounds.
 pub fn Series::is_null(self : Series, index : Int32) -> Bool {
   if index < 0 || index >= self.valid.length() {
     return true
@@ -587,6 +58,7 @@ pub fn Series::is_null(self : Series, index : Int32) -> Bool {
 }
 
 ///|
+/// Count of null elements in the series.
 pub fn Series::null_count(self : Series) -> Int32 {
   let mut count = 0
   for ok in self.valid {
@@ -598,6 +70,7 @@ pub fn Series::null_count(self : Series) -> Int32 {
 }
 
 ///|
+/// Read the scalar value at `index`, returning `Null` for missing or out-of-bounds slots.
 #alias("_[_]")
 pub fn Series::get(self : Series, index : Int32) -> Scalar {
   if index < 0 || index >= self.valid.length() || !self.valid[index] {
@@ -623,11 +96,29 @@ pub fn Series::get(self : Series, index : Int32) -> Scalar {
 }
 
 ///|
+/// Iterate over all scalars in row order.
+pub fn Series::iter(self : Series) -> Iter[Scalar] {
+  let n = self.len()
+  let mut i = 0
+  Iter(fn() {
+    if i >= n {
+      None
+    } else {
+      let v = self.get(i)
+      i = i + 1
+      Some(v)
+    }
+  })
+}
+
+///|
+/// Return a shallow copy of this series under a new column name.
 pub fn Series::rename(self : Series, name : String) -> Series {
   { ..self, name, }
 }
 
 ///|
+/// Slice `len` rows starting at `offset`, clamped to series bounds.
 pub fn Series::slice(self : Series, offset : Int32, len : Int32) -> Series {
   let n = self.len()
   let start = if offset < 0 { 0 } else if offset > n { n } else { offset }
@@ -661,6 +152,7 @@ pub fn Series::slice_view(
 }
 
 ///|
+/// Gather rows at `indices`; negative or out-of-range indices produce nulls.
 pub fn Series::take(self : Series, indices : Array[Int32]) -> Series {
   let n = self.len()
   let valid : Array[Bool] = []
@@ -821,6 +313,7 @@ pub fn Series::take(self : Series, indices : Array[Int32]) -> Series {
 }
 
 ///|
+/// Filter rows using a boolean mask of equal length.
 pub fn Series::filter_mask(
   self : Series,
   mask : Array[Bool],
@@ -837,250 +330,4 @@ pub fn Series::filter_mask(
     }
   }
   self.take(indices)
-}
-
-///|
-pub fn Series::cast(self : Series, target : DType) -> Series raise Refused {
-  if self.dtype == target {
-    return self
-  }
-  let scalars : Array[Scalar] = []
-  for i in 0..<self.len() {
-    scalars.push(self.get(i))
-  }
-  Series::from_scalars(self.name, target, scalars)
-}
-
-///|
-pub fn Series::fill_null(self : Series, value : Scalar) -> Series raise Refused {
-  let scalars : Array[Scalar] = []
-  for i in 0..<self.len() {
-    let s = self.get(i)
-    scalars.push(if s == Null { value } else { s })
-  }
-  Series::from_scalars(self.name, self.dtype, scalars)
-}
-
-///|
-pub fn Series::drop_nulls(self : Series) -> Series {
-  let indices : Array[Int32] = []
-  for i, ok in self.valid {
-    if ok {
-      indices.push(i)
-    }
-  }
-  self.take(indices)
-}
-
-///|
-pub fn Series::unique(self : Series) -> Series {
-  let seen : Map[String, Bool] = Map([])
-  let indices : Array[Int32] = []
-  for i in 0..<self.len() {
-    let key = if self.valid[i] {
-      "v:" + self.get(i).to_display()
-    } else {
-      "null"
-    }
-    if !seen.contains(key) {
-      seen[key] = true
-      indices.push(i)
-    }
-  }
-  self.take(indices)
-}
-
-///|
-pub fn Series::n_unique(self : Series) -> Int32 {
-  self.unique().len()
-}
-
-///|
-pub fn Series::count(self : Series) -> Int32 {
-  let mut c = 0
-  for ok in self.valid {
-    if ok {
-      c = c + 1
-    }
-  }
-  c
-}
-
-///|
-pub fn Series::sum(self : Series) -> Scalar {
-  if self.dtype == Int64 {
-    let mut acc = 0L
-    let mut has = false
-    for i in 0..<self.len() {
-      match self.get(i) {
-        I64(v) => {
-          acc = acc + v
-          has = true
-        }
-        _ => ()
-      }
-    }
-    return if has { I64(acc) } else { Null }
-  }
-  let mut acc = 0.0
-  let mut has = false
-  for i in 0..<self.len() {
-    match self.get(i).as_f64() {
-      Some(v) => {
-        acc = acc + v
-        has = true
-      }
-      None => ()
-    }
-  }
-  if has {
-    F64(acc)
-  } else {
-    Null
-  }
-}
-
-///|
-pub fn Series::mean(self : Series) -> Scalar {
-  let mut acc = 0.0
-  let mut cnt = 0
-  for i in 0..<self.len() {
-    match self.get(i).as_f64() {
-      Some(v) => {
-        acc = acc + v
-        cnt = cnt + 1
-      }
-      None => ()
-    }
-  }
-  if cnt == 0 {
-    Null
-  } else {
-    F64(acc / cnt.to_double())
-  }
-}
-
-///|
-pub fn Series::min(self : Series) -> Scalar {
-  let mut best = Null
-  for i in 0..<self.len() {
-    let s = self.get(i)
-    if s == Null {
-      continue
-    }
-    if best == Null || s.compare(best) < 0 {
-      best = s
-    }
-  }
-  best
-}
-
-///|
-pub fn Series::max(self : Series) -> Scalar {
-  let mut best = Null
-  for i in 0..<self.len() {
-    let s = self.get(i)
-    if s == Null {
-      continue
-    }
-    if best == Null || s.compare(best) > 0 {
-      best = s
-    }
-  }
-  best
-}
-
-///|
-pub fn Series::std(self : Series) -> Scalar {
-  let mut sum = 0.0
-  let mut cnt = 0
-  for i in 0..<self.len() {
-    match self.get(i).as_f64() {
-      Some(v) => {
-        sum = sum + v
-        cnt = cnt + 1
-      }
-      None => ()
-    }
-  }
-  if cnt <= 1 {
-    return Null
-  }
-  let mean = sum / cnt.to_double()
-  let mut sq = 0.0
-  for i in 0..<self.len() {
-    match self.get(i).as_f64() {
-      Some(v) => {
-        let d = v - mean
-        sq = sq + d * d
-      }
-      None => ()
-    }
-  }
-  F64((sq / (cnt - 1).to_double()).sqrt())
-}
-
-///|
-pub fn Series::rolling_sum(self : Series, window : Int32) -> Series {
-  let w = if window < 1 { 1 } else { window }
-  let out : Array[Double?] = []
-  for i in 0..<self.len() {
-    if i + 1 < w {
-      out.push(None)
-    } else {
-      let mut acc = 0.0
-      let mut ok = true
-      for j in (i + 1 - w)..<=i {
-        match self.get(j).as_f64() {
-          Some(v) => acc = acc + v
-          None => {
-            ok = false
-            break
-          }
-        }
-      }
-      out.push(if ok { Some(acc) } else { None })
-    }
-  }
-  Series::from_f64_opt(self.name, out)
-}
-
-///|
-pub fn Series::rolling_mean(self : Series, window : Int32) -> Series {
-  let w = if window < 1 { 1 } else { window }
-  let summed = self.rolling_sum(w)
-  let out : Array[Double?] = []
-  for i in 0..<summed.len() {
-    match summed.get(i).as_f64() {
-      Some(v) => out.push(Some(v / w.to_double()))
-      None => out.push(None)
-    }
-  }
-  Series::from_f64_opt(self.name, out)
-}
-
-///|
-pub fn Series::shift(self : Series, offset : Int32) -> Series {
-  let indices : Array[Int32] = []
-  for i in 0..<self.len() {
-    indices.push(i - offset)
-  }
-  self.take(indices)
-}
-
-///|
-pub fn Series::rank(self : Series) -> Series {
-  let n = self.len()
-  let order : Array[Int32] = []
-  for i in 0..<n {
-    if self.valid[i] {
-      order.push(i)
-    }
-  }
-  order.sort_by(fn(a, b) { self.get(a).compare(self.get(b)) })
-  let out : Array[Int64?] = Array::make(n, None)
-  for pos, idx in order {
-    out[idx] = Some((pos + 1).to_int64())
-  }
-  Series::from_i64_opt(self.name, out)
 }

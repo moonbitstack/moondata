@@ -14,7 +14,11 @@ pub fn k_fold(Int32, n_splits~ : Int32, shuffle? : Bool, seed? : UInt64) -> Arra
 
 pub fn leave_one_out(Int32) -> Array[FoldSplit] raise @col.Refused
 
+pub fn purged_k_fold(Int32, n_splits~ : Int32, purge_gap? : Int32, embargo_pct? : Double) -> Array[FoldSplit] raise @col.Refused
+
 pub fn repeated_stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, n_repeats~ : Int32, seed? : UInt64) -> Array[FoldSplit] raise @col.Refused
+
+pub fn sliding_window_split(Int32, train_size~ : Int32, val_size~ : Int32, step? : Int32, gap? : Int32) -> Array[FoldSplit] raise @col.Refused
 
 pub fn stratified_group_k_fold(ArrayView[Int32], ArrayView[Int32], n_splits~ : Int32, seed? : UInt64) -> Array[FoldSplit] raise @col.Refused
 

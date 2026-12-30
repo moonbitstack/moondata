@@ -9,7 +9,11 @@ import {
 // Values
 pub fn col(String) -> Expr
 
+pub fn count_common_exprs(Array[Expr]) -> Int32
+
 pub fn explain_plan(LogicalPlan) -> String
+
+pub fn expr_key(Expr) -> String
 
 pub fn fold_expr(Expr) -> Expr
 
@@ -68,6 +72,14 @@ pub(all) enum BinOp {
   Ge
   And
   Or
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ClosedSide {
+  Left
+  Right
+  Both
+  Neither
 }
 
 #derive(Eq, @debug.Debug)
@@ -236,6 +248,21 @@ pub(all) enum UnaryOp {
   IsNull
   IsNotNull
   Abs
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WindowBound {
+  UnboundedPreceding
+  Preceding(Int64)
+  CurrentRow
+  Following(Int64)
+  UnboundedFollowing
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WindowFrame {
+  RowsBetween(WindowBound, WindowBound)
+  RangeBetween(WindowBound, WindowBound)
 }
 
 // Type aliases

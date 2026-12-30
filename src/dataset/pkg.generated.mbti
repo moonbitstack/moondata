@@ -4,6 +4,7 @@ package "moonbitstack/moondata/dataset"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moondata/col",
+  "moonbitstack/moonsync",
   "moonbitstack/moonvar/slice",
   "moonbitstack/moonvec",
   "moonbitstack/moonvec/ragged",
@@ -105,6 +106,15 @@ pub fn[T] Dataset::fingerprint(Self[T]) -> String
 pub fn[T] Dataset::get(Self[T], Int32) -> T raise @col.Refused
 pub fn[T] Dataset::length(Self[T]) -> Int32
 pub fn[T] Dataset::new(Int32, (Int32) -> T raise @col.Refused, fingerprint? : String) -> Self[T] raise @col.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DatasetMode {
+  Eager
+  Lazy(cache_limit~ : Int32)
+  Ephemeral
+  Cow
+}
+pub fn DatasetMode::to_policy(Self) -> LoadPolicy
 
 #derive(Eq, @debug.Debug)
 pub(all) struct EvalCase {
@@ -228,6 +238,7 @@ pub fn[T] StorageDataset::to_lazy(Self[T], cache_limit? : Int32) -> Self[T] rais
 pub fn[T] StorageDataset::to_ondemand(Self[T]) -> Self[T] raise @col.Refused
 pub fn[T, R] StorageDataset::with_batch(Self[T], ArrayView[Int32], (Array[T]) -> R raise @col.Refused) -> R raise @col.Refused
 pub fn[T, R] StorageDataset::with_item(Self[T], Int32, (T) -> R raise @col.Refused) -> R raise @col.Refused
+pub impl[T] @moonsync.Closable for StorageDataset[T]
 
 pub struct SubsetDataset[T] {
   base : Dataset[T]

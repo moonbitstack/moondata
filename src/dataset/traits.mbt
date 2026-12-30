@@ -272,3 +272,13 @@ pub fn[T] SubsetDataset::fingerprint(self : SubsetDataset[T]) -> String {
 pub fn[T] SubsetDataset::as_dataset(self : SubsetDataset[T]) -> Dataset[T] {
   { len: self.indices.length(), getter: i => self.at(i), fp: self.fp, }
 }
+
+///|
+/// Unified four-state dataset memory lifecycle (`Eager` / `Lazy` / `Ephemeral` / `Cow`).
+#derive(Eq, Debug)
+pub(all) enum DatasetMode {
+  Eager
+  Lazy(cache_limit~ : Int32)
+  Ephemeral
+  Cow
+}

@@ -255,3 +255,19 @@ pub fn[T] StorageDataset::fingerprint(self : StorageDataset[T]) -> String {
 pub fn[T] StorageDataset::as_dataset(self : StorageDataset[T]) -> Dataset[T] {
   { len: self.length(), getter: i => self.at(i), fp: self.fingerprint(), }
 }
+
+///|
+/// Convert a 4-state `DatasetMode` to its backing `LoadPolicy`.
+pub fn DatasetMode::to_policy(self : DatasetMode) -> LoadPolicy {
+  match self {
+    Eager => Eager
+    Lazy(cache_limit~) => Lazy(cache_limit~)
+    Ephemeral | Cow => OnDemand
+  }
+}
+
+///|
+pub impl[T] @moonsync.Closable for StorageDataset[T] with fn close_sync(self) {
+  self.cache.clear()
+  self.cache_order.clear()
+}

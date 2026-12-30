@@ -14,6 +14,8 @@ import {
 }
 
 // Values
+pub fn align64(Int32) -> Int32
+
 pub fn col(String) -> @expr.Expr
 
 pub fn collect(@expr.LazyFrame, optimize? : Bool) -> @col.DataFrame raise @col.Refused
@@ -24,9 +26,19 @@ pub fn collect_dask(@expr.LazyFrame, chunk_size? : Int32, threads? : Int32, opti
 
 pub fn collect_plan(@expr.LogicalPlan, optimize? : Bool) -> @col.DataFrame raise @col.Refused
 
+pub let default_arrow_options : @io.ArrowOptions
+
+pub let default_json_options : @io.JsonOptions
+
 pub let default_loader_config : @pipe.LoaderConfig
 
 pub let default_parquet_options : @io.ParquetOptions
+
+pub fn eval_window_frame(@col.Series, @col.Series, @expr.WindowFrame, @expr.AggOp) -> @col.Series raise @col.Refused
+
+pub fn ewm_mean(@col.Series, alpha~ : Double) -> @col.Series raise @col.Refused
+
+pub fn group_by_dynamic(@col.DataFrame, String, every_ms~ : Int64, period_ms? : Int64, offset_ms? : Int64, closed? : @expr.ClosedSide, aggs~ : Array[@expr.Expr]) -> @col.DataFrame raise @col.Refused
 
 pub fn group_k_fold(ArrayView[Int32], n_splits~ : Int32) -> Array[@split.FoldSplit] raise @col.Refused
 
@@ -46,13 +58,19 @@ pub fn lit_null() -> @expr.Expr
 
 pub fn lit_str(String) -> @expr.Expr
 
+pub fn purged_k_fold(Int32, n_splits~ : Int32, purge_gap? : Int32, embargo_pct? : Double) -> Array[@split.FoldSplit] raise @col.Refused
+
+pub fn read_arrow_stream(BytesView, limit? : Int32) -> @col.DataFrame raise @col.Refused
+
 pub fn read_csv(StringView, options? : @io.CsvOptions) -> @col.DataFrame raise @col.Refused
+
+pub fn read_feather(BytesView, limit? : Int32) -> @col.DataFrame raise @col.Refused
 
 pub fn read_ipc(BytesView, limit? : Int32) -> @col.DataFrame raise @col.Refused
 
 pub fn read_json(StringView) -> @col.DataFrame raise @col.Refused
 
-pub fn read_ndjson(StringView) -> @col.DataFrame raise @col.Refused
+pub fn read_ndjson(StringView, options? : @io.JsonOptions) -> @col.DataFrame raise @col.Refused
 
 pub fn read_parquet(BytesView, columns? : Array[String], predicate? : @io.ParquetPredicate, limit? : Int32) -> @col.DataFrame raise @col.Refused
 
@@ -60,7 +78,13 @@ pub fn read_parquet_meta(BytesView) -> @io.ParquetMeta raise @col.Refused
 
 pub fn repeated_stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, n_repeats~ : Int32, seed? : UInt64) -> Array[@split.FoldSplit] raise @col.Refused
 
+pub fn[T] reservoir_sample(ArrayView[T], Int32, seed? : UInt64) -> Array[T] raise @col.Refused
+
+pub fn[T] sample_mux(Array[@pipe.DataPipe[T]], Array[Double], seed? : UInt64) -> @pipe.DataPipe[T]
+
 pub fn scan_csv(&@slice.ByteSource, chunk_rows? : Int32, options? : @io.CsvOptions) -> @io.StreamFrame
+
+pub fn scan_ndjson(&@slice.ByteSource, chunk_rows? : Int32, options? : @io.JsonOptions) -> @io.StreamFrame
 
 pub fn scan_parquet(&@slice.ByteSource, columns? : Array[String], predicate? : @io.ParquetPredicate, limit? : Int32) -> @io.StreamFrame
 
@@ -70,6 +94,8 @@ pub fn sink_ndjson(@io.StreamFrame, &@io.ByteSink) -> Int64 raise @col.Refused
 
 pub fn sink_parquet(@io.StreamFrame, &@io.ByteSink, options? : @io.ParquetOptions) -> Int64 raise @col.Refused
 
+pub fn sliding_window_split(Int32, train_size~ : Int32, val_size~ : Int32, step? : Int32, gap? : Int32) -> Array[@split.FoldSplit] raise @col.Refused
+
 pub fn stratified_group_k_fold(ArrayView[Int32], ArrayView[Int32], n_splits~ : Int32, seed? : UInt64) -> Array[@split.FoldSplit] raise @col.Refused
 
 pub fn stratified_k_fold(ArrayView[Int32], n_splits~ : Int32, shuffle? : Bool, seed? : UInt64) -> Array[@split.FoldSplit] raise @col.Refused
@@ -78,9 +104,15 @@ pub fn time_series_split(Int32, n_splits~ : Int32, gap? : Int32, max_train_size?
 
 pub fn train_val_test_split(Int32, val_ratio? : Double, test_ratio? : Double, seed? : UInt64, stratify? : ArrayView[Int32], groups? : ArrayView[Int32]) -> (Array[Int32], Array[Int32], Array[Int32]) raise @col.Refused
 
+pub fn[T] weighted_reservoir_sample(ArrayView[T], ArrayView[Double], Int32, seed? : UInt64) -> Array[T] raise @col.Refused
+
 pub fn when(@expr.Expr, then_expr~ : @expr.Expr, otherwise_expr~ : @expr.Expr) -> @expr.Expr
 
+pub fn write_arrow_stream(@col.DataFrame, compress? : Bool) -> Bytes
+
 pub fn write_csv(@col.DataFrame, options? : @io.CsvOptions) -> String
+
+pub fn write_feather(@col.DataFrame, options? : @io.ArrowOptions) -> Bytes
 
 pub fn write_ipc(@col.DataFrame, compress? : Bool) -> Bytes
 
@@ -99,6 +131,8 @@ pub using @expr {type AggOp}
 
 pub using @dataset {type ArrayDataset}
 
+pub using @io {type ArrowOptions}
+
 pub using @expr {type AsofStrategy}
 
 pub using @sample {type BucketByLengthSampler}
@@ -107,9 +141,13 @@ pub using @io {type BufferSink}
 
 pub using @dataset {type CaseDataset}
 
+pub using @expr {type ClosedSide}
+
 pub using @pipe {type Collate}
 
 pub using @dataset {type ColumnRoles}
+
+pub using @col {type ColumnRule}
 
 pub using @dataset {type CowDataset}
 
@@ -127,7 +165,11 @@ pub using @pipe {type DataLoader}
 
 pub using @pipe {type DataPipe}
 
+pub using @col {type DataSchema}
+
 pub using @dataset {type Dataset}
+
+pub using @dataset {type DatasetMode}
 
 pub using @sample {type DistributedSampler}
 
@@ -147,9 +189,13 @@ pub using @col {type Field}
 
 pub using @split {type FoldSplit}
 
+pub using @col {type InSetCheck}
+
 pub using @dataset {type IterDataset}
 
 pub using @expr {type JoinHow}
+
+pub using @io {type JsonOptions}
 
 pub using @expr {type LazyFrame}
 
@@ -161,6 +207,12 @@ pub using @pipe {type LoaderState}
 
 pub using @expr {type LogicalPlan}
 
+pub using @col {type MonotonicCheck}
+
+pub using @col {type NotNullCheck}
+
+pub using @col {type NullRatioCheck}
+
 pub using @io {type ParquetColumnStats}
 
 pub using @io {type ParquetCompression}
@@ -169,13 +221,19 @@ pub using @io {type ParquetMeta}
 
 pub using @io {type ParquetOptions}
 
+pub using @io {type ParquetPageIndex}
+
 pub using @io {type ParquetPredicate}
 
 pub using @io {type ParquetRowGroupMeta}
 
+pub using @pipe {type PipeBudget}
+
 pub using @dataset {type PreferencePair}
 
 pub using @sample {type RandomSampler}
+
+pub using @col {type RangeCheck}
 
 pub using @col {type Refused}
 
@@ -205,6 +263,8 @@ pub using @expr {type StrOp}
 
 pub using @sample {type StratifiedBatchSampler}
 
+pub using @sample {type StratifiedReservoir}
+
 pub using @io {type StreamFrame}
 
 pub using @dataset {type SubsetDataset}
@@ -215,13 +275,25 @@ pub using @dataset {type TrajectoryDataset}
 
 pub using @dataset {type Transition}
 
+pub using @col {type UniqueCheck}
+
+pub using @col {type ValidationIssue}
+
+pub using @col {type ValidationReport}
+
 pub using @sample {type WeightedRandomSampler}
+
+pub using @expr {type WindowBound}
+
+pub using @expr {type WindowFrame}
 
 pub using @sample {trait BatchSampler}
 
 pub using @exec {trait BlockExecutor}
 
 pub using @io {trait ByteSink}
+
+pub using @col {trait ColumnCheck}
 
 pub using @pipe {trait FrameTransform}
 

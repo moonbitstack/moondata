@@ -8,7 +8,15 @@ fn db_value_to_scalar(v : @moondb.Value) -> @col.Scalar {
     @moondb.Value::Bool(b) => @col.Bool(b)
     @moondb.Value::Int(i) => @col.I32(i)
     @moondb.Value::Int64(i) => @col.I64(i)
+    @moondb.Value::Float(f) => @col.F32(f)
     @moondb.Value::Double(d) => @col.F64(d)
+    @moondb.Value::Vector(xs) => {
+      let arr : Array[Float] = Array(capacity=xs.length())
+      for x in xs {
+        arr.push(x)
+      }
+      @col.Vec(arr)
+    }
     @moondb.Value::Text(s)
     | @moondb.Value::Time(s)
     | @moondb.Value::Numeric(s)
@@ -19,29 +27,14 @@ fn db_value_to_scalar(v : @moondb.Value) -> @col.Scalar {
 }
 
 ///|
-fn scalar_to_db_value(s : @col.Scalar) -> @moondb.Value {
-  match s {
-    @col.Null => @moondb.Value::Null
-    @col.Bool(b) => @moondb.Value::Bool(b)
-    @col.I32(i) => @moondb.Value::Int(i)
-    @col.I64(i) => @moondb.Value::Int64(i)
-    @col.F32(f) => @moondb.Value::Double(f.to_double())
-    @col.F64(d) => @moondb.Value::Double(d)
-    @col.Str(t) | @col.Cat(_, t) => @moondb.Value::Text(t)
-    @col.Date(d) => @moondb.Value::Int(d)
-    @col.Timestamp(t) => @moondb.Value::Int64(t)
-    @col.Binary(b) => @moondb.Value::Blob(b)
-    @col.Vec(_) => @moondb.Value::Text(s.to_display())
-  }
-}
-
-///|
 fn infer_dtype_from_db(v : @moondb.Value) -> @col.DType {
   match v {
     @moondb.Value::Bool(_) => @col.Bool
     @moondb.Value::Int(_) => @col.Int32
     @moondb.Value::Int64(_) => @col.Int64
+    @moondb.Value::Float(_) => @col.Float32
     @moondb.Value::Double(_) => @col.Float64
+    @moondb.Value::Vector(xs) => @col.FixedList(xs.length())
     @moondb.Value::Blob(_) | @moondb.Value::Uuid(_) => @col.Binary
     _ => @col.DType::Str
   }
@@ -76,27 +69,6 @@ pub fn from_rows(
 }
 
 ///|
-/// Convert a `DataFrame` into parameter rows of `@moondb.Value` for batched `INSERT`.
-pub fn to_value_rows(df : @col.DataFrame) -> Array[Array[@moondb.Value]] {
-  let cols = df.columns()
-  let out : Array[Array[@moondb.Value]] = []
-  for r in 0..<df.height() {
-    let row : Array[@moondb.Value] = []
-    for s in cols {
-      row.push(
-        if s.is_null(r) {
-          @moondb.Value::Null
-        } else {
-          scalar_to_db_value(s.get(r))
-        },
-      )
-    }
-    out.push(row)
-  }
-  out
-}
-
-///|
 /// Execute a SQL query against any `@moondb.AsyncDriver` and materialise a `DataFrame`.
 pub async fn read_sql(
   driver : &@moondb.AsyncDriver,
@@ -109,16 +81,26 @@ pub async fn read_sql(
 }
 
 ///|
-/// Insert all rows of a `DataFrame` into `driver` using `sql` (one `execute` per row).
-pub async fn write_sql(
+/// Stream rows from an `@moondb.AsyncDriver` cursor in bounded batches of `batch_size`.
+pub async fn scan_sql(
   driver : &@moondb.AsyncDriver,
   sql : String,
-  df : @col.DataFrame,
+  names : Array[String],
+  batch_size~ : Int32 = 1024,
+  params~ : Array[@moondb.Value] = [],
+  on_batch : (@col.DataFrame) -> Unit raise @col.Refused,
 ) -> Int64 {
-  let mut affected = 0L
-  for params in to_value_rows(df) {
-    let res = driver.execute(sql, params)
-    affected = affected + res.rows_affected
+  let cursor = driver.query_stream(sql, params)
+  let step = if batch_size < 1 { 1 } else { batch_size }
+  let mut total = 0L
+  while true {
+    let batch = cursor.fetch_many(step)
+    if batch.is_empty() {
+      break
+    }
+    total = total + batch.length().to_int64()
+    on_batch(from_rows(names, batch))
   }
-  affected
+  cursor.close()
+  total
 }

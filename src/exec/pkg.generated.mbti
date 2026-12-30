@@ -19,6 +19,12 @@ pub fn eval_agg(@col.DataFrame, @expr.Expr) -> @col.Scalar raise @col.Refused
 
 pub fn eval_expr(@col.DataFrame, @expr.Expr) -> @col.Series raise @col.Refused
 
+pub fn eval_window_frame(@col.Series, @col.Series, @expr.WindowFrame, @expr.AggOp) -> @col.Series raise @col.Refused
+
+pub fn ewm_mean(@col.Series, alpha~ : Double) -> @col.Series raise @col.Refused
+
+pub fn group_by_dynamic(@col.DataFrame, String, every_ms~ : Int64, period_ms? : Int64, offset_ms? : Int64, closed? : @expr.ClosedSide, aggs~ : Array[@expr.Expr]) -> @col.DataFrame raise @col.Refused
+
 // Errors
 
 // Types and methods

@@ -2,11 +2,15 @@
 package "moonbitstack/moondata/laws"
 
 // Values
+pub fn arrow_align64_bound(Int32) -> Int32
+
 pub fn categorical_code_valid(Int32, Int32) -> Bool
 
 pub fn cow_index_in_bounds(Int32, Int32) -> Bool
 
 pub fn distributed_shard_bounds(Int32, Int32, Int32) -> Bool
+
+pub fn ephemeral_retention_zero(Int32) -> Int32
 
 pub fn fixed_list_dim_guard(Int32) -> Int32
 
@@ -14,7 +18,17 @@ pub fn ipc_budget_valid(Int32, Int32) -> Bool
 
 pub fn kfold_partition_conserved(Int32, Int32) -> Int32
 
+pub fn knob_clamp_idempotent(Int32, Int32, Int32) -> Int32
+
 pub fn lazy_cache_bounded(Int32, Int32) -> Int32
+
+pub fn parquet_range_skip_sound(Int32, Int32) -> Bool
+
+pub fn pipe_budget_safe(Int32, Int32, Int32) -> Bool
+
+pub fn purged_embargo_disjoint(Int32, Int32, Int32) -> Int32
+
+pub fn reservoir_cap_bound(Int32, Int32) -> Int32
 
 pub fn slice_end_bound(Int32, Int32, Int32) -> Int32
 
